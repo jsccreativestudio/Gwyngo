@@ -9,12 +9,14 @@ for f in filter(OWN,os.listdir(O)):os.remove(O+f)
 JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','gringo.js','grammar.js','badges.js','app.js','dict.js']
 for f in JS:shutil.copy(S+f,O+f)
 for a in('latin','latin-ext'):shutil.copy(H+f'font/figtree-{a}.woff2',O+f'figtree-{a}.woff2')
+shutil.copy(H+'cover.jpg',O+'cover.jpg')  # the picture shown when the link is shared
 shutil.copy(H+'font/LICENSE.txt',O+'figtree-LICENSE.txt')
 for n in(180,192,512):subprocess.run(['rsvg-convert','-w',str(n),'-h',str(n),H+'icon.svg','-o',O+f'icon-{n}.png'],check=True)
 h=open(S+'index.html').read()
 h=re.sub(r'<meta name="claude:search"[^>]*>\n?','',h)
 a='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">';assert a in h
 h=h.replace(a,'''<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26314a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gwyngo">
+<meta name="description" content="Short lessons for the Spanish people speak in Spain."><meta property="og:type" content="website"><meta property="og:title" content="Gwyngo"><meta property="og:description" content="Short lessons for the Spanish people speak in Spain."><meta property="og:url" content="https://jsccreativestudio.github.io/Gwyngo/"><meta property="og:image" content="https://jsccreativestudio.github.io/Gwyngo/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}</style>
@@ -34,7 +36,7 @@ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||docume
 open(O+'index.html','w').write(h)
 json.dump({"name":"Gwyngo","short_name":"Gwyngo","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#10141e","theme_color":"#26314a","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+'manifest.webmanifest','w'))
 open(O+'robots.txt','w').write('User-agent: *\nDisallow: /\n')
-F=sorted(f for f in os.listdir(O) if OWN(f) and f not in('robots.txt','figtree-LICENSE.txt'))
+F=sorted(f for f in os.listdir(O) if OWN(f) and f not in('robots.txt','figtree-LICENSE.txt','cover.jpg'))
 ver=hashlib.sha256(b''.join(open(O+f,'rb').read() for f in F)).hexdigest()[:12]
 sh=lambda f:hashlib.sha256(open(O+f,'rb').read()).hexdigest()
 L={('./' if f=='index.html' else f):sh(f) for f in F}

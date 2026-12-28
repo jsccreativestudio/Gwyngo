@@ -206,6 +206,9 @@ dialog{border:0;padding:0;color:inherit;background:var(--sheet);max-width:none;m
 .btn,.chip,.opt,.pick,.match button{border-color:transparent;box-shadow:none}.btn,.chip{background:#ffffff17}.btn{border-radius:16px;min-height:52px}.btn.go{box-shadow:none}.btn.go:active{background:#f0c22f}.opt,button.pick{background:#ffffff12}.opt.no,button.pick.ok,button.pick.no{border-style:solid;border-width:1px}
 .chip[aria-pressed=true]{background:#fff}input:not([type=range]){border-color:#ffffff14}.seg{border-radius:14px}
 button,summary,nav,#bar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.les,.w,.mis,.mi,.gsc button,.glog button,.gopt{transition:opacity .18s}.les:active,.w:active,.mi:active,.gsc button:active,.gopt:active,.card.rt:active{opacity:.62}
+/* parts that only make sense for Joel */
+.guest .jo,.guest [data-flag],.guest [data-v=fixes],.guest [data-v=locked]{display:none!important}
+#shr:has(.mi){margin-top:-24px;padding-bottom:20px}#shr .mi{display:flex;align-items:center;gap:14px;min-height:44px;padding:4px 12px;font-weight:500;font-size:17px;width:100%}#shr .mi svg{width:22px;height:22px;color:var(--y)}
 /* two meanings, kept apart */
 .mm{display:inline-grid;justify-items:center;gap:3px}.mm>span{text-wrap:balance}.mm>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--soft);display:flex;align-items:center;gap:10px;width:100%;min-width:112px}.mm>i::before,.mm>i::after{content:"";flex:1;height:1px;background:#ffffff26}
 /* grammar */
