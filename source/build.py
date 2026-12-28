@@ -1,6 +1,8 @@
 """Builds Gwyngo, the Home Screen app, from source/app (the same files the Claude version uses) into the top folder of this repository.
 Run: python3 source/build.py"""
 import re,os,shutil,hashlib,json,subprocess
+from datetime import datetime
+from zoneinfo import ZoneInfo
 H=os.path.dirname(os.path.abspath(__file__))+'/';S=H+'app/';O=os.path.dirname(H[:-1])+'/'
 OWN=lambda f:os.path.isfile(O+f) and f not in('README.md','CNAME') and not f.startswith('.')
 for f in filter(OWN,os.listdir(O)):os.remove(O+f)
@@ -16,7 +18,7 @@ h=h.replace(a,'''<meta name="robots" content="noindex,nofollow"><meta name="them
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <style>@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}</style>
-<script>window.__solo=1</script>''')
+<script>window.__solo=1;window.__built='BUILT'</script>'''.replace('BUILT',datetime.now(ZoneInfo('Europe/London')).strftime('%-d %B %Y at %H:%M')))
 v='content="width=device-width,initial-scale=1"';assert v in h;h=h.replace(v,'content="width=device-width,initial-scale=1,viewport-fit=cover"')
 # full screen: keep clear of the clock and the camera
 i=h.index('<section id="play"');T='env(safe-area-inset-top,0px)'
