@@ -6,7 +6,7 @@
 <link rel="preload" href="figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="gwyngo-180.png"><link rel="icon" href="gwyngo-192.png">
 <style>@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}</style>
-<script>window.__solo=1;window.__built='28 December 2026 at 12:31'</script>
+<script>window.__solo=1;window.__built='28 December 2026 at 16:36'</script>
 <style>
 :root,:root[data-theme]{color-scheme:dark;--ink:#eef2fa;--soft:#a3aec5;--glass:#ffffff12;--edge:#ffffff1f;--sheet:#1b2334;
 --y:#ffd23f;--c:#ff8f7a;--b:#7cc0ff;--q:#ff94cc;--m:#7fdcab;--l:#bda3ff;--n:#cfd8ec}
@@ -114,19 +114,23 @@ input:not([type=range]){width:100%;min-height:50px;border-radius:14px;border:1px
 .fx{padding:11px 0;border-top:1px solid #ffffff14}.fx s{color:var(--soft)}.fx b{display:block;font-weight:600;font-size:17px}
 </style>
 <style>
-/* Gwyngo. The glowing dot is her: it swells when she speaks, opens when she listens. */
-.orb{position:relative;display:block;width:42px;height:42px;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff3c4 0,#ffd23f 34%,#ff9a6b 72%,#d9617a 100%)}
-/* ::before is the glow, i is the light inside. Only opacity and size move, so it stays smooth. */
-.orb::before{content:"";position:absolute;inset:-17%;border-radius:50%;background:radial-gradient(circle,#ffb45ed9 0,#ffa763a6 58%,#ff9a6b00 71%);opacity:.3;pointer-events:none}.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit}.orb i{position:absolute;inset:0;z-index:1;border-radius:50%;background:radial-gradient(circle at 50% 58%,#fffbe6 0,#ffe27a8c 40%,#ffd23f00 72%);opacity:0}
-.orb.xl{width:92px;height:92px;margin-bottom:8px}
-.oplay .orb::before,.orb.xl::before{animation:obreathe 4.6s ease-in-out infinite}
-.orb.talk::before{animation:oglow 2.3s ease-in-out infinite!important}.orb.talk i{animation:olight 1.7s ease-in-out infinite}.orb.talk{animation:oswell 2.3s ease-in-out infinite}.orb.think::before{animation:obreathe 1.8s ease-in-out infinite!important}
-@keyframes obreathe{0%,100%{opacity:.24}50%{opacity:.46}}
-@keyframes oglow{0%,100%{opacity:.5;transform:scale(1)}18%{opacity:.9;transform:scale(1.05)}34%{opacity:.55;transform:scale(1.01)}52%{opacity:1;transform:scale(1.08)}70%{opacity:.5;transform:scale(1.01)}84%{opacity:.8;transform:scale(1.04)}}
-@keyframes olight{0%,100%{opacity:.1}22%{opacity:.6}40%{opacity:.25}63%{opacity:.7}82%{opacity:.3}}
-@keyframes oswell{0%,100%{transform:scale(1)}18%{transform:scale(1.045)}34%{transform:scale(1.01)}52%{transform:scale(1.065)}70%{transform:scale(1.015)}84%{transform:scale(1.035)}}
-/* Reduce Motion: the light still rises and falls, but nothing changes size. */
-@media(prefers-reduced-motion:reduce){.orb.talk{animation:none}.orb.talk::before{animation:obreathe2 2.4s ease-in-out infinite!important}@keyframes obreathe2{0%,100%{opacity:.45}50%{opacity:.95}}}
+/* Gwyngo's symbol: the G from the app icon on a round badge, with a warm glow behind it.
+   The glow breathes while she waits, rings travel outwards while she speaks, and a line runs round the edge while she thinks. Only opacity and size move. */
+.orb{--h:.36;position:relative;display:block;width:42px;height:42px;flex:none;border-radius:50%}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.orb::before{inset:-22%;background:radial-gradient(circle,#ffb84d 0 52%,#ffa35e73 60%,#ff9a6b00 71%);opacity:var(--h);animation:obreathe 4.2s ease-in-out infinite}
+.orb::after{inset:0;background:radial-gradient(circle at 50% 18%,#3d4e78,#1d273d 82%)}
+.orb i{position:absolute;inset:23%;z-index:1;background:linear-gradient(145deg,#ffe06a,#ffcb3d 48%,#ff9d62);-webkit-mask:var(--gm) center/contain no-repeat;mask:var(--gm) center/contain no-repeat}
+:root{--gm:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22106 100 306 306%22%3E%3Cpath d=%22M401.7 234.0A144.0 144.0 0 0 1 259.0 397.0L123.0 397.0A8 8 0 0 1 115.0 389.0L115.0 253.0A144.0 144.0 0 0 1 366.0 156.6L334.1 185.4A101.0 101.0 0 1 0 357.8 274.0L274.0 274.0L274.0 234.0Z%22 stroke=%22%23000%22 stroke-width=%2218%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E")}
+.orb.xl{width:96px;height:96px;margin-bottom:8px}
+@keyframes obreathe{0%,100%{opacity:var(--h);transform:scale(.97)}50%{opacity:calc(var(--h) + .3);transform:scale(1.05)}}
+.orb.talk::before{--h:.6;animation-duration:1.9s}.orb.talk i{animation:ospeak 1.25s ease-in-out infinite}@keyframes ospeak{0%,100%{transform:none}28%{transform:scale(1.07)}52%{transform:scale(1.01)}74%{transform:scale(1.05)}}
+.oplay,.owait{position:relative;border-radius:50%}.oplay::before,.oplay::after,.owait::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0}
+.oplay::before,.oplay::after{border:2px solid #ffcb3d}.oplay:has(.orb.talk)::before,.oplay:has(.orb.talk)::after{animation:oring 2.4s cubic-bezier(.2,.6,.35,1) infinite}.oplay:has(.orb.talk)::after{animation-delay:1.2s}@keyframes oring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+.oplay{transition:transform .16s cubic-bezier(.2,.8,.3,1)}.oplay:active{transform:scale(.95)}
+.owait{display:block;width:60px;height:60px}.owait .orb{width:100%;height:100%}.owait::after{inset:-7px;opacity:1;background:conic-gradient(from 0deg,#ffcb3d00 25%,#ffcb3d);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(closest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));animation:oturn 1.1s linear infinite}@keyframes oturn{to{transform:rotate(1turn)}}
+/* Reduce Motion: the light still rises and falls, but nothing moves or changes size. */
+@media(prefers-reduced-motion:reduce){.orb::before,.orb.talk::before,.owait::after{animation:obreathe2 2.8s ease-in-out infinite!important}.orb.talk i,.oplay:has(.orb.talk)::before,.oplay:has(.orb.talk)::after{animation:none!important}@keyframes obreathe2{0%,100%{opacity:.4}50%{opacity:.85}}}
 #nudge{position:fixed;inset:auto;margin:0;top:62px;left:14px;width:min(270px,100% - 28px);padding:12px 14px;border:0;border-radius:14px;background:#fff;color:#1a2233;text-align:left;overflow:visible;box-shadow:0 14px 40px #0008}#nudge b{display:block;font-weight:600}#nudge .small{color:#4a556e}#nudge::before{content:"";position:absolute;top:-7px;left:61px;width:14px;height:14px;border-radius:3px;background:#fff;transform:rotate(45deg)}
 #snd i{display:none;width:100%;height:100%;border-radius:50%}.nud #snd i{display:block;animation:sring 1.6s ease-out infinite}@keyframes sring{0%{box-shadow:0 0 0 0 #ffd23fb3}100%{box-shadow:0 0 0 13px #ffd23f00}}
 #gtop{flex:none;display:flex;align-items:center;gap:4px;max-width:640px;width:100%;margin:0 auto;padding:0 8px 4px 18px}#gname{flex:1;font-size:15px;color:var(--soft)}#gtop button{min-height:40px;padding:0 10px;font-size:15px;font-weight:600}
@@ -202,7 +206,7 @@ dialog{border:0;padding:0;color:inherit;background:var(--sheet);max-width:none;m
 <style>
 /* The five main places, always in reach of a thumb. */
 #tabs{position:relative;z-index:2;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:640px;width:100%;margin:0 auto;padding:7px 8px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #ffffff12}.gon #tabs,.kbd #tabs{display:none}
-#tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:52px;font-size:12px;font-weight:500;color:#8f9bb3;transition:color .25s}#tabs svg{width:25px;height:25px;transition:transform .3s cubic-bezier(.3,1.45,.5,1)}#tabs [aria-current]{color:#fff}#tabs button:active svg,#tabs button:active .orb{transform:scale(.88)}#tabs .orb{width:32px;height:32px;margin:-4px 0 -3px;filter:saturate(.75) brightness(.86);transition:filter .3s,transform .3s cubic-bezier(.3,1.45,.5,1)}#tabs [aria-current] .orb{filter:none;transform:scale(1.08)}
+#tabs button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:52px;font-size:12px;font-weight:500;color:#8f9bb3;transition:color .25s}#tabs svg{width:25px;height:25px;transition:transform .3s cubic-bezier(.3,1.45,.5,1)}#tabs [aria-current]{color:#fff}#tabs button:active svg,#tabs button:active .orb{transform:scale(.88)}#tabs .orb{--h:.2;width:34px;height:34px;margin:-6px 0 -3px;transition:transform .3s cubic-bezier(.3,1.45,.5,1)}#tabs .orb i{inset:21%}#tabs [aria-current] .orb{--h:.42;transform:scale(1.06)}
 #tabs u{position:absolute;left:8px;top:0;width:calc((100% - 16px)/5);height:2px;pointer-events:none;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .2s}#tabs u::after{content:"";display:block;width:26px;height:2px;margin:0 auto;border-radius:0 0 2px 2px;background:var(--y)}#tabs u.snap{transition:opacity .25s}
 #tabs em{position:absolute;top:0;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--y);color:#1a2233;font:600 11.500px/18px Figtree,sans-serif;text-align:center}
 /* One quiet surface everywhere: tone and space separate things, not outlines. */
@@ -232,7 +236,9 @@ button *{pointer-events:none}
 .short #bar{display:none}body.short #gcmp.up{padding-top:calc(10px + env(safe-area-inset-top,0px))}#gcmp.tight{gap:4px;padding:2px 18px 14px}.tight #gctx b{-webkit-line-clamp:1;font-size:15px}.tight textarea#gin{font-size:21px;min-height:46px;max-height:66px;padding:6px 10px}.tight #gsend{width:54px;height:54px;box-shadow:0 0 0 5px #ffd23f1f}.tight #gsend svg{width:26px;height:26px}.tight #ghint{font-size:13px;line-height:1.3}.tight #gcs>button:not(.gbig){min-height:44px}.tight .acck{margin:0}.mini #gctx,.mini #ghint,.mini #gacc{display:none}
 @media(max-height:700px){#view:has(#hero):has(#next) #hero .wk{display:none}#view:has(#hero):has(#next) #hero .day{margin-bottom:0}}
 .bgot>div{flex-wrap:wrap}
-.logo{display:block;flex:none;width:28px;height:28px}.logo.w{width:64px;height:64px;margin-bottom:2px}.mh .logo{margin-right:-4px}
+.logo{display:block;flex:none;width:28px;height:28px}.logo.w{width:48px;height:48px}.wlh{display:flex;align-items:center;gap:14px;padding-right:44px}
+/* brand new: the first lesson comes before the empty numbers */
+.fresh #view:has(#hero)>.sub{order:-3}.fresh #view:has(#hero)>#next{order:-2}.fresh #view:has(#hero)>.gr{order:-1}.fresh #hero .wk{display:none}.fresh #hero .day{margin-bottom:0}.mh .logo{margin-right:-4px}
 /* today: three steps */
 .tdy{display:grid}.tdy button{display:flex;align-items:center;gap:14px;min-height:58px;padding:7px 0;position:relative;transition:background-color .28s,box-shadow .28s}.tdy button+button::before{content:"";position:absolute;left:15px;top:-13px;height:26px;width:2px;background:#ffffff1f}.tdy .ok+button::before{background:color-mix(in srgb,var(--m) 55%,transparent)}.tdy button:active{border-radius:8px;background-color:#ffffff12;box-shadow:0 0 0 6px #ffffff12;transition-duration:0s}.tdy i{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;background:#2a3346;color:var(--soft)}.tdy i svg{width:17px;height:17px;stroke-width:2.8}.tdy .now i{background:var(--y);color:#1a2233}.tdy .ok i{background:color-mix(in srgb,var(--m) 34%,#1b2334);color:#c9f5dd}.tdy button>span{flex:1;display:grid;line-height:1.35}.tdy b{font-weight:600;font-size:17px}.tdy .ok b{color:var(--soft);font-weight:500}#next .nh h2{flex:1}
 .lsn{display:flex;align-items:center;justify-content:center;gap:16px}.lsn .listen{width:92px;height:92px}.lsn .listen.on{background:color-mix(in srgb,var(--b) 42%,transparent)}.lsn .listen svg{width:38px;height:38px}
