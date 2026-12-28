@@ -11,7 +11,7 @@ const M={
   root.querySelectorAll('[data-k]').forEach((e,i)=>{const p=was.get(e.dataset.k),n=c(e);if(p){const x=p[0]-n[0],y=p[1]-n[1];if(Math.abs(x)+Math.abs(y)>1)M.an(e,[{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:o.ms||340,delay:o.delay||0})}else if(o.enter)M.an(e,[{transform:'translateY(14px) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:320,delay:140})})},
  /* A light ripple in reading order. */
  read(els){[...els].forEach((e,i)=>M.an(e,[{transform:'none'},{transform:'translateY(-6px)'},{transform:'none'}],{duration:360,delay:i*70,easing:'ease-in-out',fill:'none'}))},
- count(el,a,b,ms=700){if(!el)return;if(a==b||M.off()){el.textContent=b;return}const t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-p)**3;el.textContent=Math.round(a+(b-a)*e);if(p<1&&el.isConnected)requestAnimationFrame(f)})(t0)},
+ count(el,a,b,ms=700,say=v=>v){if(!el)return;if(a==b||M.off()){el.textContent=say(b);return}const t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-(1-p)**3;el.textContent=say(Math.round(a+(b-a)*e));if(p<1&&el.isConnected)requestAnimationFrame(f)})(t0)},
  /* Runs f with every value on the way from a to b. */
  tween(a,b,ms,f,delay=0){if(M.off()||a==b)return f(b);f(a);const t0=performance.now()+delay;(function go(t){const p=Math.min(1,Math.max(0,(t-t0)/ms)),e=p<.5?4*p**3:1-(2-2*p)**3/2;if(f(a+(b-a)*e)!==false&&p<1)requestAnimationFrame(go)})(t0-delay)},
  /* Screens sit side by side: forward comes in from the right, back from the left. The old screen leaves as a still copy. */
