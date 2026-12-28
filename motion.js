@@ -26,3 +26,17 @@ const M={
  slide(name,el){if(!el)return;const r=el.getBoundingClientRect(),p=M.mem[name];M.mem[name]={x:r.left,w:r.width};if(p&&r.width&&Math.abs(p.x-r.left)>1)M.an(el,[{transform:`translateX(${p.x-r.left}px) scaleX(${p.w/r.width})`},{transform:'none'}],{duration:280})},
  shake(el){M.an(el,[0,-6,5,-3,0].map(x=>({transform:`translateX(${x}px)`})),{duration:300,easing:'ease-out'})}
 };
+
+/* Soft sounds, made on the spot so there's nothing to download. Like small wooden bars: a clear note with a short, high tap on top.
+   They follow the phone's silent switch, and Settings has an off switch. Never the only sign of anything. */
+const SFX=(()=>{let c=null,out=null;
+ const up=()=>{if(SFX.on?.()===false)return 0;if(!c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return 0;try{c=new A()}catch(e){return 0}out=c.createGain();out.gain.value=.55;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=4200;out.connect(f);f.connect(c.destination)}if(c.state!='running')c.resume?.().catch(()=>{});return 1};
+ const one=(f,t,len,v)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g);g.connect(out);o.start(t);o.stop(t+len+.03)};
+ const bar=(n,at=0,v=.22,len=.34)=>{const f=440*2**((n-69)/12),t=c.currentTime+.01+at;one(f,t,len,v);one(f*3.93,t,len*.28,v*.16)};
+ const play=(name,n=0)=>{if(!up())return;SFX.log?.push(name);try{({
+  right(){const k=[0,2,4,7,9,12][Math.min(5,Math.max(0,n-1))];bar(76+k,0,.17,.22);bar(81+k,.075,.2,.36)},   // a little higher with each one in a row
+  pair(){bar(79,0,.17,.26)},
+  wrong(){bar(57,0,.2,.26);bar(53,.09,.17,.34)},
+  done(){[72,76,79,84].forEach((m,i)=>bar(m,i*.095,.19,i==3?.8:.4))},
+  level(){[72,79,84,88,91].forEach((m,i)=>bar(m,i*.085,.2,i==4?1.1:.5))}})[name]?.()}catch(e){}};
+ return{play}})();

@@ -145,7 +145,7 @@ input:not([type=range]){width:100%;min-height:50px;border-radius:14px;border:1px
 .hlp{display:grid;gap:8px}.idea{border:1px solid var(--edge);border-radius:14px;padding:2px 14px}.idea>button{width:100%;min-height:46px;text-align:left;font-weight:500}.idea.op{padding-bottom:4px}.idea.op>button{color:var(--soft);min-height:38px;font-size:15px}.idea .ga{padding:0}.gerr{display:grid;gap:10px;justify-items:center;text-align:center;color:var(--soft)}
 .whyl{max-width:88%;padding:4px;text-align:right}
 .gfl{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px;font-weight:600;color:var(--soft)}.gfl svg{width:15px;height:15px}.gfl.on{color:var(--y)}
-.gon #main{-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),#0000);mask-image:linear-gradient(#000 calc(100% - 16px),#0000)}.gon #view{padding-top:10px;padding-bottom:14px;min-height:100%}
+.gon #main.ov{-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),#0000);mask-image:linear-gradient(#000 calc(100% - 16px),#0000)}.gon #view{padding-top:10px;padding-bottom:14px;min-height:100%}
 </style>
 <div id="gtop" hidden><span id="gname"></span><button data-gold="1" id="gold">Earlier</button><button data-gopts="1" aria-label="Options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button></div>
 <button id="nudge" popover="manual"><b>Tap the speaker for sound</b><span class="small">Your phone switches it off each time you open the app.</span></button>
@@ -217,9 +217,20 @@ p,.soft,.small{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
 .lup{display:flex;align-items:center;gap:18px;text-align:left}.lring{--f:0deg;position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(closest-side,#171d2c calc(100% - 7px),transparent calc(100% - 6px)),conic-gradient(var(--y) var(--f),#ffffff21 0)}.lring b{font-size:38px;line-height:1;font-weight:700;letter-spacing:-.03em}.lring i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--y);opacity:0}.lup h2{font-size:24px}.lup+.goal .meter,.lup+.goal>span{display:none}
 .stkr{width:100%;max-width:340px;display:grid;gap:4px;padding:14px 12px 16px;border-radius:18px;background:#ffffff0d}.stkr>b{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:17px}.stkr svg{width:20px;height:20px;color:#ff8a4c}
 dialog:focus{outline:none}
+/* a press always lands on the button, never on the drawing inside it */
+button *{pointer-events:none}
+/* chat: the card keeps still while it settles above the keyboard */
+#gcmp.up{transition:height .2s cubic-bezier(.2,.8,.2,1)}textarea#gin{field-sizing:content;max-height:112px}.gh{transition:opacity .25s}.gh .ga button:disabled{opacity:.4}.gsd{transition:opacity .2s}.gsd:disabled{opacity:.35}.gsd:active i{transform:scale(.94)}.gsd i{transition:transform .14s,background-color .2s}#gsend.bz{animation:gbz .9s ease-in-out infinite}@keyframes gbz{50%{opacity:.55}}.gwait{gap:2px;text-align:center}
 /* parts that only make sense for Joel */
 .guest .jo,.guest [data-flag],.guest [data-v=fixes],.guest [data-v=locked]{display:none!important}
 #shr:has(.mi){margin-top:-24px;padding-bottom:20px}#shr .mi{display:flex;align-items:center;gap:14px;min-height:44px;padding:4px 12px;font-weight:500;font-size:17px;width:100%}#shr .mi svg{width:22px;height:22px;color:var(--y)}
+/* short screens: the speaking card closes up so Send is always above the keyboard */
+.short #bar{display:none}body.short #gcmp.up{padding-top:calc(10px + env(safe-area-inset-top,0px))}#gcmp.tight{gap:4px;padding:2px 18px 14px}.tight #gctx b{-webkit-line-clamp:1;font-size:15px}.tight textarea#gin{font-size:21px;min-height:46px;max-height:66px;padding:6px 10px}.tight #gsend{width:54px;height:54px;box-shadow:0 0 0 5px #ffd23f1f}.tight #gsend svg{width:26px;height:26px}.tight #ghint{font-size:13px;line-height:1.3}.tight #gcs>button:not(.gbig){min-height:44px}.tight .acck{margin:0}.mini #gctx,.mini #ghint,.mini #gacc{display:none}
+@media(max-height:700px){#view:has(#hero):has(#next) #hero .wk{display:none}#view:has(#hero):has(#next) #hero .day{margin-bottom:0}}
+.bgot>div{flex-wrap:wrap}
+/* today: three steps */
+.tdy{display:grid}.tdy button{display:flex;align-items:center;gap:14px;min-height:58px;padding:7px 0;position:relative;transition:background-color .28s,box-shadow .28s}.tdy button+button::before{content:"";position:absolute;left:15px;top:-13px;height:26px;width:2px;background:#ffffff1f}.tdy .ok+button::before{background:color-mix(in srgb,var(--m) 55%,transparent)}.tdy button:active{border-radius:8px;background-color:#ffffff12;box-shadow:0 0 0 6px #ffffff12;transition-duration:0s}.tdy i{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;background:#2a3346;color:var(--soft)}.tdy i svg{width:17px;height:17px;stroke-width:2.8}.tdy .now i{background:var(--y);color:#1a2233}.tdy .ok i{background:color-mix(in srgb,var(--m) 34%,#1b2334);color:#c9f5dd}.tdy button>span{flex:1;display:grid;line-height:1.35}.tdy b{font-weight:600;font-size:17px}.tdy .ok b{color:var(--soft);font-weight:500}#next .nh h2{flex:1}
+.lsn{display:flex;align-items:center;justify-content:center;gap:16px}.lsn .listen{width:92px;height:92px}.lsn .listen.on{background:color-mix(in srgb,var(--b) 42%,transparent)}.lsn .listen svg{width:38px;height:38px}
 /* two meanings, kept apart */
 .mm{display:inline-grid;justify-items:center;gap:3px}.mm>span{text-wrap:balance}.mm>i{font-style:normal;font-size:13px;font-weight:500;line-height:1.2;letter-spacing:0;color:var(--soft);display:flex;align-items:center;gap:10px;width:100%;min-width:112px}.mm>i::before,.mm>i::after{content:"";flex:1;height:1px;background:#ffffff26}
 /* grammar */

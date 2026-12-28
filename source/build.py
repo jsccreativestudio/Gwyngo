@@ -24,7 +24,7 @@ h=h.replace(a,'''<meta name="robots" content="noindex,nofollow"><meta name="them
 v='content="width=device-width,initial-scale=1"';assert v in h;h=h.replace(v,'content="width=device-width,initial-scale=1,viewport-fit=cover"')
 # full screen: keep clear of the clock and the camera
 i=h.index('<section id="play"');T='env(safe-area-inset-top,0px)'
-h=h[:i]+f'''<style>#bar{{padding-top:calc(10px + {T})}}#ptop{{padding-top:calc(10px + {T})}}#menu #mbody{{padding-top:calc(10px + {T})}}#toast{{top:calc(14px + {T});transform:translate(-50%,-160px)}}#new{{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;padding:12px 20px;border-radius:22px;background:#fff;color:#1a2233;font-weight:600;box-shadow:0 12px 34px #0009;white-space:nowrap}}</style>
+h=h[:i]+f'''<style>#bar{{padding-top:calc(10px + {T})}}#ptop{{padding-top:calc(10px + {T})}}#menu #mbody{{padding-top:calc(10px + {T})}}body,#play{{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}}#sheet{{padding-bottom:env(safe-area-inset-bottom,0px)}}#toast{{top:calc(14px + {T});transform:translate(-50%,-160px)}}#new{{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;padding:12px 20px;border-radius:22px;background:#fff;color:#1a2233;font-weight:600;box-shadow:0 12px 34px #0009;white-space:nowrap}}</style>
 '''+h[i:]
 h=h.replace('<script src="app.js"></script>','''<script src="app.js"></script>
 <script>

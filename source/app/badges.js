@@ -49,7 +49,7 @@ F('play','r','practise','q',x=>x.sum.r,g=>`Finish ${g} rounds`,[[5,'Five rounds'
 F('play','rd','fire','c',x=>x.max.r,g=>`Finish ${g} rounds in one day`,[[5,'On a roll'],[10,'Can\'t stop'],[20,'Send help']]);
 F('play','sp','clock','b',x=>x.ev.speed||0,g=>`Score ${g} in a speed round`,[[10,'Quick start'],[15,'Quick thinker','speed'],[20,'Fast'],[25,'Very fast'],[30,'Lightning'],[35,'Blur'],[40,'Untouchable']]);
 F('play','sr','clock','m',x=>x.sum.s,(g,n)=>`Play ${g} speed ${s(n,'round','rounds')}`,[[1,'On your marks'],[10,'Sprinter'],[50,'Lives for the clock']]);
-for(const[k,ic,c,n,h]of[['spell','fixes','l','Speller','Spell it'],['match','pairs','m','Matchmaker','Match up'],['hear','ear','b','Good listener','Listening'],['num','numbers','q','Number cruncher','Numbers']])F('play','g'+k,ic,c,x=>x.ev['g_'+k]||0,(g,n)=>n==1?`Finish a round of ${h}`:`Finish ${g} rounds of ${h}`,[[1,n],[10,n+' II'],[50,n+' III']]);
+for(const[k,ic,c,n,h]of[['spell','fixes','l','Speller','Spell it'],['match','pairs','m','Matchmaker','Match up'],['hear','ear','b','Good listener','Listening'],['lis','wave','m','Sharp ears','Listen and build'],['num','numbers','q','Number cruncher','Numbers']])F('play','g'+k,ic,c,x=>x.ev['g_'+k]||0,(g,n)=>n==1?`Finish a round of ${h}`:`Finish ${g} rounds of ${h}`,[[1,n],[10,n+' II'],[50,n+' III']]);
 F('play','ms','bolt','y',x=>x.ms,(g,n)=>`Finish ${g} daily ${s(n,'mission','missions')}`,[[1,'Mission done'],[10,'Agent'],[25,'Special agent'],[50,'Top agent'],[100,'Hundred missions'],[250,'Legendary agent']]);
 F('play','m3','target','c',x=>x.msAll,(g,n)=>`Finish all three missions in a day${s(n,'',`, ${g} times`)}`,[[1,'Clean sweep'],[7,'Seven sweeps'],[30,'Thirty sweeps']]);
 

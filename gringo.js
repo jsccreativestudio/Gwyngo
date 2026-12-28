@@ -14,9 +14,17 @@ const GRINGO=(A)=>{
 const {$,S,esc,M,P2,I,bare,fold,find,D,met,earn,bump,save,reveal,pop,word,toast,nw}=A;
 const g={sc:null,on:0,guess:'',warn:0,ms:[],id:[],tgt:null,st:'',err:'',help:0,ctl:null,mic:'kb',hear:0,no:0,cmp:'',tip:''};   // cmp: '' the conversation, 'live' listening, 'sure' just heard, 'kb' talking through the keyboard, 'type' typing
 const keep=()=>{try{localStorage.setItem('es-gringo',JSON.stringify({on:g.on?Date.now():0,sc:g.sc,ms:g.ms.slice(-40),id:g.id}))}catch(e){}};
-try{const o=JSON.parse(localStorage.getItem('es-gringo')||'null');if(o&&SCN.some(s=>s[0]==o.sc)&&Array.isArray(o.ms)){g.sc=o.sc;g.ms=o.ms;g.id=Array.isArray(o.id)?o.id:[];g.on=Date.now()-o.on<12e4&&location.hash=='#gringo'?1:0}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('es-gringo')||'null');if(o&&SCN.some(s=>s[0]==o.sc)&&Array.isArray(o.ms)){g.sc=o.sc;g.ms=o.ms;g.ms.forEach(m=>delete m.pend);g.id=Array.isArray(o.id)?o.id:[];g.on=Date.now()-o.on<12e4&&location.hash=='#gringo'?1:0}}catch(e){}
 const first=()=>(D().set.gm||'ears')=='ears',vox=()=>D().set.gv||'airy',scn=()=>SCN.find(s=>s[0]==g.sc),vname=()=>A.claude()&&vox()!='phone'?VOX.find(v=>v[0]==vox())[1]:A.phone()||'None here';
 const IC={mic:P2('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>'),up:P2('<path d="M12 19V5.500M6 11l6-6 6 6"/>'),new:P2('<path d="M12 5v14M5 12h14"/>'),x:P2('<path d="M7 7l10 10M17 7L7 17"/>'),kb:P2('<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h.01M10.300 10h.01M13.700 10h.01M17 10h.01M8.500 14h7"/>'),idea:P2('<path d="M9.500 18h5M10.500 21h3M12 3a6.200 6.200 0 0 0-3.700 11.200c.7.5 1.200 1.200 1.200 2V17h5v-.8c0-.8.5-1.500 1.200-2A6.200 6.200 0 0 0 12 3z"/>'),opt:P2('<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'),echo:P2('<path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/>'),chat:P2('<path d="M5 5h14a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 16h-7l-4.500 4v-4H5a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 5 5z"/>'),bar:P2('<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/>'),meet:P2('<circle cx="9" cy="8.500" r="3.300"/><path d="M3 19c.4-3.300 2.800-5 6-5s5.600 1.700 6 5M16 5.600a3.300 3.300 0 0 1 0 5.800M18 14.600c1.700.8 2.700 2.300 3 4.400"/>'),way:P2('<path d="M12 21c4.300-4.300 6.500-7.700 6.500-10.500a6.500 6.500 0 0 0-13 0C5.500 13.300 7.700 16.700 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>'),plan:P2('<rect x="4" y="5.500" width="16" height="14" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>'),day:P2('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>'),stop:P2('<rect x="7" y="7" width="10" height="10" rx="2"/>',1)};
+/* The screen is updated in place: only what changed is touched. Buttons stay put under your finger, and nothing that's moving starts again. */
+const set=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},txt=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+function morph(a,b){if(a.nodeType==3){if(a.data!=b.data)a.data=b.data;return}
+ for(const x of[...a.attributes])if(!b.hasAttribute(x.name))a.removeAttribute(x.name);for(const x of b.attributes)if(a.getAttribute(x.name)!=x.value)a.setAttribute(x.name,x.value);
+ const old=new Map();for(const c of a.children)if(c.dataset.mk)old.set(c.dataset.mk,c);let at=a.firstChild;
+ for(const n of[...b.childNodes]){const k=n.dataset?.mk,o=k?old.get(k):null;if(o){if(o!=at)a.insertBefore(o,at);else at=at.nextSibling;morph(o,n)}else if(!k&&at&&!at.dataset?.mk&&at.nodeType==n.nodeType&&at.nodeName==n.nodeName){const c=at;at=at.nextSibling;morph(c,n)}else a.insertBefore(n,at)}
+ while(at){const n=at.nextSibling;at.remove();at=n}}
+const stage=h=>{const v=$('view');if(!$('thr'))return void(v.innerHTML=h);const t=document.createElement('template');t.innerHTML=h.trim();morph($('thr'),t.content.firstElementChild)};
 const orb=c=>`<span class="orb ${c||''}" aria-hidden="true"><i></i></span>`;
 
 /* ---------- comparing what was heard with what you meant to say ---------- */
@@ -32,12 +40,12 @@ const flag=es=>{const k='gr~'+es.slice(0,90),o=D().fl[k]?.on;return`<button clas
 const words=(m,i)=>m.es.split(/(\s+)/).map(t=>/\p{L}/u.test(t)?`<button class="gw ${m.un?.includes(bare(t))?'un':''}" data-gw="${esc(bare(t))}">${esc(t)}</button>`:esc(t)).join('');
 /* The screen shows one exchange at a time: what you said, then what she says. Everything before that is under Earlier. */
 function hers(m,i,dim){const show=m.oe||!first();
- return`<div class="gh ${dim?'dim':''}"><button class="oplay" data-gs="${i}" aria-label="Hear her again">${orb('')}</button>
+ return`<div class="gh ${dim?'dim':''}" data-mk="m${i}"><button class="oplay" data-gs="${i}" aria-label="Hear her again">${orb('')}</button>
  ${show?`<p class="ghl" lang="es">${words(m)}</p>`:`<button class="lis" data-gs="${i}" aria-label="Play what she said"><span class="wav">${'<i></i>'.repeat(17)}</span></button>`}
  <div class="gx" ${m.oen?'':'hidden'}><p>${esc(m.en||'')}</p>${i?flag(m.es):''}</div>
- <div class="ga pl">${show?'':`<button data-ges="${i}">Show Spanish</button>`}${m.en?`<button data-gen="${i}" aria-expanded="${!!m.oen}">${m.oen?'Hide English':'English'}</button>`:''}<button data-gslow="${i}">Slower</button>${echo()?'<button data-gnext="1">Skip</button>':show?`<button data-gsay="${i}">Say it back</button>`:''}</div></div>`}
+ <div class="ga pl">${show?'':`<button data-ges="${i}">Show Spanish</button>`}${m.en||m.pend?`<button data-gen="${i}" ${m.en?'':'disabled'} aria-expanded="${!!m.oen}">${m.oen?'Hide English':'English'}</button>`:''}<button data-gslow="${i}">Slower</button>${echo()?'<button data-gnext="1">Skip</button>':show?`<button data-gsay="${i}">Say it back</button>`:''}</div></div>`}
 function yours(m,i){const r=m.res,ok=r?.filter(x=>x[1]).length,off=r?.filter(x=>!x[1])||[];
- return`<div class="gy"><span class="small soft">You said</span><p class="gyl" lang="es">${r?r.map(x=>`<button class="gw ${x[1]?'ok':'no'}" data-gone="${esc(x[0])}">${esc(x[0])}</button>`).join(' '):esc(m.es)}</p>
+ return`<div class="gy" data-mk="m${i}"><span class="small soft">You said</span><p class="gyl" lang="es">${r?r.map(x=>`<button class="gw ${x[1]?'ok':'no'}" data-gone="${esc(x[0])}">${esc(x[0])}</button>`).join(' '):esc(m.es)}</p>
  ${r?`<p class="small soft">${m.eng?'Your phone was listening in English, so this wasn\'t a fair try. ':ok==r.length?'Every word came through.':`${ok} of ${r.length} words came through.${off[0][2]?` “${esc(off[0][0])}” was heard as “${esc(off[0][2])}”.`:''}`}${m.of&&ok<r.length?` <button class="lnk" data-gagain="${i}">Try again</button>`:''}</p>`:''}
  ${m.fix&&!(r&&bare(m.fix)==bare(m.of||''))?`<div class="fix"><span class="small soft">Better</span><p class="ges" lang="es">${esc(m.fix)}</p>${m.why?`<p class="small">${esc(m.why)}</p>`:''}<div class="ga"><button data-gt="${esc(m.fix)}">${I.ear}Hear it</button><button data-gfix="${i}">${IC.mic}Say it</button></div></div>`:m.fix&&m.why?`<p class="small soft">${esc(m.why)}</p>`:m.good&&!off.length?`<p class="okl">${I.fixes}Good Spanish</p>`:''}</div>`}
 const lastOf=w=>{for(let i=g.ms.length-1;i>=0;i--)if(g.ms[i].w==w)return i;return -1};
@@ -53,28 +61,30 @@ function draw(){const on=S.v=='gringo'&&g.on,c=on&&g.cmp;$('gtop').hidden=$('gbo
   ${more?`<button class="btn go" data-gcont="1">Carry on: ${scn()[1].toLowerCase()}</button>`:off?'<button class="btn go" data-gsc="echo">Say it back</button>':'<button class="btn go" data-gsc="chat">Just chat</button>'}
   ${off?`<p class="soft gof">She says a line you've learned, and you repeat it. Each word shows whether it came through.</p><p class="small soft gof jo">Live chats with Gwyngo need Claude, so they're in the Claude version. Your progress can move between the two in Settings.</p><a class="lkb jo" style="justify-self:center" href="https://claude.ai/artifact/BoqSbLdKz6NVJLQynQiUYj" target="_blank" rel="noopener">Open Gwyngo live in Claude${I.go}</a>`:`<div class="gsc"><h3>${more?'Or start a new one':'Or pick a scene'}</h3>${SCN.filter(s=>more||s[0]!='chat').map(s=>`<button class="${{chat:'q',bar:'y',meet:'c',way:'m',plan:'b',day:'l',echo:'n'}[s[0]]}" data-gsc="${s[0]}"><i>${IC[s[0]]}</i><span><b>${s[1]}</b><span class="small soft">${s[2]}</span></span>${I.go}</button>`).join('')}</div>`}
   <button class="gopt" data-gopts="1">${IC.opt}<span>${first()?'Listen first':'Read along'}<em>${vname()}</em></span>${I.go}</button></div>`;return}
- $('gname').textContent=scn()[1];$('gold').hidden=g.ms.length<3;
+ txt($('gname'),scn()[1]);$('gold').hidden=g.ms.length<3;
  const a=lastOf('g'),b=lastOf('me'),t=g.st=='think';
- if(g.tgt){$('view').innerHTML=`<div class="stg" id="thr"><div class="gh"><span class="small soft">Say this</span><p class="ghl" lang="es">${esc(g.tgt.es)}</p><div class="ga pl"><button data-gt="${esc(g.tgt.es)}">${I.ear}Hear it</button><button data-gone="${esc(g.tgt.es)}">Slower</button><button data-gdrop="1">Cancel</button></div></div></div>`;return comp()}
- $('view').innerHTML=`<div class="stg" id="thr">${b<0?'':b<a?yours(g.ms[b],b):''}${hers(g.ms[a],a,b>a)}${b>a?yours(g.ms[b],b):''}${echo()&&b>a?'<button class="btn go gnx" data-gnext="1">Next line</button>':''}${t?`<div class="gwait"><div class="dotsy"><i></i><i></i><i></i></div></div>`:''}${g.err?`<div class="gerr"><p>${esc(g.err)}</p>${g.retry?'<button class="btn" data-gretry="1">Try again</button>':''}</div>`:''}
- ${g.help&&!t&&g.id.length&&!g.tgt?`<div class="hlp"><h3>Things you could say</h3>${g.id.map((d,i)=>`<div class="idea ${d[2]?'op':''}"><button data-gid="${i}"><span>${esc(d[1])}</span></button>${d[2]?`<p class="ges" lang="es">${esc(d[0])}</p><div class="ga"><button data-gt="${esc(d[0])}">${I.ear}Hear it</button><button data-gpick="${i}">${IC.mic}Say this one</button></div>`:''}</div>`).join('')}</div>`:''}</div>`;
- comp()}
+ if(g.tgt){stage(`<div class="stg" id="thr"><div class="gh" data-mk="say"><span class="small soft">Say this</span><p class="ghl" lang="es">${esc(g.tgt.es)}</p><div class="ga pl"><button data-gt="${esc(g.tgt.es)}">${I.ear}Hear it</button><button data-gone="${esc(g.tgt.es)}">Slower</button><button data-gdrop="1">Cancel</button></div></div></div>`);return comp()}
+ stage(`<div class="stg" id="thr">${b<0?'':b<a?yours(g.ms[b],b):''}${hers(g.ms[a],a,b>a)}${b>a?yours(g.ms[b],b):''}${echo()&&b>a?'<button class="btn go gnx" data-gnext="1">Next line</button>':''}${t?`<div class="gwait" data-mk="w"><div class="dotsy"><i></i><i></i><i></i></div>${g.slow?'<p class="small soft">Still thinking. This one is taking a while.</p><button class="lnk" data-gstopw="1">Stop waiting</button>':''}</div>`:''}${g.err?`<div class="gerr" data-mk="e"><p>${esc(g.err)}</p>${g.retry?'<button class="btn" data-gretry="1">Try again</button>':''}</div>`:''}
+ ${g.help&&!t&&g.id.length&&!g.tgt?`<div class="hlp" data-mk="h"><h3>Things you could say</h3>${g.id.map((d,i)=>`<div class="idea ${d[2]?'op':''}"><button data-gid="${i}"><span>${esc(d[1])}</span></button>${d[2]?`<p class="ges" lang="es">${esc(d[0])}</p><div class="ga"><button data-gt="${esc(d[0])}">${I.ear}Hear it</button><button data-gpick="${i}">${IC.mic}Say this one</button></div>`:''}</div>`).join('')}</div>`:''}</div>`);
+ comp();const m=$('main');m.classList.toggle('ov',m.scrollHeight>m.clientHeight+2)}
 /* The card you speak or type into. It sits at the top, so the phone keyboard never has to push the page up. */
 function comp(){if(!(S.v=='gringo'&&g.on))return;stat();const h=g.ms[lastOf('g')],c=g.cmp,v=$('gin').value.trim();
- $('gstuck').hidden=!(g.id.length&&!g.tgt&&g.st!='think');$('gstuck').setAttribute('aria-pressed',!!g.help);
+ $('gstuck').hidden=echo();$('gstuck').disabled=!(g.id.length&&!g.tgt&&g.st!='think');$('gbox').querySelector('[data-gtype]').disabled=g.st=='think';$('gstuck').setAttribute('aria-pressed',!!g.help);
  if(!c)return;const kb=c=='kb'||c=='type',sure=c=='sure',gs=c=='guess',md=c=='mend';$('gcmp').className=kb?'up':'mid';
- const say=g.tgt&&!(echo()&&first()&&!h.oe)?g.tgt.es:first()&&!h.oe?'':h.es;$('gctx').innerHTML=gs||md?`<span class="small">Your phone heard “${esc(v)}”</span>`:say?`<b lang="es">${esc(say)}</b><button data-gt="${esc(say)}" aria-label="Hear it">${I.ear}</button>`:`<button data-gs="${lastOf('g')}">${I.ear}Hear her again</button>`;
- const hv=c=='kb'&&g.guess;$('gin').hidden=!kb;$('gin').classList.toggle('hrd',!!hv);$('glive').hidden=kb&&!hv;$('glive').textContent=gs||hv?g.guess:md?'Working out the Spanish…':v||(c=='live'?'Speak now…':'');$('glive').classList.toggle('mt',md||!gs&&!hv&&!v);$('gacc').hidden=c!='type';$('gguess').hidden=!gs;
- $('ghint').innerHTML=c=='kb'?(hv?'Is this right? Send it, or keep talking.':g.wait?'Working out the Spanish…':g.warn?'I couldn\'t make that out. <button class="lnk" data-ghow="1">Check your keyboard is in Spanish</button>':v?'':'Hold the globe key and pick Español,<br>then tap the keyboard\'s microphone.'):gs?'Is this what you said?':sure?'<span class="gbar"><i></i></span>':'';
+ const say=g.tgt&&!(echo()&&first()&&!h.oe)?g.tgt.es:first()&&!h.oe?'':h.es;set($('gctx'),gs||md?`<span class="small">Your phone heard “${esc(v)}”</span>`:say?`<b lang="es">${esc(say)}</b><button data-gt="${esc(say)}" aria-label="Hear it">${I.ear}</button>`:`<button data-gs="${lastOf('g')}">${I.ear}Hear her again</button>`);
+ const hv=c=='kb'&&g.guess;$('gin').hidden=!kb;$('gin').classList.toggle('hrd',!!hv);$('glive').hidden=kb&&!hv;txt($('glive'),gs||hv?g.guess:md?'Working out the Spanish…':v||(c=='live'?'Speak now…':''));$('glive').classList.toggle('mt',md||!gs&&!hv&&!v);$('gacc').hidden=c!='type';$('gguess').hidden=!gs;
+ set($('ghint'),g.busy?'Checking…':c=='kb'?(hv?'Is this right? Send it, or keep talking.':g.wait?'Working out the Spanish…':g.warn?'I couldn\'t make that out. <button class="lnk" data-ghow="1">Check your keyboard is in Spanish</button>':v?'':'Hold the globe key and pick Español,<br>then tap the keyboard\'s microphone.'):gs?'Is this what you said?':sure?'<span class="gbar"><i></i></span>':'');
  $('gin').placeholder=c=='kb'?'Your words appear here':g.tgt?'Type it here':'Type in Spanish';
- $('gcs').hidden=!kb;const b=$('gsend'),k=v?'up':c=='kb'?'mic':'up';if(b.dataset.k!=k){b.innerHTML=IC[k];b.dataset.k=k}b.classList.toggle('w',!v);b.setAttribute('aria-label',v?'Send':'Your keyboard has the microphone');$('gcl').hidden=kb;$('gsure').hidden=!sure;$('gstop').hidden=c!='live';room()}
-function stat(){const t=g.st=='think',b=$('gmic');b.innerHTML=IC.mic;b.disabled=t;b.classList.toggle('w',t);$('gst').textContent=t?'She\'s thinking':g.st=='talk'?'Tap to answer':g.tgt?'Tap and say it':'Tap to speak';$('view').querySelector('.gh:not(.dim) .orb')?.classList.toggle('talk',g.st=='talk'&&!A.starting());$('view').querySelector('.gh:not(.dim) .orb')?.classList.toggle('think',t)}
+ $('gcs').hidden=!kb;const b=$('gsend'),k=v?'up':c=='kb'?'mic':'up';if(b.dataset.k!=k){b.innerHTML=IC[k];b.dataset.k=k}b.classList.toggle('w',!v);b.classList.toggle('bz',!!g.busy);b.setAttribute('aria-label',v?'Send':'Your keyboard has the microphone');$('gcl').hidden=kb;$('gsure').hidden=!sure;$('gstop').hidden=c!='live';room()}
+function stat(){const t=g.st=='think',b=$('gmic');set(b,IC.mic);b.disabled=t;b.classList.toggle('w',t);txt($('gst'),t?'She\'s thinking':g.st=='talk'?'Tap to answer':g.tgt?'Tap and say it':'Tap to speak');$('view').querySelector('.gh:not(.dim) .orb')?.classList.toggle('talk',g.st=='talk'&&!A.starting());$('view').querySelector('.gh:not(.dim) .orb')?.classList.toggle('think',t)}
 const down=b=>{const m=$('main');requestAnimationFrame(()=>m.scrollTo({top:g.help?m.scrollHeight:Math.max(0,m.scrollHeight-m.clientHeight),behavior:M.off()||b?'auto':'smooth'}))};
 const redraw=()=>{const y=$('main').scrollTop;draw();$('main').scrollTop=y};
 const enter=()=>{const e=$('thr')?.lastElementChild;if(e)M.an(e,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:320})};
 
 /* ---------- voice ---------- */
-let sn=0;async function talk(t,slow){const k=++sn;if(g.st!='think'){g.st='talk';if(S.v=='gringo'&&g.on)stat()}try{await A.speak(t,{voice:vox(),rate:slow?.7:.9})}catch(e){}if(k==sn&&g.st=='talk'){g.st='';if(S.v=='gringo'&&g.on)stat()}}
+let sn=0;async function talk(t,slow){const k=++sn;if(g.st!='think'&&A.audible()){g.st='talk';if(S.v=='gringo'&&g.on)stat()}let ok=true;try{ok=await A.speak(t,{voice:vox(),rate:slow?.7:.9})}catch(e){ok=false}
+ if(ok===false&&S.v=='gringo'&&g.on){const h=g.ms[lastOf('g')];if(h&&h.es==t&&!h.oe&&first()){h.oe=1;keep();redraw()}}   // nothing to hear, so show the words
+ if(k==sn&&g.st=='talk'){g.st='';if(S.v=='gringo'&&g.on)stat()}}
 const hush=()=>{sn++;A.hush();if(g.st=='talk')g.st=''};
 
 /* ---------- a conversation ---------- */
@@ -108,18 +118,18 @@ WHY: if you fixed it, the reason in under 14 plain English words. Otherwise leav
 A: a short reply he could give to your ES line, in Spanish | the same in English
 B: a different reply, in Spanish | in English`}
 const read=t=>{const o={};for(const l of t.split('\n')){const m=l.match(/^\s*\**(ES|EN|FIX|WHY|A|B)\**:\**\s*(.*)$/);if(m)o[m[1]]=m[2].trim()}return o};
-async function reply(){g.err='';g.retry=0;g.st='think';g.help=0;g.id=[];redraw();down();const ctl=g.ctl=new AbortController(),sample=await Promise.race([A.sample(),new Promise(r=>setTimeout(r,15000,null))]);if(ctl.signal.aborted)return;
+async function reply(){g.err='';g.retry=0;g.st='think';g.slow=0;g.help=0;g.id=[];const ctl=g.ctl=new AbortController(),mineNow=()=>g.ctl==ctl;redraw();down();clearTimeout(g.sl);g.sl=setTimeout(()=>{if(mineNow()&&g.st=='think'){g.slow=1;if(S.v=='gringo'&&g.on){redraw();down()}}},9000);const sample=await Promise.race([A.sample(),new Promise(r=>setTimeout(r,15000,null))]);if(ctl.signal.aborted)return;
  if(!sample){g.st='';g.err='Claude isn\'t available on this screen, so she can\'t answer. You can still tap Say it back to practise her line.';redraw();return down()}
  const mine=[...g.ms].reverse().find(m=>m.w=='me'&&!m.echo);let said=null;const fine=t=>{const w=toks(t||'');return w.length>0&&w.length<45&&!w.some(x=>A.rude(x))&&!/^(sorry|i |i'm |the |here |you )/i.test(t)};
- const show=es=>{if(said||!fine(es))return;said={w:'g',es:es.slice(0,300),en:''};g.ms.push(said);g.st='';redraw();enter();down();talk(said.es)};
+ const show=es=>{if(said||!fine(es))return;said={w:'g',es:es.slice(0,300),en:'',pend:1};g.ms.push(said);g.st='';redraw();enter();down();talk(said.es)};
  try{let r,o;for(let n=0;n<2;n++){r=await sample(ask(),{modelTier:'default',effort:'low',cache:false,signal:ctl.signal,onText:({text})=>{if(ctl.signal.aborted)return;const i=text.search(/\n\s*\**EN\**:/);if(i>0)show(read(text.slice(0,i)).ES)}});
   if(ctl.signal.aborted)return;o=read(r.text);if(said||fine(o.ES))break}   // one quiet second try if the answer can't be used
-  if(!said&&!fine(o.ES))throw{code:'odd'};show(o.ES);said.en=(o.EN||'').slice(0,300);
+  if(!said&&!fine(o.ES))throw{code:'odd'};show(o.ES);said.en=(o.EN||'').slice(0,300);delete said.pend;
   await A.vet.load().catch(()=>{});const un=s=>{try{return A.vet.test({es:s,en:'',x:''}).un.map(w=>bare(w))}catch(e){return[]}};said.un=un(said.es);
   const f=(o.FIX||'').replace(/^OK\.?$/i,'').slice(0,240);if(mine){if(f&&bare(f)!=bare(mine.es)&&toks(f).map(snd).join(' ')!=toks(mine.es).map(snd).join(' ')){if(!un(f).length&&fine(f)){mine.fix=f;mine.why=(o.WHY||'').slice(0,160)}}else (mine.good=1,D().ev.gg=(D().ev.gg||0)+1,save(),A.award())}
-  g.id=[o.A,o.B].map(l=>(l||'').split('|').map(x=>x.trim())).filter(a=>a[0]&&a[1]&&fine(a[0])&&!un(a[0]).length).map(a=>a.slice(0,2));keep()}
- catch(e){if(ctl.signal.aborted||e?.code=='cancelled')return;g.retry=1;g.err=e?.code=='not_granted'||e?.code=='sampling_disabled'?'Claude isn\'t switched on for this page, so she can\'t answer. Allow it when you\'re asked, or reopen the app and try again.':e?.code=='rate_limited'?'That\'s enough for now. Give it a little while, then try again.':e?.code=='session_expired'?'You\'ve been signed out of Claude. Sign in, then try again.':'Her answer didn\'t come through.';if(e?.code=='not_granted'||e?.code=='sampling_disabled')g.retry=0}
- if(g.st=='think')g.st='';if(S.v=='gringo'){redraw();if(!g.help&&!g.cmp)down(1)}}
+  if(mineNow())g.id=[o.A,o.B].map(l=>(l||'').split('|').map(x=>x.trim())).filter(a=>a[0]&&a[1]&&fine(a[0])&&!un(a[0]).length).map(a=>a.slice(0,2));keep()}
+ catch(e){if(said)delete said.pend;if(ctl.signal.aborted||e?.code=='cancelled')return;if(!mineNow()||said)return void(S.v=='gringo'&&g.on&&redraw());g.retry=1;g.err=e?.code=='not_granted'||e?.code=='sampling_disabled'?'Claude isn\'t switched on for this page, so she can\'t answer. Allow it when you\'re asked, or reopen the app and try again.':e?.code=='rate_limited'?'That\'s enough for now. Give it a little while, then try again.':e?.code=='session_expired'?'You\'ve been signed out of Claude. Sign in, then try again.':'Her answer didn\'t come through.';if(e?.code=='not_granted'||e?.code=='sampling_disabled')g.retry=0}
+ if(!mineNow())return void(S.v=='gringo'&&g.on&&redraw());if(g.st=='think')g.st='';if(S.v=='gringo'){redraw();if(!g.help&&!g.cmp)down(1)}}
 /* The phone sometimes writes down English for spoken Spanish. Spot it, work out what was meant, and ask. */
 const alien=async t=>{await Promise.race([A.vet.load().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);try{return A.vet.alien(t)}catch(e){return[]}};
 /* One request per thing heard, so pausing and then pressing send never asks twice. '' means it was English, or can't be told. */
@@ -137,23 +147,23 @@ Answer with that Spanish line only. If he really was speaking English, or you ca
 const now=()=>$('gin').value.trim().replace(/\s+/g,' ').slice(0,300),same=(a,b)=>toks(a).map(fold).join(' ')==toks(b).map(fold).join(' ');
 /* While you're still on the speaking card: a second after you stop, read it back in Spanish. */
 async function listen(){const v=now();if(!v||g.cmp!='kb'||g.tgt)return;if(!(await alien(v)).length||g.cmp!='kb'||now()!=v)return;g.wait=1;comp();grow();let t='';try{t=await decode(v)}catch(e){}if(g.cmp!='kb'||now()!=v)return;g.wait=0;g.warn=!t;g.guess=t&&!same(t,v)?t:'';if(t&&!g.guess)g.warn=0;comp();grow();if(g.guess)M.an($('glive'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300})}
-async function submit(){clearTimeout(g.tm);clearTimeout(g.wt);const c=g.cmp,v=now();if(!v||g.busy)return;if(c=='type')return send();if(c=='kb'&&g.guess){$('gin').value=g.guess;return send()}g.busy=1;const bad=(await alien(v)).length;g.busy=0;if(g.cmp!=c)return;if(!bad)return send();if(g.tgt){g.eng=1;return send()}
+async function submit(){clearTimeout(g.tm);clearTimeout(g.wt);const c=g.cmp,v=now();if(!v||g.busy)return;if(c=='type')return send();if(c=='kb'&&g.guess){$('gin').value=g.guess;return send()}g.busy=1;comp();const bad=(await alien(v)).length;g.busy=0;if(g.cmp!=c)return;comp();if(!bad)return send();if(g.tgt){g.eng=1;return send()}
  $('gin').blur();g.cmp='mend';g.guess='';comp();try{const t=await decode(v);if(g.cmp!='mend')return;if(!t||same(t,v))return send();g.guess=t;g.cmp='guess';comp();M.an($('glive'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300})}catch(e){if(g.cmp=='mend')send()}}
 function send(){clearTimeout(g.tm);const v=$('gin').value.trim().replace(/\s+/g,' ').slice(0,300);if(!v||g.st=='think')return;const t=g.tgt;$('gin').value='';$('gin').blur();g.cmp='';g.err='';g.help=0;hush();
- const res=t?match(t.es,v):null,m={w:'me',es:v,res,echo:t?.echo?1:0};if(t)m.of=t.es;if(g.eng)m.eng=1;g.eng=0;g.warn=g.wait=0;g.guess='';g.ms.push(m);g.tgt=null;const ok=res?.every(x=>x[1]);keep();
- if(m.echo){if(ok&&!g.ms.some(x=>x!=m&&x.echo&&x.of==m.of&&x.res?.every(y=>y[1]))){D().ev.ge=(D().ev.ge||0)+1;earn(5);A.buzz()}redraw();enter();down();return}
- earn(5);bump('t',1);{const E=D().ev,k='gs_'+g.sc;E.gr=(E.gr||0)+1;E[k]=(E[k]||0)+1;E.gl=Math.max(E.gl||0,g.ms.filter(m=>m.w=='me'&&!m.echo).length)}save();reply();enter()}
-const aim=(es,echo)=>{g.tgt={es,echo};g.help=0;g.cmp='';redraw();talk(es)};
+ const res=t?match(t.es,v):null,m={w:'me',es:v,res,echo:t?.echo?1:0};if(t)m.of=t.es;if(g.eng)m.eng=1;g.eng=0;g.warn=g.wait=0;g.guess='';g.ms.push(m);g.tgt=null;g.slow=0;const ok=res?.every(x=>x[1]);keep();
+ if(m.echo){if(ok&&!g.ms.some(x=>x!=m&&x.echo&&x.of==m.of&&x.res?.every(y=>y[1]))){D().ev.ge=(D().ev.ge||0)+1;earn(5);A.buzz()}A.sfx(ok?'right':'pair',1);bump('ts',1);redraw();enter();down();return}
+ earn(5);bump('t',1);bump('ts',1);{const E=D().ev,k='gs_'+g.sc;E.gr=(E.gr||0)+1;E[k]=(E[k]||0)+1;E.gl=Math.max(E.gl||0,g.ms.filter(m=>m.w=='me'&&!m.echo).length)}save();reply();enter()}
+const aim=(es,echo)=>{g.tgt={es,echo};g.help=0;g.cmp='';if(g.mic=='kb')open('kb');else{redraw();$('main').scrollTop=0}talk(es)};
 /* The round button stays in the middle: at the foot of the screen, or just above the keyboard while that's up.
    Some phones don't tell the page how tall the keyboard is, so a safe height is used there. */
-let full=innerHeight;const vv=window.visualViewport;
-function room(){const c=$('gcmp'),up=c.className=='up'&&document.activeElement==$('gin');if(!up){full=Math.max(innerHeight,document.activeElement==$('gin')?full:0);c.style.height='';return}
- const seen=Math.min(innerHeight,vv?.height||innerHeight),h=full-seen>120?seen:navigator.maxTouchPoints?innerHeight-(full<620?262:346):0;c.style.height=h?Math.max(200,h-c.getBoundingClientRect().top)+'px':''}
+let full=innerHeight,kbH={};const vv=window.visualViewport;try{kbH=JSON.parse(localStorage.getItem('es-kb')||'{}')||{}}catch(e){}
+function room(){const c=$('gcmp'),up=c.classList.contains('up')&&document.activeElement==$('gin');if(!up){document.body.classList.remove('short');full=Math.max(innerHeight,document.activeElement==$('gin')?full:0);c.style.height='';return}
+ const seen=Math.min(innerHeight,vv?.height||innerHeight),wide=innerWidth>innerHeight?'w':'t',real=full-seen>120;let kb=kbH[wide]||(full<620?262:346);if(real&&Math.abs(kb-(full-seen))>3){kb=kbH[wide]=full-seen;try{localStorage.setItem('es-kb',JSON.stringify(kbH))}catch(e){}}const h=real?seen:navigator.maxTouchPoints?innerHeight-Math.min(kb,innerHeight*.62):0;document.body.classList.toggle('short',!!h&&h<330);const fit=h?h-c.getBoundingClientRect().top:999;c.classList.toggle('tight',fit<272);c.classList.toggle('mini',fit<200);c.style.height=h?Math.max(116,fit)+'px':''}
 for(const o of[window,vv])o?.addEventListener('resize',()=>{if(document.activeElement!=$('gin'))full=innerHeight;if(g.cmp)room()});
 /* Open and close the speaking card. */
 const open=c=>{if(echo()&&!g.tgt)g.tgt={es:g.ms[lastOf('g')].es,echo:1};if(c!='type')A.vet.load().catch(()=>{});g.warn=0;const f=($('gbox').hidden?$('gsure'):$('gmic')).getBoundingClientRect();g.cmp=c;g.err='';g.tip='';draw();if(c=='kb'||c=='type'){const i=$('gin');i.focus({preventScroll:true});grow();room()}const b=c=='live'?$('gstop'):$('gsend'),n=b.getBoundingClientRect();if(n.width&&f.width)M.an(b,[{transform:`translateY(${f.top+f.height/2-n.top-n.height/2}px) scale(${f.height>60?f.height/n.height:1})`},{transform:'none'}],{duration:380});for(const e of['gctx','gin','glive','ghint'])M.an($(e),[{opacity:0},{opacity:1}],{duration:260})};
-const shutc=()=>{clearTimeout(g.tm);clearTimeout(g.wt);g.guess='';g.wait=g.warn=0;if(g.hear)halt();$('gin').value='';$('gin').blur();g.cmp='';if(echo())g.tgt=null;draw()};
-const grow=()=>{const i=$('gin');i.style.height='auto';i.style.height=Math.min(i.scrollHeight,112)+'px'};
+const shutc=()=>{clearTimeout(g.tm);clearTimeout(g.wt);g.guess='';g.wait=g.warn=0;if(g.hear)halt();$('gin').value='';$('gin').blur();g.cmp='';g.busy=0;g.tgt=null;draw()};
+const sized=window.CSS?.supports?.('field-sizing','content'),grow=()=>{if(sized)return;const i=$('gin');i.style.height='auto';i.style.height=Math.min(i.scrollHeight,112)+'px'};
 /* Heard you: show it for a moment, then send it, unless you want to change it. */
 const heard=()=>{if(S.v!='gringo'||!g.on||g.cmp!='live')return;if(!$('gin').value.trim()){g.cmp='';g.err='I didn\'t hear anything. Tap the microphone and try again.';g.retry=0;return redraw()}g.cmp='sure';comp();clearTimeout(g.tm);g.tm=setTimeout(submit,1900)};
 
@@ -189,7 +199,7 @@ function tap(d,b){
  if(d.gsc)return begin(d.gsc),1;
  if(d.gm){D().set.gm=d.gm;D().set.t=Date.now();save();draw();opts();return 1}
  if(d.gv){D().set.gv=d.gv;D().set.t=Date.now();save();draw();opts();talk('Hola, Joel. ¿Hablamos un poco?');return 1}
- if(d.gcont){const f=orbAt();g.on=1;keep();draw();down(1);enterc(f);return 1}
+ if(d.gcont){const f=orbAt();g.on=1;g.tgt=null;g.cmp='';keep();draw();down(1);enterc(f);return 1}
  if(d.gnext)return next(),1;if(d.gopts)return opts(),1;if(d.gyes){$('gin').value=g.guess;send();return 1}
  const m=g.ms[+(d.gs??d.gslow??d.ges??d.gen??d.gsay??d.gfix??d.gagain??-1)];
  if(d.gs!=null||d.gslow!=null)return talk(m.es,d.gslow!=null),1;
@@ -203,8 +213,9 @@ function tap(d,b){
  if(d.gpick)return aim(g.id[+d.gpick][0],0),1;
  if(d.gdrop){g.tgt=null;redraw();return 1}
  if(d.gretry)return reply(),1;
+ if(d.gstopw){g.ctl?.abort();g.st='';g.slow=0;g.err='Stopped. Your line is still here.';g.retry=1;redraw();return 1}
  return 0}
 function leave(){g.on=0;keep();clearTimeout(g.tm);if(g.st=='think'){g.ctl?.abort();g.st='';g.err='She was cut off when you left.';g.retry=1}hush();g.cmp='';if(g.hear)halt();$('gin').value='';$('gin').blur();document.body.classList.remove('gon');$('gtop').hidden=$('gbox').hidden=$('gcmp').hidden=true;$('main').hidden=false}
 $('gin').addEventListener('input',()=>{g.warn=g.wait=0;g.guess='';comp();grow();clearTimeout(g.wt);if(g.cmp=='kb')g.wt=setTimeout(listen,1200)});for(const t of['focus','blur'])$('gin').addEventListener(t,()=>setTimeout(room,60));$('gsend').addEventListener('pointerdown',e=>e.preventDefault());$('gin').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();submit()}});
 micSetup();
-return{draw(){if(g.on&&g.sc)draw();else{g.on=0;draw()}},talk,tap,leave,orb,on:()=>!!g.on,exit,match,g,read,ask,stat:()=>{if(S.v=='gringo'&&g.on)stat()}}};
+return{start(id){begin(id)},draw(){setTimeout(()=>A.vet.load().catch(()=>{}),700);if(g.on&&g.sc)draw();else{g.on=0;draw()}},talk,tap,leave,orb,on:()=>!!g.on,exit,match,g,read,ask,stat:()=>{if(S.v=='gringo'&&g.on)stat()}}};
