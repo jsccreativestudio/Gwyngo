@@ -1,6 +1,6 @@
 /* The badge library. Each family is one thing you do, with steps that get harder.
    A badge is only ever read from what's saved, so anything you've already done counts. Never change an id: earned badges are stored against it. */
-const BCAT=[['days','Showing up','fire','c'],['xp','Points and levels','bolt','y'],['les','Lessons','learn','b'],['word','Words','words','m'],['gr','Gringo','gringo','y'],['sen','Sentences','build','l'],['gram','Grammar','grammar','b'],['play','Practice','practise','q'],['acc','Getting it right','target','m'],['sl','Real talk','talk','c'],['odd','Special moments','gift','b']];
+const BCAT=[['days','Showing up','fire','c'],['xp','Points and levels','bolt','y'],['les','Lessons','learn','b'],['word','Words','words','m'],['gr','Gwyngo','gringo','y'],['sen','Sentences','build','l'],['gram','Grammar','grammar','b'],['play','Practice','practise','q'],['acc','Getting it right','target','m'],['sl','Real talk','talk','c'],['odd','Special moments','gift','b']];
 const BADGES=(LSN,UNITS)=>{
 const L=[];
 /* cat, family key, icon, colour, what it reads, what to do, steps: [goal, name, id if it isn't key+goal] */
@@ -29,16 +29,16 @@ for(const[c,n,a,b]of[['c','people','People person','Full house'],['b','doing','G
  F('word','wc_'+c+'_','words',c,x=>x.met_[c]||0,g=>`Meet ${g} ${n} words`,[[10,a],[c=='q'?20:25,b]]);
  one('word','wk_'+c,'star',c,x=>(x.known_[c]||0)/10>=1?1:0,`${a} for good`,`Know 10 ${n} words by heart`)}
 
-F('gr','gr','gringo','y',x=>x.ev.gr||0,(g,n)=>`Say ${s(n,'something',g+' things')} to Gringo`,[[1,'First words out loud'],[10,'Breaking the ice'],[25,'Chatty'],[50,'Good company'],[100,'A hundred replies'],[250,'Old friends'],[500,'Never shuts up'],[1000,'A thousand replies']]);
+F('gr','gr','gringo','y',x=>x.ev.gr||0,(g,n)=>`Say ${s(n,'something',g+' things')} to Gwyngo`,[[1,'First words out loud'],[10,'Breaking the ice'],[25,'Chatty'],[50,'Good company'],[100,'A hundred replies'],[250,'Old friends'],[500,'Never shuts up'],[1000,'A thousand replies']]);
 F('gr','gl','chat','q',x=>x.ev.gl||0,g=>`Give ${g} replies in one conversation`,[[5,'Proper chat'],[10,'Lost track of time'],[20,'Put the world to rights']]);
-F('gr','gg','fixes','m',x=>x.ev.gg||0,(g,n)=>`Say ${s(n,'something Gringo doesn\'t need to correct',g+' things Gringo doesn\'t need to correct')}`,[[1,'No notes'],[10,'Ten without a fix'],[50,'Hard to fault'],[100,'Smooth talker'],[250,'Sounds natural']]);
+F('gr','gg','fixes','m',x=>x.ev.gg||0,(g,n)=>`Say ${s(n,'something Gwyngo doesn\'t need to correct',g+' things Gwyngo doesn\'t need to correct')}`,[[1,'No notes'],[10,'Ten without a fix'],[50,'Hard to fault'],[100,'Smooth talker'],[250,'Sounds natural']]);
 F('gr','ge','ear','b',x=>x.ev.ge||0,(g,n)=>`Say a line back so every word comes through${s(n,'',`, ${g} times`)}`,[[1,'Loud and clear'],[10,'Clear speaker'],[50,'Crystal clear']]);
 for(const[k,n,h]of[['chat','Small talk pro','Just chat'],['bar','Regular at the bar','Order in a bar'],['meet','Life of the party','Meet someone'],['way','Knows the way','Ask the way'],['plan','Social planner','Make plans'],['day','How was your day?','About your day']])L.push({id:'gs'+k,cat:'gr',fam:'gs'+k,ic:'gringo',k:{chat:'q',bar:'y',meet:'c',way:'m',plan:'b',day:'l'}[k],v:x=>x.ev['gs_'+k]||0,g:5,n,how:`Give 5 replies in “${h}”`,i:0,of:1});
-F('gr','gsn','gringo','l',x=>x.scenes,g=>`Try ${g} of Gringo's scenes`,[[3,'Out and about'],[6,'Seen every scene']]);
+F('gr','gsn','gringo','l',x=>x.scenes,g=>`Try ${g} of Gwyngo's scenes`,[[3,'Out and about'],[6,'Seen every scene']]);
 
 F('sen','b','build','l',x=>x.sum.b,(g,n)=>`Win ${g} sentence ${s(n,'challenge','challenges')}`,[[1,'First sentence'],[10,'Bricklayer'],[25,'Site manager'],[50,'Architect'],[100,'Master builder'],[250,'Built a city']]);
 F('sen','ch','chat','q',x=>x.ev.chat||0,(g,n)=>`Finish the written chat${s(n,'',` ${g} times`)}`,[[1,'Small talker','chat'],[5,'Keeps talking'],[20,'Knows the script']]);
-F('sen','t','chat','c',x=>x.sum.t,g=>`Give ${g} replies, to Gringo or in the chat`,[[10,'Ten replies'],[50,'Always answers'],[100,'Hundred replies'],[300,'Good talker'],[750,'Could talk all day']]);
+F('sen','t','chat','c',x=>x.sum.t,g=>`Give ${g} replies, to Gwyngo or in the chat`,[[10,'Ten replies'],[50,'Always answers'],[100,'Hundred replies'],[300,'Good talker'],[750,'Could talk all day']]);
 
 F('gram','gt','grammar','b',x=>x.gmt,(g,n)=>n==15?'Practise every grammar rule':`Practise ${g} grammar ${s(n,'rule','rules')}`,[[1,'Rule of one'],[5,'Making sense'],[10,'Rule book'],[15,'Knows the rules']]);
 F('gram','g3','star','y',x=>x.gm3,(g,n)=>`Get 3 stars on ${n==15?'every grammar rule':g+' grammar '+s(n,'rule','rules')}`,[[1,'Stickler'],[5,'Sharp eye'],[10,'Grammar guru'],[15,'No slip gets past']]);
