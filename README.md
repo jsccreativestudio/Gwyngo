@@ -1,4 +1,4 @@
-# Gwyngo
+# Joelinho
 
 A small Spanish-learning app. The files in this top folder are the finished app. They are made by `source/build.py`, so don't edit them by hand.
 

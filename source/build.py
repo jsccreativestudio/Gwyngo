@@ -1,4 +1,4 @@
-"""Builds Gwyngo, the Home Screen app, from source/app (the same files the Claude version uses) into the top folder of this repository.
+"""Builds Joelinho, the Home Screen app, from source/app (the same files the Claude version uses) into the top folder of this repository.
 Run: python3 source/build.py"""
 import re,os,shutil,hashlib,json,subprocess
 from datetime import datetime
@@ -6,22 +6,24 @@ from zoneinfo import ZoneInfo
 H=os.path.dirname(os.path.abspath(__file__))+'/';S=H+'app/';O=os.path.dirname(H[:-1])+'/'
 OWN=lambda f:os.path.isfile(O+f) and f not in('README.md','CNAME') and not f.startswith('.')
 for f in filter(OWN,os.listdir(O)):os.remove(O+f)
-JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','gringo.js','grammar.js','badges.js','app.js','dict.js']
+JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','pets.js','gringo.js','grammar.js','badges.js','app.js','dict.js']
 for f in JS:shutil.copy(S+f,O+f)
 for a in('latin','latin-ext'):shutil.copy(H+f'font/figtree-{a}.woff2',O+f'figtree-{a}.woff2')
 shutil.copy(H+'cover.jpg',O+'cover.jpg')  # the picture shown when the link is shared
+SP=sorted(os.listdir(H+'splash'))  # the picture iPhones show while the app opens, one for each screen size
+for f in SP:shutil.copy(H+'splash/'+f,O+f)
 shutil.copy(H+'font/LICENSE.txt',O+'figtree-LICENSE.txt')
-for n in(180,192,512):subprocess.run(['rsvg-convert','-w',str(n),'-h',str(n),H+'icon.svg','-o',O+f'gwyngo-{n}.png'],check=True)
+for n in(180,192,512):subprocess.run(['rsvg-convert','-w',str(n),'-h',str(n),H+'icon.svg','-o',O+f'joelinho-{n}.png'],check=True)
 h=open(S+'index.html').read()
 h=re.sub(r'<link rel="icon" type="image/svg[^>]*>\n?','',h)
 h=re.sub(r'<meta name="claude:search"[^>]*>\n?','',h)
 a='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">';assert a in h
-h=h.replace(a,'''<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26314a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Gwyngo">
-<meta name="description" content="Short lessons for the Spanish people speak in Spain."><meta property="og:type" content="website"><meta property="og:title" content="Gwyngo"><meta property="og:description" content="Short lessons for the Spanish people speak in Spain."><meta property="og:url" content="https://jsccreativestudio.github.io/Gwyngo/"><meta property="og:image" content="https://jsccreativestudio.github.io/Gwyngo/cover.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="gwyngo-180.png"><link rel="icon" href="gwyngo-192.png">
+h=h.replace(a,'''<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26314a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joelinho">
+<meta name="description" content="Short lessons for the Spanish people speak in Spain."><meta property="og:type" content="website"><meta property="og:title" content="Joelinho"><meta property="og:description" content="Short lessons for the Spanish people speak in Spain."><meta property="og:url" content="https://jsccreativestudio.github.io/Gwyngo/"><meta property="og:image" content="https://jsccreativestudio.github.io/Gwyngo/cover.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="joelinho-180.png"><link rel="icon" href="joelinho-192.png">SPLASH
 <style>@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}</style>
-<script>window.__solo=1;window.__built='BUILT'</script>'''.replace('BUILT',datetime.now(ZoneInfo('Europe/London')).strftime('%-d %B %Y at %H:%M')))
+<script>window.__solo=1;window.__built='BUILT'</script>'''.replace('SPLASH',''.join('<link rel="apple-touch-startup-image" media="(device-width:%spx) and (device-height:%spx) and (-webkit-device-pixel-ratio:%s) and (orientation:portrait)" href="%s">'%(*f[7:-4].replace('@','x').split('x'),f) for f in SP)).replace('BUILT',datetime.now(ZoneInfo('Europe/London')).strftime('%-d %B %Y at %H:%M')))
 v='content="width=device-width,initial-scale=1"';assert v in h;h=h.replace(v,'content="width=device-width,initial-scale=1,viewport-fit=cover"')
 # full screen: keep clear of the clock and the camera
 i=h.index('<section id="play"');T='env(safe-area-inset-top,0px)'
@@ -35,9 +37,9 @@ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{let a
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||document.getElementById('new'))return;const b=document.createElement('button');b.id='new';b.textContent='Updated. Tap to refresh';b.onclick=()=>location.reload();document.body.append(b)})}
 </script>''');assert "register('sw.js'" in h and 'window.__solo=1' in h
 open(O+'index.html','w').write(h)
-json.dump({"name":"Gwyngo","short_name":"Gwyngo","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#10141e","theme_color":"#26314a","icons":[{"src":"gwyngo-192.png","sizes":"192x192","type":"image/png"},{"src":"gwyngo-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"gwyngo-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+'manifest.webmanifest','w'))
+json.dump({"name":"Joelinho","short_name":"Joelinho","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#10141e","theme_color":"#26314a","icons":[{"src":"joelinho-192.png","sizes":"192x192","type":"image/png"},{"src":"joelinho-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"joelinho-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+'manifest.webmanifest','w'))
 open(O+'robots.txt','w').write('User-agent: *\nDisallow: /\n')
-F=sorted(f for f in os.listdir(O) if OWN(f) and f not in('robots.txt','figtree-LICENSE.txt','cover.jpg'))
+F=sorted(f for f in os.listdir(O) if OWN(f) and f not in SP and f not in('robots.txt','figtree-LICENSE.txt','cover.jpg'))
 ver=hashlib.sha256(b''.join(open(O+f,'rb').read() for f in F)).hexdigest()[:12]
 sh=lambda f:hashlib.sha256(open(O+f,'rb').read()).hexdigest()
 L={('./' if f=='index.html' else f):sh(f) for f in F}
@@ -49,6 +51,6 @@ addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(Obj
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('gwyngo-')&&n!=V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{{const r=e.request,u=new URL(r.url);if(r.method!='GET'||u.origin!=location.origin||!u.href.startsWith(registration.scope))return;e.respondWith(caches.open(V).then(async c=>(r.mode=='navigate'?await c.match('./'):await c.match(r,{{ignoreSearch:true}}))||fetch(r)))}});
 ''')
-shutil.copy(O+'gwyngo-180.png',O+'icon-180.png')  # for anyone still on the old page
+shutil.copy(O+'joelinho-180.png',O+'icon-180.png')  # for anyone still on the old page
 open(O+'.nojekyll','w').close()
 print(ver,len(F))
