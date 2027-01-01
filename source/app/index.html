@@ -313,6 +313,33 @@ j-n{font-weight:600;white-space:nowrap}j-s{opacity:.7;font-style:normal}
 .les.kn:not(.now):not(.done)>i{color:color-mix(in srgb,var(--t) 70%,#fff)}
 .kgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:4px 0 8px}.kgr button{display:grid;justify-items:center;gap:1px;padding:9px 0 8px;border-radius:13px;background:#ffffff0d}.kgr button:active{background:#ffffff24}.kgr b{font-size:25px;font-weight:600;line-height:1.2}.kgr span{font-size:12px;color:var(--soft)}.kgr i{width:24px;height:3px;border-radius:2px;margin-top:4px;background:linear-gradient(90deg,var(--t) calc(var(--v)*33.4%),#ffffff1c 0)}
 /* Choosing a language */
+/* ---------- Arabic: letters from right to left, our spelling underneath from left to right ---------- */
+:root[data-lg=ar] [lang=ar]{font-family:"SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;letter-spacing:0}
+:root[data-lg=ar] :is(.w b,.won,.won b,.kv b,.acc b,.bd b,.mrw b,.les b)[lang=ar]{direction:ltr}
+:root[data-lg=ar] :is(j-r,j-p,.lr){font-family:-apple-system,"SF Pro Text",Figtree,Roboto,system-ui,"Segoe UI",sans-serif;direction:ltr;unicode-bidi:isolate}
+:root[data-lg=ar] j-t>span{direction:rtl;unicode-bidi:isolate;line-height:1.5}
+:root[data-lg=ar] j-r{margin-top:0;font-size:max(12px,.56em)}:root[data-lg=ar] j-p{font-size:max(12px,.52em)}
+:root[data-lg=ar] .hero .big j-r,:root[data-lg=ar] .face .big j-r{font-size:19px}:root[data-lg=ar] .hero .big j-p,:root[data-lg=ar] .face .big j-p{font-size:17px;margin-top:3px}
+j-t.ph{white-space:normal;max-width:100%;text-align:center}j-t.ph>*{text-wrap:balance;white-space:normal}j-t.ph j-p.wd{max-width:none}
+:root[data-lg=ar] .w b>j-t.ph:only-child{display:inline-grid;grid-template-columns:auto;justify-items:start;text-align:left;row-gap:1px}:root[data-lg=ar] .w b>j-t.ph:only-child :is(j-r,j-p){grid-row:auto;white-space:normal}
+:root[data-lg=ar] :is(.kv b,.ans:not(.sq) .pick,.opt,.mrw b,.sayit) j-t{text-align:inherit}:root[data-lg=ar] :is(.opt,.mrw) j-t,:root[data-lg=ar] .ans:not(.sq) .pick j-t{align-items:flex-start;text-align:left}
+:root[data-lg=ar] .kv b j-t{align-items:flex-end;text-align:right}
+:root[data-lg=ar] .sen .t j-p,:root[data-lg=ar] .msg .t j-p{display:none}:root[data-lg=ar] .sen .t{line-height:1.25}:root[data-lg=ar] .sen .t j-t{white-space:nowrap}
+:root[data-lg=ar] .opt .sayit,:root[data-lg=ar] .ans:not(.sq) .pick[lang],:root[data-lg=ar] .ans:not(.sq)[lang=ar] .pick{direction:ltr;text-align:left}:root[data-lg=ar] .opts [lang=ar]{direction:ltr}:root[data-lg=ar] #stage .sen{justify-content:flex-end}:root[data-lg=ar] .kv j-p{display:block}:root[data-lg=ar] .kv b j-t>*{text-align:right}:root[data-lg=ar] .kv li{gap:14px}:root[data-lg=ar] .kv li>span{flex:none;max-width:44%}:root[data-lg=ar] .opts.many .t j-p{display:none}
+.lr{margin:2px 0 0;font-size:16px;line-height:1.35;text-align:center;opacity:.95;min-height:1.35em}.lr span{display:block;font-size:14px;color:color-mix(in srgb,var(--y) 62%,#fff)}.msg .lr,.cx .lr,.stack>.lr{text-align:left}.mid>.lr{text-align:center}
+.hrw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.hrw .hear,.hrw .mob{margin:0}
+.mob{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:99px;background:#ffffff14;font-size:15px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s,transform .16s cubic-bezier(.23,1,.32,1)}.mob:active{transform:scale(.97)}.mob svg,.mos svg{width:17px;height:17px;flex:none;color:#4fd18b}.mob[aria-pressed=true],.mob[aria-expanded=true]{background:#1f6f4a;color:#fff}.mob[aria-pressed=true] svg,.mob[aria-expanded=true] svg{color:#c9ffe2}
+.mos{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;opacity:.85}.mon{margin:0;text-align:center;text-wrap:balance}.mtag{display:inline-block;vertical-align:.18em;padding:2px 9px;border-radius:99px;background:#1f6f4a;color:#e4fff1;font-size:13px;font-weight:600;letter-spacing:0;line-height:1.4}
+:root[data-lg=ar] .fb p>j-t{align-items:flex-start;text-align:left}:root[data-lg=ar] .fb p>j-t>*{text-align:left}
+.mox{margin-top:10px;padding:12px 14px;border-radius:14px;background:#1f6f4a33;display:flex;align-items:center;gap:10px;justify-content:space-between}.mox[hidden]{display:none}.mox p{margin:0;flex:1;font-size:20px}:root[data-lg=ar] .mox p{direction:ltr;text-align:left}.mox j-t{text-align:left;align-items:flex-start}.fb .mob{min-height:38px;margin-top:8px;background:#0000002b}.fb .mox{background:#00000026}.cx .mob,.stack>.mob{justify-self:start}
+.mrw{position:relative;display:grid;gap:3px;width:100%;padding:12px 52px 12px 2px;text-align:left;border-top:1px solid #ffffff14}.mrw:first-of-type{border-top:0}.mrw b{font-size:20px;font-weight:600}.mrw>i{position:absolute;right:6px;top:50%;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;border-radius:50%;background:#ffffff12}.mrw>i svg{width:19px;height:19px}.mrw.on>i{background:var(--y);color:#1a2233}.mrw j-r{font-weight:500}.mrw j-p{font-weight:400}
+.plainl li{align-items:start}.nua{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.nua .hear{flex:none}.nua .mos{flex:none;width:92px}.nua .t{margin-right:auto}
+:root[data-lg=ar] .ng{direction:ltr}:root[data-lg=ar] :is(.stack,.cx,.msg)>.sen:not(#line):not(#pool){justify-content:flex-end}
+.alt{display:grid;justify-items:center;gap:2px}.alt b{font-size:88px;font-weight:500;line-height:1.35}.alt span{font-size:30px;opacity:.72;word-spacing:.35em;min-height:1.3em}:root[data-lg=ar] .kbig{line-height:1.45}
+:root[data-lg=ar] .lt{min-width:52px;width:auto;padding:0 12px;font-size:19px}:root[data-lg=ar] .hole{width:58px}:root[data-lg=ar] .kgr b{font-size:26px;line-height:1.4}
+:root[data-lg=ar] .ges{direction:ltr;text-align:left}:root[data-lg=ar] .ges j-t{align-items:flex-start;text-align:left}
+.gph j-r .gw,.gph>span .gw{display:inline}:root[data-lg=ar] .ghl,:root[data-lg=ar] .gyl{display:block;text-align:center}:root[data-lg=ar] :is(.ghl,.gyl) j-r{font-size:18px;line-height:1.45}:root[data-lg=ar] :is(.ghl,.gyl) j-p{font-size:15px}
+@media(max-width:340px){:root[data-lg=ar] .hero .big j-r,:root[data-lg=ar] .face .big j-r{font-size:17px}:root[data-lg=ar] .hero .big j-p,:root[data-lg=ar] .face .big j-p{font-size:15px}.hrw .hear,.mob{padding:0 12px;font-size:14px}}
 .lgi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#ffffff14;font-style:normal;font-size:21px;font-weight:600;line-height:1}.lgs .row[aria-current] .lgi{background:var(--y);color:#1a2233}.lgs .row[aria-current]>svg{color:var(--y);width:22px;height:22px}.lgs .row:disabled{opacity:.5}.under{margin:-6px 4px 0}
 .lgo{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;background:#141b2b;color:#fff}.lgo i{font-style:normal;font-size:84px;font-weight:600;line-height:1.1}.lgo b{font-size:22px;font-weight:600}
 @media(max-height:620px){.stk{height:104px}.kbig{font-size:76px}.hero .big j-r,.face .big j-r{font-size:15px}}
@@ -330,6 +357,8 @@ j-n{font-weight:600;white-space:nowrap}j-s{opacity:.7;font-style:normal}
 <script src="badges.js"></script>
 <script src="ja.js"></script>
 <script src="kana.js"></script>
+<script src="arabic.js"></script>
+<script src="ar.js"></script>
 <script src="lang.js"></script>
 <script src="app.js"></script>
 </body></html>

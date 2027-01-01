@@ -1,6 +1,6 @@
 /* Which language the app teaches. Everything that differs between languages sits here or in that language's own word files; every screen is shared.
    To add a language: make its word file (like ja.js), add an entry to LGS, and list it in LANGS. Progress is kept apart for each one. */
-const LANGS=[['es','Spanish','ñ'],['ja','Japanese','あ'],['ar','Arabic','ع',1]];   // 1: not ready yet
+const LANGS=[['es','Spanish','ñ'],['ja','Japanese','あ'],['ar','Arabic','ع']];   // a 1 on the end means not ready yet
 const LKEY='es-lang',LNOW=(()=>{try{return localStorage.getItem(LKEY)}catch(e){return null}})();
 
 /* ---------- Japanese letters ---------- */
@@ -71,7 +71,35 @@ const alien=t=>(t.match(/[a-z]{2,}/gi)||[]).filter(w=>!/^(ok|tv|joel|yuki)$/i.te
 const same=(w,t,from)=>{if(!L)return 0;const h=hira(w);for(let i=from;i<Math.min(t.length,from+8);i++)for(let j=Math.min(t.length,i+5);j>i;j--){const x=t.slice(i,j);if(KAN.test(x)&&K.get(x)?.some(e=>hira(e.k)==h))return j}return 0};
 return{load,test,second,look,alien,same}})();
 
-/* ---------- the two languages ---------- */
+/* ---------- Arabic ---------- */
+/* The list of Moroccan words (by their Arabic letters, with the invisible mark) and the general ones that don't follow the rules. */
+const SNDS=(()=>{const o={...AR.AO};for(const k in AR.MO)o[ARS.ZW+AR.MO[k][0]]=[k,AR.MO[k][1]];const v={};for(const l of AR.LS)if(!l[7])for(const w of l[5])for(const t of w[0].split(' '))v[ARS.strip(ARS.pun(t))]??=ARS.pun(t);o.$v=k=>v[k]||VETA.voc(k);return o})();
+/* Moroccan typed in our letters, as it is in the word files: bshḥāl hāda? */
+const MAR=t=>t.split(' ').map(w=>{const m=w.match(/^(.*?)([,.!?؟،…]*)$/),k=AR.MO[m[1]];return(k?ARS.ZW+k[0]:m[1])+m[2].replace(',','،').replace('?','؟')}).join(' '),MAT=t=>t.startsWith('M:')?MAR(t.slice(2)):t;
+/* Checking Arabic: the dictionary on the phone, then a second reader. */
+const VETA=(()=>{let ready=null,L=null,F=null;const fl=ARS.flat;
+const load=()=>ready??=new Promise((ok,no)=>{if(window.DICA)return ok();const s=document.createElement('script');s.src='dict-ar.js';s.onload=ok;s.onerror=()=>{ready=null;no(Error('dictionary'))};document.head.append(s)}).then(async()=>{if(L)return;const m=new Map(),f=new Map();let t=performance.now();const rest=async i=>{if(i%60==59&&performance.now()-t>7){await new Promise(k=>setTimeout(k));t=performance.now()}};const a=window.DICA.split('\n');for(let i=0;i<a.length;i++){const [w,v,g]=a[i].split('|'),k=fl(w);(m.get(k)||m.set(k,[]).get(k)).push({w:v||w,m:g});await rest(i)}const b=window.DICF.split('\n');for(let i=0;i<b.length;i++){const [l,x]=b[i].split(':');for(const y of(x||'').split(' ')){const z=y[0]=='+'?l+y.slice(1):y;if(z&&!f.has(z))f.set(z,l)}await rest(i)}F=f;L=m;window.DICA=window.DICF=1});
+const PRE=['وال','فال','بال','كال','لل','ال','و','ف','ب','ل','ك','س'],SUF=['هما','كما','هم','كم','نا','ني','ها','ات','ون','ين','ان','تي','تك','ته','ه','ك','ي','ا'];
+const one=k=>L.has(k)?k:F.get(k)&&L.has(F.get(k))?F.get(k):0;
+function roots(t){const k=fl(t),o=[];if(!k)return o;const go=x=>{const y=x.length>1&&one(x);if(y&&!o.includes(y))o.push(y)};go(k);if(o.length)return o;const B=[k,...PRE.filter(p=>k.startsWith(p)&&k.length>p.length+1).map(p=>k.slice(p.length))];B.forEach(go);if(o.length)return o;for(const b of B)for(const s of SUF)if(b.endsWith(s)&&b.length>s.length+1){const c=b.slice(0,-s.length);go(c);go(c+'ه');if(s=='تي'||s=='تك'||s=='ته')go(c+'ه')}if(!o.length)for(const b of B){const m=b.match(/^[اتين](.{3,5}?)(ون|ين|ان|وا|ي|ا|ن)?$/);if(m){go(m[1]);if(!o.length&&m[2])go(b.slice(1))}}return o}
+const toks=s=>s.split(/[\s.,!?،؛؟…“”"()]+/).filter(Boolean);
+const known=t=>!/[\u0621-\u064a]/.test(t)?/^\d+$/.test(t):ARS.isM(t)||PK.KW.has(ARS.strip(t))||PK.X[ARS.strip(t)]||/^[ولفبك]?$/.test(fl(t))||roots(t).length>0;
+const STOP=new Set('the a an to of not it is i you he she and or be that in for can something someone somebody with on as one do does am are was very we they e g esp etc'.split(' ')),stem=w=>w.replace(/(ing|ed|es|s|ly)$/,''),en=s=>(s.toLowerCase().replace(/\(.*?\)/g,'').match(/[a-z]+/g)||[]).filter(w=>!STOP.has(w)).map(stem),alike=(a,b)=>a.some(x=>b.some(y=>x==y||x.length>4&&y.length>4&&(x.startsWith(y.slice(0,5))||y.startsWith(x.slice(0,5)))));
+function look(t){if(ARS.isM(t))return[];return roots(t).map(w=>({w:ARS.pun(t),e:L.get(w)}))}
+function voc(k){if(!L)return'';const e=L.get(fl(k));return e&&ARS.strip(e[0].w)==k?e[0].w:''}
+function test(x){const bad=[],un=[];for(const s of[x.es,(x.x||'').replace(/(^|\|)[cbmlyqnk]:/g,' ')])for(const t of toks(s))if(!known(t)&&!un.includes(ARS.strip(t)))un.push(ARS.strip(t));const single=toks(x.es).length<2,k=single?look(x.es):[],want=en(x.en||''),g=k.flatMap(k=>k.e.map(e=>e.m)).join('; ');
+ if(single&&g&&want.length&&en(g).length&&!alike(want,en(g)))bad.push(`the dictionary says “${k[0].e[0].m.split(/[;,]| \//)[0]}”`);
+ const best=k.flatMap(k=>k.e.flatMap(e=>e.m.split(/; | \/ |, /).map(m=>[alike(want,en(m))?1:0,e.w,m]))).sort((a,b)=>b[0]-a[0])[0];return{bad,un,ev:best?[best[1],best[2]]:null,all:k.map(k=>k.e.map(e=>`${e.w}: ${e.m}`).join(' / ').slice(0,300)).join(' || ')}}
+async function second(sample,list){const r=await sample.json(`You are a strict proofreader of Arabic for complete beginners (simple Modern Standard Arabic as people speak it, British English). Another writer made the entries below. Assume each one may contain a mistake and try to find it.
+Reject an entry if any of these fail: the spelling; the vowel marks; the meaning; the letter for its job; the politeness label; the usage note; the grammar, agreement and naturalness of the example; the English of the example. Reject anything a native speaker would find odd, and anything crude. If you are not sure, reject it. Case endings on nouns and adjectives are left off on purpose. That is not a mistake.
+"dictionary" is what a dictionary gives for the word. It may be empty for phrases.
+Job letters: c person, b verb, m thing, place or time, l describing word, y little word, q question, n ready-made phrase.
+Return a JSON array with one object per entry, in order: {"i": index, "ok": true or false, "why": if false, the mistake in under 14 plain words}.
+${JSON.stringify(list.map((e,i)=>({i,arabic:e.es,en:e.en,job:e.g,how:e.how||undefined,saidTo:e.r==null?undefined:['formal situations','anyone','casual speech','slang, close friends only'][e.r],example:e.x?e.x.split('|').map(p=>p.slice(2)).join(' '):undefined,exampleEnglish:e.xe||undefined,dictionary:e.all||''})))}`,{modelTier:'default',cache:false});return list.map((_,i)=>{const o=Array.isArray(r)?r.find(z=>z?.i===i):null;return{ok:o?.ok===true,why:typeof o?.why=='string'?o.why.slice(0,120):'no answer from the second check'}})}
+const alien=t=>(t.match(/[a-z]{2,}/gi)||[]).filter(w=>!/^(ok|tv|joel|layla|karim)$/i.test(w));
+return{load,test,second,look,alien,voc}})();
+
+/* ---------- the languages ---------- */
 const LGS={
 es:{id:'es',n:'Spanish',sk:'es-state',doc:'progress',gk:'es-gringo',tts:'es-ES',rec:'es-ES',dic:'es',re:/^es/i,talkLab:'Real talk',tag:'Short lessons for the Spanish people speak in Spain.',
  vs(v){const n=v.n,l=v.l;return(l=='es-es'?40:l.startsWith('es-419')||/^es-(mx|us)$/.test(l)?6:0)+(/monica|marisol|elvira|helena|laura|google|paulina|ximena|dalia/.test(n)?30:0)+(/jorge|diego|juan|pablo|alvaro|carlos/.test(n)?-15:0)},
@@ -81,14 +109,19 @@ ja:{id:'ja',n:'Japanese',sk:'ja-state',doc:'progress-ja',gk:'ja-gringo',tts:'ja-
  /* The voice reads the usual spelling, which it knows how to say, rather than spaced-out letters. */
  spk(t){const A=t.trim().split(/\s+/),b=s=>s.replace(/[。、？！…]/g,'');if(A.length==1){const k=b(t);if(k=='は')return'わ';if(k=='へ')return'え';if(k=='を')return'お';const n=PK.TN[k];return n&&n.length>1&&!/^(明日|昨日|今日|日本)$/.test(n)?t.replace(k,n):t}
   let o='',i=0;while(i<A.length){let j=Math.min(A.length,i+4);for(;j>i;j--){const k=b(A.slice(i,j).join(' ')),n=PK.TN[k];if(n){o+=(/^(明日|昨日|今日|日本)$/.test(n)?k:n)+A[j-1].replace(/^[^。、？！…]*/,'');break}}if(j==i){o+=A[i];j=i+1}i=j}return o},
- say:JA.say}
+ say:JA.say},
+ar:{id:'ar',n:'Arabic',sk:'ar-state',doc:'progress-ar',gk:'ar-gringo',tts:'ar-SA',rec:'ar-SA',dic:'ar',re:/^ar/i,talkLab:'Morocco',tag:'Short lessons in everyday Arabic, with what people say in Morocco one tap away.',
+ vs(v,ma){const n=v.n,l=v.l;return(ma&&l=='ar-ma'?60:/^ar-(sa|001|xa)$/.test(l)?30:/^ar-(eg|ma|ae|jo)$/.test(l)?10:0)+(/zariyah|laila|mouna|salma|hoda|google|maged|majed|tarik/.test(n)?10:0)},
+ spk:t=>ARS.voice(t),say:AR.say}
 };
 const LG=LGS[LNOW]||LGS.es;
-/* Every word file the screens read from, for the language in use. */
-const PK=LG.id=='ja'?{...JA,B:{},NEW:[],SL:[],ATOMS:[],ONE:{},LV:Object.fromEntries(JA.LS.flatMap(l=>l[5]).filter(w=>w[5]).map(w=>[w[0],[w[5]]])),SAME:JA.SAME.map(s=>new Set(s.split(','))),TK2:null,FX:[],PV:[],PL:[],RG:[],RGN:{},PR:[],SLIP:[],GSRC:['Irodori A1, by the Japan Foundation','https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf'],VET:VETJ,
- KW:new Set(JA.LS.flatMap(l=>l[5]).flatMap(w=>w[0].split(' '))),
- make(p,x){const sl=JA.P[p].s(x),o=sl.map((s,i)=>s[2][x[i]].slice(0,2)),r=JA.P[p].f(o,x),t=r.t.filter(a=>a[0]).map(a=>[...a]);if(!r.q)t[t.length-1][0]+='。';return{sl,t,es:t.map(a=>a[0]).join(' '),en:(s=>s[0].toUpperCase()+s.slice(1))(r.en.filter(Boolean).join(' '))+(r.q?'?':'.'),tip:r.tip}},
- roll(p,not){let x;const d=JA.P[p].d.map(()=>0);do JA.P[p].s(x=[...d]).forEach((s,i)=>x[i]=Math.floor(Math.random()*s[2].length));while(PK.make(p,x).es==not);return x}}
+/* Every word file the screens read from, for the language in use. Japanese and Arabic share one shape, Spanish has its own. */
+const PK=LG.id=='ja'||LG.id=='ar'?(J=>{const ar=LG.id=='ar',k=ar?ARS.strip:x=>x,cp=s=>s.split(',').map(ar?x=>ARS.strip(ARS.pun(x)).trim():x=>x),map=o=>Object.fromEntries(Object.entries(o).map(([a,b])=>[k(a),b])),words=J.LS.flatMap(l=>l[5]);
+return{...J,B:{},NEW:[],SL:[],ATOMS:[],ONE:{},LV:Object.fromEntries(words.filter(w=>w[5]).map(w=>[w[0],[w[5]]])),SAME:[...J.SAME,...(J.SAMEM||[]).map(s=>s.split(',').map(MAR).join(','))].map(s=>new Set(cp(s))),TK2:null,FX:[],PV:[],PL:[],RG:[],RGN:{},PR:[],SLIP:[],X:map(J.X),CLUE:map(J.CLUE),
+ GSRC:ar?['grammar of everyday Modern Standard Arabic','https://en.wikipedia.org/wiki/Modern_Standard_Arabic']:['Irodori A1, by the Japan Foundation','https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf'],VET:ar?VETA:VETJ,KW:new Set(words.flatMap(w=>k(ar?ARS.pun(w[0]):w[0]).split(' '))),
+ ...(ar?{TN:{},KF:{},SW:[],RL:J.RL.map(r=>[r[0],r[1],r[2].map(x=>[x[0],MAT(x[1])])]),SCN:J.SCN.map(s=>[s[0],s[1],s[2],MAT(s[3]),s[4],s[5].map(x=>[MAT(x[0]),x[1]]),s[6],s[3].startsWith('M:')?1:0]),MR:J.MR.map(g=>[g[0],g[1],g[2].map(x=>[x[0],x[1],x[2]=='='?x[1]:x[2]?MAR(x[2]):'',x[3]])])}:{}),
+ make(p,x){const sl=J.P[p].s(x),o=sl.map((s,i)=>s[2][x[i]].slice(0,2)),r=J.P[p].f(o,x),t=r.t.filter(a=>a[0]).map(a=>[...a]);if(ar)t[t.length-1][0]+=r.q?'؟':'.';else if(!r.q)t[t.length-1][0]+='。';return{sl,t,es:t.map(a=>a[0]).join(' '),en:(s=>s[0].toUpperCase()+s.slice(1))(r.en.filter(Boolean).join(' '))+(r.q?'?':'.'),tip:r.tip}},
+ roll(p,not){let x;const d=J.P[p].d.map(()=>0);do J.P[p].s(x=[...d]).forEach((s,i)=>x[i]=Math.floor(Math.random()*s[2].length));while(PK.make(p,x).es==not);return x}}})(LG.id=='ja'?JA:AR)
 :{G,B,X,UN,NEW,SL,ATOMS,ONE,CX,NR,CLUE,SAME,ALT,LV,GR,TK,TK2,RL,FX,PV,SW,PL,RG,RGN,SND,PR,CK,CKON,SRC,UNSURE,P,GMR,GSRC,SLIP,SCN,VET,make,roll,TN:{},KF:{},
  RANK:[['Turista','Tourist'],['Principiante','Beginner'],['Viajero','Traveller'],['Estudiante','Student'],['Curioso','Curious one'],['Conversador','Conversationalist'],['Aventurero','Adventurer'],['Casi local','Almost local'],['Maestro','Master']],
  hello:h=>h<5||h>=20?['Buenas noches','Good evening']:h<13?['Buenos días','Good morning']:['Buenas tardes','Good afternoon']};
