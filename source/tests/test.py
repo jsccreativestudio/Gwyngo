@@ -53,6 +53,11 @@ try:
         print(lg,len(ks),'lessons,',g.evaluate("__t.W().length"),'words: questions and lessons done');c.close()
         for w,h in SIZES:
             c,g=page(b,lg,w,h);g.evaluate("()=>{const d=__t.D(),n=Date.now();__t.LS.slice(0,30).forEach(l=>{d.done[l.k]=3;l.w.forEach((i,j)=>d.w[i]=[1+j%3,Math.floor(n/864e5)+(j%4?3:0),n,2])})}")
+            if lg=='es': # the question about how much Welsh you have
+                g.evaluate("location.hash='settings'");g.wait_for_timeout(260);g.click('.lgs [data-lang=cy]');g.wait_for_timeout(300);r=g.evaluate(CK,'#sheet *')
+                if r:say(lg,w,h,'Welsh level',r)
+                if g.evaluate("[...document.querySelectorAll('#sheet svg')].some(e=>e.getBoundingClientRect().width>40)"):say(lg,w,h,'Welsh level: an icon is too big')
+                g.evaluate("document.querySelector('#sheet').close()")
             for v in VIEWS:
                 g.evaluate(f"location.hash='{v}'");g.wait_for_timeout(260);g.evaluate("document.querySelectorAll('#view details').forEach(d=>d.open=true)");r=g.evaluate(CK,'#view *, #bar *')
                 if r:say(lg,w,h,v,r)
