@@ -6,8 +6,9 @@ from zoneinfo import ZoneInfo
 H=os.path.dirname(os.path.abspath(__file__))+'/';S=H+'app/';O=os.path.dirname(H[:-1])+'/'
 OWN=lambda f:os.path.isfile(O+f) and f not in('README.md','CNAME') and not f.startswith('.')
 for f in filter(OWN,os.listdir(O)):os.remove(O+f)
-JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','pets.js','gringo.js','grammar.js','badges.js','ja.js','kana.js','arabic.js','ar.js','lang.js','app.js','dict.js','dict-ja.js','dict-ar.js']
-for f in JS:shutil.copy(S+f,O+f)
+JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','pets.js','gringo.js','grammar.js','badges.js','ja.js','kana.js','arabic.js','ar.js','welsh.js','cy.js','welsh-voice.js','welsh-ear.js','lang.js','app.js','dict.js','dict-ja.js','dict-ar.js','dict-cy.js','cy-voice.js','cy-ear.bin']
+VOICE=['cy-a.mp3','cy-b.mp3','cy-ba.mp3','cy-bb.mp3']  # Welsh speech, 12 MB. Only fetched by people learning Welsh, so it isn't part of what every phone downloads
+for f in JS+VOICE:shutil.copy(S+f,O+f)
 for a in('latin','latin-ext'):shutil.copy(H+f'font/figtree-{a}.woff2',O+f'figtree-{a}.woff2')
 shutil.copy(H+'cover.jpg',O+'cover.jpg')  # the picture shown when the link is shared
 SP=sorted(os.listdir(H+'splash'))  # the picture iPhones show while the app opens, one for each screen size
@@ -19,7 +20,7 @@ h=re.sub(r'<link rel="icon" type="image/svg[^>]*>\n?','',h)
 h=re.sub(r'<meta name="claude:search"[^>]*>\n?','',h)
 a='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">';assert a in h
 h=h.replace(a,'''<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#26314a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joelinho">
-<meta name="description" content="Short lessons for real conversations in Spanish and Japanese."><meta property="og:type" content="website"><meta property="og:title" content="Joelinho"><meta property="og:description" content="Short lessons for real conversations in Spanish and Japanese."><meta property="og:url" content="https://jsccreativestudio.github.io/Gwyngo/"><meta property="og:image" content="https://jsccreativestudio.github.io/Gwyngo/cover.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Short lessons for real conversations in Spanish, Japanese, Arabic and Welsh."><meta property="og:type" content="website"><meta property="og:title" content="Joelinho"><meta property="og:description" content="Short lessons for real conversations in Spanish, Japanese, Arabic and Welsh."><meta property="og:url" content="https://jsccreativestudio.github.io/Gwyngo/"><meta property="og:image" content="https://jsccreativestudio.github.io/Gwyngo/cover.jpg?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="figtree-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="joelinho-180.png?v=2"><link rel="icon" href="joelinho-192.png?v=2">SPLASH
 <style>@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format("woff2")}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}</style>
@@ -39,7 +40,7 @@ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||docume
 open(O+'index.html','w').write(h)
 json.dump({"name":"Joelinho","short_name":"Joelinho","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#10141e","theme_color":"#26314a","icons":[{"src":"joelinho-192.png","sizes":"192x192","type":"image/png"},{"src":"joelinho-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"joelinho-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(O+'manifest.webmanifest','w'))
 open(O+'robots.txt','w').write('User-agent: *\nDisallow: /\n')
-F=sorted(f for f in os.listdir(O) if OWN(f) and f not in SP and f not in('robots.txt','figtree-LICENSE.txt','cover.jpg'))
+F=sorted(f for f in os.listdir(O) if OWN(f) and f not in SP and f not in VOICE and f not in('robots.txt','figtree-LICENSE.txt','cover.jpg'))
 ver=hashlib.sha256(b''.join(open(O+f,'rb').read() for f in F)).hexdigest()[:12]
 sh=lambda f:hashlib.sha256(open(O+f,'rb').read()).hexdigest()
 L={('./' if f=='index.html' else f):sh(f) for f in F}

@@ -5,7 +5,7 @@
 It serves source/app itself. Saved progress in here is made up."""
 import sys,os,json,subprocess,time,socket
 from playwright.sync_api import sync_playwright
-APP=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../app');A=sys.argv[1:];LG=[a for a in A if a in('es','ja','ar')] or ['es','ja','ar']
+APP=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../app');A=sys.argv[1:];LG=[a for a in A if a in('es','ja','ar','cy','cy2')] or ['es','ja','ar','cy','cy2']
 SIZES=[(320,454),(402,681)] if 'quick' in A else [(320,454),(320,568),(375,553),(375,629),(390,664),(393,659),(402,681),(420,719),(430,739),(440,763),(744,1026),(750,331)]
 s=socket.socket();s.bind(('',0));PORT=s.getsockname()[1];s.close()
 srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT),'--directory',APP],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
