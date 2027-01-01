@@ -137,7 +137,7 @@ for i,(kind,ls,ws) in enumerate(C.KA):
 sp_=LS[:len(C.S)];ka=LS[len(C.S):];order=[]
 for i,l in enumerate(sp_):
     order.append(l)
-    if i<len(ka):ka[i]['u']=l['u'];order.append(ka[i])
+    if i<len(ka):ka[i]['u']=len(C.UN);order.append(ka[i])
 LS=order
 # ---------- the other screens
 J=open(H+'extras.js').read()
@@ -221,7 +221,7 @@ const JA=(()=>{{
 {body}
 return Object.assign(JAX,{{
 CKON:'{DAY.day} {DAY:%B %Y}',
-UN:{D_(C.UN)},
+UN:{D_(C.UN+['Reading the letters'])},
 /* lessons: key, title, line under it, unit, letters or not, words [japanese, english, job, how, how a phrase breaks down, level, usual spelling], sentences */
 LS:{D_([[l['k'],l['t'],l['d'],l['u'],l.get('kn',0),l['w'],l['o']] for l in LS])},
 CX:{D_(CX)},

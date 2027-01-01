@@ -17,6 +17,20 @@ function roma(w){const p=w.replace(/[。、？！…「」]/g,''),h=hira(p);if(h
   if(pn&&/^[aiueoy]/.test(x))r+='\'';pn=c=='ん';
   const l=r.at(-1);if(x=='u'&&(l=='o'||l=='u')&&!(ou&&i==n-1)){r=r.slice(0,-1)+LONG[l]}else if(x=='o'&&l=='o')r=r.slice(0,-1)+'ō';else r+=x}
  return r}
+/* How to say it, spelled the way English reads. Japanese has no strong beat, so nothing is in capitals. A last letter said again means hold it: ohh, eee.
+   Small sounds that vanish in real speech are left out: desu is “dess”, suki is “skee”, mashita is “mahsh-tah”. */
+const AI={k:'kye',s:'sigh',t:'tie',n:'nigh',h:'high',m:'my',r:'rye',w:'why',g:'guy',z:'zye',d:'dye',b:'bye',p:'pie',y:'yigh',sh:'shy',ch:'chy',j:'jye','':'eye'},EI={'':'ay'};
+function sayJ(w){const p=w.replace(/[。、？！…「」]/g,''),h=hira(p);if(h=='は')return'wah';if(h=='へ')return'eh';if(h=='を')return'oh';const wa=WA.test(h),ou=OU.test(h),B=[];
+ for(let i=0;i<h.length;i++){const c=h[i];if(c=='っ'){B.push({q:1});continue}if(c=='ー'){const l=B.at(-1);if(l)l.long=1;continue}if(c=='ん'){B.push({n:1});continue}let x=i+1<h.length&&RO[h.slice(i,i+2)];if(x)i++;else x=RO[c];if(!x)return'';if(wa&&i==h.length-1)x='wa';B.push({c:x.slice(0,-1).replace(/^g$/,/[ie]$/.test(x)?'gh':'g'),v:x.at(-1),s:c})}
+ const o=[];for(let i=0;i<B.length;i++){const b=B[i],a=B[i+1],l=o.at(-1);if(b.q||b.n)continue;
+  if(!b.c&&l&&!l.end&&!b.long){const last=i==B.length-1;if(b.v==l.v&&!l.long){l.long=1;continue}if(b.v=='u'&&l.v=='o'&&!l.long&&!(ou&&last)){l.long=1;continue}if(b.v=='i'&&l.v=='a'&&!l.long&&AI[l.c]){l.ai=1;if(a?.n)l.end='n';continue}if(b.v=='i'&&l.v=='e'&&!l.long){l.ei=1;continue}}
+  const e={...b};if(a?.n){const z=B[i+2];e.end=z&&/^[pbm]/.test(z.c||'')?'m':'n'}else if(a?.q){const z=B[i+2];e.end=!z?'':z.c?.startsWith('ts')?'t':z.c?.startsWith('ch')?'t':z.c?.startsWith('sh')?'sh':z.c?.[0]||''}
+  /* vowels that disappear between quiet consonants */
+  if(b.v=='u'&&b.c=='s'&&!b.long){if(!a&&/[ですま]す$/.test(h)){if(l){l.end='ss';continue}}else if(a?.c&&/^[kt]/.test(a.c)&&!a.q){e.skip='s'}}
+  if(b.v=='i'&&b.c=='sh'&&a&&/^[kt]/.test(a.c||'')&&l&&!l.end&&!l.long&&!l.ai){l.end='sh';continue}
+  o.push(e)}
+ const V={a:'ah',i:'ee',u:'oo',e:'eh',o:'oh'};let pre='';const r=[];for(const e of o){if(e.skip){pre='s';continue}let c=e.c,t;if(e.ai)t=c in AI?AI[c]:c+'igh';else if(e.ei)t=c+'ay';else if(e.end&&!e.long)t=c+({a:'ah',i:'ee',u:'oo',e:'e',o:'o'})[e.v];else t=c+V[e.v]+(e.long?V[e.v].at(-1):'');if(e.end&&e.end!='ss')t+=e.end;if(e.end=='ss')t=(c+({a:'a',e:'e'}[e.v]||V[e.v]))+'ss';r.push(pre+t);pre=''}
+ return r.join('-')}
 /* Our letters into theirs, for anyone without a Japanese keyboard: mizu o kudasai. */
 const KB=Object.entries(RO).filter(([k,v])=>!/[ぢづ]/.test(k)).map(([k,v])=>[v,k]).concat([['si','し'],['ti','ち'],['tu','つ'],['hu','ふ'],['zi','じ'],['sya','しゃ'],['syu','しゅ'],['syo','しょ'],['tya','ちゃ'],['tyu','ちゅ'],['tyo','ちょ'],['zya','じゃ'],['wo','を']]).sort((a,b)=>b[0].length-a[0].length);
 function kana(t){if(!/[a-z]/i.test(t))return t;return t.toLowerCase().replace(/ā/g,'aa').replace(/ī/g,'ii').replace(/ū/g,'uu').replace(/ē/g,'ee').replace(/ō/g,'ou').split(/(\s+|[.,?!。、？！]+)/).map(w=>{if(!/[a-z]/.test(w))return w.replace(/\./g,'。').replace(/,/g,'、').replace(/\?/g,'？').replace(/!/g,'！');if(w=='wa')return'は';if(w=='o')return'を';if(w=='e')return'へ';let o='',s=w.replace(/'/g,'’');while(s){if(s[0]=='’'){s=s.slice(1);continue}const d=s.match(/^(k|s|t|p|c|g|d|b)(?=\1)|^t(?=ch)/);if(d){o+='っ';s=s.slice(1);continue}const m=KB.find(([r])=>s.startsWith(r)&&!(r=='o'&&0)&&!(r=='wo'&&s!='wo'));if(m){o+=m[1]=='を'&&s!='wo'?'お':m[1];s=s.slice(m[0].length)}else{o+=s[0];s=s.slice(1)}}return WA.test(o.replace(/わ$/,'は'))?o.replace(/わ$/,'は'):o}).join('')}
