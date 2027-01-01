@@ -1,6 +1,6 @@
 """Speaks every line of Welsh in the app and packs the clips, so phones with no Welsh voice can still say it. Run after make.py, whenever the course changes.
 Needs node, ffmpeg with libmp3lame, `pip install piper-tts`, and Bangor University's Welsh voice, which get-sources.sh fetches.
-Writes app/cy-a.mp3 and -b (the two courses), -ba and -bb (their sentence builders), -w (common words, for live chats), and app/cy-voice.js, which says where each line is and which sounds are in it.
+Writes app/cy-a.mp3, -b and -c (the three courses), -ba, -bb and -bc (their sentence builders), -t (the tense trainer), -w (common words, for live chats), and app/cy-voice.js, which says where each line is and which sounds are in it.
 Run: python3 source/cy/make-voice.py [sources folder] [packs, like a,ba]"""
 import sys,os,re,glob,json,subprocess,hashlib,collections,concurrent.futures as cf,numpy as np
 H=os.path.dirname(os.path.abspath(__file__))+'/';APP=H+'../app/';sys.path.insert(0,H)
@@ -25,9 +25,9 @@ def fits(x,t):
 def best(t,north,ls):
     """says it again, a little differently, if the listener didn't follow it, and keeps the clearest"""
     x=clip(t,north,ls);q=fits(x,t)
-    for k in range(7):
-        if q<.9:break
-        y=clip(t,north,ls*(1,1.08,.95,1.15)[k%4]);z=fits(y,t)
+    for k in range(27):
+        if q<.9 or k>6 and q<1.15:break
+        y=clip(t,north,ls*(1.3 if k>6 else(1,1.08,.95,1.15)[k%4]));z=fits(y,t)
         if z<q:x,q=y,z
     Q.append((q,t));return x
 Q=[]
@@ -38,7 +38,7 @@ if ONLY:
 for p,L in O.items():
     if ONLY and p not in ONLY:continue
     IDX[p]={}
-    buf=bytearray();ls={'a':1.14,'ba':1.12,'b':1.03,'bb':1.03,'w':1.05}[p]
+    buf=bytearray();ls={'a':1.14,'ba':1.12,'b':1.03,'bb':1.03,'c':1,'bc':1,'t':1.04,'w':1.05}[p]
     with cf.ThreadPoolExecutor(2) as ex:
         xs=[best(t,k[0]=='^',ls) for k,t in L];sec+=sum(map(len,xs))/22050
         for (k,t),b in zip(L,ex.map(mp3,xs)):

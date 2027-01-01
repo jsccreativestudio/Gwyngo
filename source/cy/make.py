@@ -11,14 +11,14 @@ low=K.low;X=K.Lex(SRC);bad=[];note=[]
 def node(js,inp=''):
     r=subprocess.run(['node','-e',js,APP+'welsh.js',H+'extras.js'],input=inp,capture_output=True,text=True);assert r.returncode==0,r.stderr;return json.loads(r.stdout)
 # ---------- every line of Welsh in the app
-LV=[C.S,C.T];WORDS=[(l,w,v) for v in(0,1) for l in LV[v] for w in l[3]];HEAD={}
+LV=[C.S,C.T,C.U];WORDS=[(l,w,v) for v in(0,1,2) for l in LV[v] for w in l[3]];HEAD={}
 for l,w,v in WORDS:
     i=w[2]+'~'+w[0]
     if i in HEAD:bad.append(('twice',i))
     HEAD[i]=(l,w,v)
 LOW={}
 for _,w,v in WORDS:LOW.setdefault(low(w[0]),w)
-J=node('''const C=require(process.argv[1]),s=require('fs').readFileSync(process.argv[2],'utf8'),X=new Function('CYS',s+';return CYX')(C),o=[],T=(t,e,a,v)=>o.push({t:/^[cbmlyqn]:/.test(t)?1:0,s:t,e,a,v});
+J=node('''const C=require(process.argv[1]),s=['extras.js','extras3.js'].map(f=>require('fs').readFileSync(process.argv[2].replace('extras.js',f),'utf8')).join(';'),X=new Function('CYS',s+';return CYX')(C),o=[],T=(t,e,a,v)=>o.push({t:/^[cbmlyqn]:/.test(t)?1:0,s:t,e,a,v});
 X.G.forEach(g=>T(g[3],g[4],'colours',0));X.SND.forEach(r=>T(r[0],'','sounds',0));X.RL.forEach(r=>r[2].forEach(x=>T(x[1],x[0],'shortcuts',0)));X.RANK.forEach(r=>T(r[0],r[1],'rank',0));
 X.NS.forEach(g=>g[2].forEach(x=>{T(x[1],x[0],'south',0);T(x[2],x[0],'north',0)}));for(let n=0;n<101;n++)T(X.nw(n).join(' '),String(n),'numbers',0);
 T(X.say.hi,X.say.hie,'say',0);T(X.say.yay,'','say',0);T(X.say.hey,'','say',0);T(X.say.dflt[0],X.say.dflt[1],'say',0);
@@ -26,6 +26,7 @@ X.lv.forEach((L,v)=>{L.GR.forEach(g=>g[1].forEach(s=>T(s[0],s[1],'growing',v)));
 L.GMR.forEach(g=>{g.tb.forEach(x=>T(x[1],x[0],'grammar table',v));g.q.forEach(q=>T(q[0].replace('___',q[2]).replace(/ '/g,"'"),q[1],'grammar',v))});
 L.SCN.forEach(s=>{if(s[3])T(s[3],s[4],'scene',v);s[5].forEach(x=>T(x[0],x[1],'scene',v))});
 L.P.forEach(p=>{const go=(x,k)=>{const sl=p.s(x);if(k==sl.length){const r=p.f(sl.map((s,j)=>s[2][x[j]].slice(0,2)),x),t=r.t.filter(a=>a[0]).map(a=>a[0]).join(' ');T(t+(r.q?'?':'.'),(z=>z[0].toUpperCase()+z.slice(1))(r.en.filter(Boolean).join(' '))+(r.q?'?':'.'),'builder '+p.n,v);return}sl[k][2].forEach((_,j)=>{const y=[...x];y[k]=j;go(y,k+1)})};go([...p.d],0)})});
+X.TEN.V.forEach((_,i)=>X.TEN.T.forEach((_,j)=>{for(let p=0;p<X.TEN.P;p++){const r=X.TEN.make(i,j,p);T(r.x,r.en,'tense',2);if(r.x.split('|').map(a=>a.slice(2)).join(' ')!=r.es)throw Error('pieces '+r.es)}}));
 const N=[];X.G.forEach(g=>N.push(g[2]));X.RL.forEach(r=>N.push(r[0],r[1]));X.SND.forEach(r=>N.push(r[2]));X.NS.forEach(g=>{N.push(g[1]);g[2].forEach(x=>N.push(x[3]))});X.lv.forEach(L=>{L.GMR.forEach(g=>{N.push(g.t,g.d,...g.r);g.q.forEach(q=>N.push(q[4]))});L.TKS.forEach(k=>k.t.forEach(t=>t.x&&t.x.forEach(x=>N.push(x[2]))));L.P.forEach(p=>{const src=p.f.toString();for(const m of src.matchAll(/'((?:[^'\\\\]|\\\\.)*)'/g))if(/ /.test(m[1])&&/\\./.test(m[1]))N.push(m[1].replace(/\\\\'/g,"'"))})});
 console.log(JSON.stringify({o,X:X.X,SAME:X.SAME,CLUE:X.CLUE,N,num:X.num}))''')
 XK={low(k):v for k,v in J['X'].items()}
@@ -36,8 +37,8 @@ def look(t,at):
         w=b[1];p=b[2][7:-1] if len(b)>2 else ''
         if not why(p,w):bad.append((at,t,*b))
 plain=lambda s:' '.join(p[2:] for p in s.split('|'))
-SENT=[]
-for v in(0,1):
+SENT=[];HARD=[]
+for v in(0,1,2):
     for s in C.MORE[v]:look(plain(s[0]),'more');SENT.append((v,None,s))
     for l in LV[v]:
         for w in l[3]:
@@ -50,6 +51,11 @@ for v in(0,1):
             assert all(p[1]==':' and p[0] in 'cbmlyqn' for p in s[0].split('|')),s
             look(plain(s[0]),'sentence');SENT.append((v,l,s))
             if len(s)>2:look(s[2],'north')
+        for q,e,a,h,wr,y in (l[5] if len(l)>5 else []):
+            assert q.count('___')==1 and len(wr)==2 and len({a,*wr})==3,q
+            f=lambda z:q.replace('___',z);look(f(a),'things to get right');HARD.append((f(a),e,a))
+            for z in wr:
+                if not any(not why(b[2][7:-1] if len(b)>2 else '',b[1]) for b in K.check(X,f(z),C.NAMES,C.OK)):HARD.append((f(z),'',z))
 OUT=collections.Counter()
 for o in J['o']:
     OUT[o['a'].split(' ')[0]]+=1
@@ -135,7 +141,7 @@ en=collections.defaultdict(list)
 for _,w,v in WORDS:
     for e in re.split(', ',w[1].lower()):en[re.sub(r'\(.*?\)','',e).strip()].append(w[0])
 # ---------- Welsh inside the English notes: which bits to show as Welsh
-NOTES=[w[3] for _,w,_ in WORDS]+[(w[4]['no'][1]) for _,w,_ in WORDS if isinstance(w[4].get('no'),tuple)]+list(C.UNSURE.values())+J['N']
+NOTES=[w[3] for _,w,_ in WORDS]+[(w[4]['no'][1]) for _,w,_ in WORDS if isinstance(w[4].get('no'),tuple)]+list(C.UNSURE.values())+[x[5] for L in LV for l in L if len(l)>5 for x in l[5]]+J['N']
 VOC={t for _,w,_ in WORDS for t in low(w[0]).split()}|{t for k in XK for t in k.split()}|{t for k in MU for t in k.split()}|{t for o in J['o'] for t in low(plain(o['s']) if o['t'] else o['s']).split()}|{t for s in J['X'] for t in low(s).split()}
 ENG=set('a i am at as do to pan car help mam tad bore bar hen mor call tell fan dim pen mas gem rugby hi e o no on of in it is be by he me we us she the and or but for not you your his her with from that this an are was has had can will one two four six ten nine five three ar y te fe ben man cell mail haul sail gain main pain rain faint saint ham hat hand hard had talk tall ball gall fall far war dog cat mor nos bach ti fi ni di na a\'r er os nes'.split())
 SURE=set("yn yr y ar i'r o'r dw mae ydy yw nos fi ti fe na er os nes bach te mor bore haul pen dim fan tad mam i o e dau deg naw un yw'ch cofia".split());NOT=set("i'm problem go dad pan does well hen cwm".split())
@@ -184,17 +190,18 @@ star=lambda t:STAR.get(t,t)
 def rows(v):
     o=[]
     for k,l in enumerate(LV[v]):
+        hx=[[q,e,a,h,wr,star(y)] for q,e,a,h,wr,y in (l[5] if len(l)>5 else [])]
         ws_=[[w[0],w[1],w[2],star(w[3]),w[4].get('br',''),0,([w[4]['no'],''] if isinstance(w[4].get('no'),str) else [w[4]['no'][0],star(w[4]['no'][1])]) if w[4].get('no') else 0,1 if w[4].get('f') else 0] for w in l[3]]
-        o.append([k+(100 if v else 0),l[0],l[1],l[2],0,ws_,[list(s) for s in l[4]],0])
+        o.append([k+100*v,l[0],l[1],l[2],0,ws_,[list(s) for s in l[4]],0]+([0,hx] if hx else []))
     return o
-LS=[rows(0),rows(1)]
+LS=[rows(0),rows(1),rows(2)]
 # where else each word turns up, closest lessons first
 def key(t):
     t=low(t);return t if t in LOW else MU.get(t,t)
-CX=[{},{}]
-for v in(0,1):
+CX=[{},{},{}]
+for v in(0,1,2):
     pool=[(pos,x) for pos,l in enumerate(LV[v]) for x in l[4]]+[(150,x) for x in C.MORE[v]]
-    for V in((0,1) if v else(0,)):
+    for V in range(v+1):
         pool2=pool if V==v else [(pos,x) for pos,l in enumerate(LV[V]) for x in l[4]]+[(150,x) for x in C.MORE[V]]+[(199,x) for _,x in pool]
         for pos,l in enumerate(LV[V]):
             for w in l[3]:
@@ -208,21 +215,25 @@ NR={'y~'+k:dict(es=x.split(),en=[ME[y] for y in x.split()]) for k,x in NRW.items
 for k in NR:assert k in HEAD,k
 WK=[('Wiktionary','https://en.wiktionary.org/wiki/')]
 SRCS={w[0]:[['Wiktionary','https://en.wiktionary.org/wiki/'+{'shwmae':"shw'mae","dw i'n moyn":'moyn',"sa i'n":'sa'}.get(w[0],w[0]).replace(' ','_')+'#Welsh','Marked as southern Welsh in']] for _,w,_ in WORDS if w[0] in C.SOUTH.split(' ') or w[0] in("dw i'n moyn","mae'n ddrwg gyda fi",'pen tost',"sa i'n")}
-VOICE=None
-print('lessons',len(C.S),'+',len(C.T),'; words and phrases',len(WORDS),'; sentences',len(SENT),'; other lines',dict(OUT),'; changed tiles',len(MU))
+for k,v in C.C3.GPC.items():SRCS[k]=[['Geiriadur Prifysgol Cymru','https://geiriadur.ac.uk/gpc/gpc.html?'+v,'Given as spoken in the south in']]
+print('lessons',len(C.S),'+',len(C.T),'+',len(C.U),'; words and phrases',len(WORDS),'; sentences',len(SENT),'; other lines',dict(OUT),'; changed tiles',len(MU))
 print('\n'.join('BAD  '+' | '.join(map(str,b)) for b in bad) or 'nothing wrong')
 if '--notes' in sys.argv:print('\n'.join('note '+' | '.join(map(str,b)) for b in note));print('WELSH IN NOTES:\n'+'\n'.join(re.sub(RX,r'\1*\2*',x) if '*' not in x else '*'.join(y if i%2 else re.sub(RX,r'\1*\2*',y) for i,y in enumerate(x.split('*'))) for x in STAR.values()))
+if '--hard' in sys.argv:print('\n'.join('hard '+' | '.join(x) for x in HARD))
 if '--mu' in sys.argv:print(' ¦ '.join(f'{a} > {b}' for a,b in MU.items()))
 if '--table' in sys.argv:
     for l,w,v in WORDS:print(l[0],'|',*w[:3],'|',CK.get(w[2]+'~'+w[0]))
 if bad and '--force' not in sys.argv:sys.exit(1)
 DAY=datetime.date.today();D_=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
-body=open(H+'extras.js',encoding='utf8').read();body=body[body.index('const CYX='):].rstrip();jsq=lambda t:t.replace('\\','\\\\').replace("'","\\'")
+body=open(H+'extras.js',encoding='utf8').read();body=body[body.index('const CYX='):].rstrip()+'\n'+open(H+'extras3.js',encoding='utf8').read().rstrip();jsq=lambda t:t.replace('\\','\\\\').replace("'","\\'")
 for a,b in sorted(STAR.items(),key=lambda x:-len(x[0])):
     if a!=b and a in J['N']:
         if "'"+jsq(a)+"'" not in body:bad.append(('note not found in extras.js',a));continue
         body=body.replace("'"+jsq(a)+"'","'"+jsq(b)+"'")
-CAP=sorted({t for _,w,_ in WORDS for t in w[0].split() if t[0].isupper()}|set(C.NAMES)|{p for o in J['o'] if o['t'] for x in o['s'].split('|')[1:] for p in re.findall(r"[^\s.,!?'’]+",x[2:]) if p[0].isupper()}|{p for _,_,s in SENT for a,x in enumerate(s[0].split('|')) if a and not re.search(r'[.!?]$',s[0].split('|')[a-1]) for p in re.findall(r"[^\s.,!?'’]+",x[2:]) if p[0].isupper()})
+def caps(t): # words that keep their capital in the middle of a sentence
+    t=re.sub(r'\|[a-z]:|^[a-z]:',' ',t).strip()
+    return{m[1] for m in re.finditer(r"([^\W\d_][^\s.,!?'’]*)",t) if m[1][0].isupper() and m.start() and not re.search(r'[.!?…]["”]?\s*$',t[:m.start()])}
+CAP=sorted(set(C.NAMES)|{p for _,w,_ in WORDS for p in caps(w[0])}|{p for o in J['o'] if o['t'] for p in caps(o['s'])}|{p for _,_,s in SENT for p in caps(s[0])})
 SAY={}
 open(APP+'cy.js','w',encoding='utf8').write(f"""/* Welsh for Joelinho. Written by source/cy/make.py from course.py and extras.js, so change those, not this.
    Every word was looked up in two dictionaries, and every first-letter change was checked against the word before it. */
@@ -230,8 +241,8 @@ const CY=(()=>{{
 {body}
 return Object.assign(CYX,{{
 CKON:'{DAY.day} {DAY:%B %Y}',
-UNS:{D_([C.UN,C.UT])},
-/* lessons, from zero and then for someone who can chat: key, title, line under it, unit, -, words [welsh, english, job, how, how a phrase breaks down, -, what the north says and a note, 1 = feminine], sentences [tiles, english, in the north] */
+UNS:{D_([C.UN,C.UT,C.UU])},
+/* lessons, from zero, for someone who can chat, and for someone who wants a challenge: key, title, line under it, unit, -, words [welsh, english, job, how, how a phrase breaks down, -, what the north says and a note, 1 = feminine], sentences [tiles, english, in the north], -, -, things to get right [line, english, the gap, the word it comes from, two wrong ones, why] */
 LSS:{D_(LS)},
 CXS:{D_(CX)},
 NR:{D_(NR)},

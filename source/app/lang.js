@@ -100,7 +100,7 @@ const alien=t=>(t.match(/[a-z]{2,}/gi)||[]).filter(w=>!/^(ok|tv|joel|layla|karim
 return{load,test,second,look,alien,voc}})();
 
 /* ---------- Welsh ---------- */
-/* Two courses share one language: cy starts from nothing, cy2 is for someone who can already hold a conversation. Each keeps its own progress. */
+/* Three courses share one language: cy starts from nothing, cy2 is for someone who can already hold a conversation, and cy3 is for someone who wants a challenge. Each keeps its own progress. */
 /* Checking Welsh: the dictionary on the phone, then a second reader. A word that isn't listed is tried again with its first letter put back. */
 const VETC=(()=>{let ready=null,L=null,F=null;
 const load=()=>ready??=new Promise((ok,no)=>{if(window.DICY)return ok();const s=document.createElement('script');s.src='dict-cy.js';s.onload=ok;s.onerror=()=>{ready=null;no(Error('dictionary'))};document.head.append(s)}).then(async()=>{if(L)return;const m=new Map(),f=new Map();let t=performance.now();const rest=async i=>{if(i%60==59&&performance.now()-t>7){await new Promise(k=>setTimeout(k));t=performance.now()}};const a=window.DICY.split('\n');for(let i=0;i<a.length;i++){const [w,g]=a[i].split('|');if(w&&g)m.set(w,g);await rest(i)}const b=window.DIFY.split('\n');for(let i=0;i<b.length;i++){const [l,x]=b[i].split(':');for(const y of(x||'').split(' '))if(y&&!f.has(y))f.set(y,l);await rest(i)}F=f;L=m;window.DICY=window.DIFY=1});
@@ -138,17 +138,18 @@ ar:{id:'ar',n:'Arabic',sk:'ar-state',doc:'progress-ar',gk:'ar-gringo',tts:'ar-SA
  vs(v,ma){const n=v.n,l=v.l;return(ma&&l=='ar-ma'?60:/^ar-(sa|001|xa)$/.test(l)?30:/^ar-(eg|ma|ae|jo)$/.test(l)?10:0)+(/zariyah|laila|mouna|salma|hoda|google|maged|majed|tarik/.test(n)?10:0)},
  spk:t=>ARS.voice(t),say:AR.say},
 cy:{id:'cy',lc:'cy',n:'Welsh',sk:'cy-state',doc:'progress-cy',gk:'cy-gringo',tts:'cy',rec:'cy-GB',dic:'cy',re:/^cy/i,talkLab:'South and north',tag:'Short lessons in the Welsh people speak in south Wales.',vs:()=>0,spk:t=>t,say:CY.say},
-cy2:{id:'cy2',lc:'cy',n:'Welsh',sk:'cy2-state',doc:'progress-cy2',gk:'cy2-gringo',tts:'cy',rec:'cy-GB',dic:'cy',re:/^cy/i,talkLab:'South and north',tag:'Short lessons in the Welsh people speak in south Wales.',vs:()=>0,spk:t=>t,say:CY.say}
+cy2:{id:'cy2',lc:'cy',n:'Welsh',sk:'cy2-state',doc:'progress-cy2',gk:'cy2-gringo',tts:'cy',rec:'cy-GB',dic:'cy',re:/^cy/i,talkLab:'South and north',tag:'Short lessons in the Welsh people speak in south Wales.',vs:()=>0,spk:t=>t,say:CY.say},
+cy3:{id:'cy3',lc:'cy',n:'Welsh',sk:'cy3-state',doc:'progress-cy3',gk:'cy3-gringo',tts:'cy',rec:'cy-GB',dic:'cy',re:/^cy/i,talkLab:'South and north',tag:'Short lessons in the Welsh people speak in south Wales.',vs:()=>0,spk:t=>t,say:CY.say}
 };
 const LG=LGS[LNOW]||LGS.es,LC=LG.lc||LG.id;   // LC: what the browser calls it
 /* Every word file the screens read from, for the language in use. Japanese and Arabic share one shape, Spanish has its own. */
 const PK=LC=='cy'?((J,V)=>{const L=J.lv[V],set=s=>new Set((Array.isArray(s)?s:s.split(',')).map(x=>CYS.low(x))),words=J.LSS.flatMap(a=>a.flatMap(l=>l[5])),K=new Set(words.flatMap(w=>CYS.low(w[0]).split(' ')));
- /* Someone who can chat already starts at the second course. The first one comes after it, as words they're taken to know. */
- const UN=V?[...J.UNS[1],'The basics']:J.UNS[0],LS=V?[...J.LSS[1],...J.LSS[0].map(l=>{const o=[...l];o[3]=J.UNS[1].length;o[8]=1;return o})]:J.LSS[0];
-return{...J,...L,UN,LS,CX:V?{...J.CXS[0],...J.CXS[1]}:J.CXS[0],MORE:J.MORE[V],MR:J.NS.map(g=>[g[0],g[1],g[2].map(x=>[x[0],x[1],CYS.mk(x[2]),x[3]])]),SCN:L.SCN,B:{},NEW:[],SL:[],ATOMS:[],ONE:{},LV:Object.fromEntries(words.filter(w=>w[5]).map(w=>[w[0],[w[5]]])),SAME:J.SAME.map(set),TK:L.TKS[0].t,TK2:null,FX:[],PV:[],PL:[],RG:[],RGN:{},PR:[],SLIP:[],SW:[],TN:{},KF:{},
+ /* Each course has the easier ones after its own, folded away, as words you're taken to know. */
+ const UN=[...J.UNS[V],...(V>1?['Everyday conversation']:[]),...(V?['The basics']:[])],old=(k,u)=>J.LSS[k].map(l=>{const o=[...l];o[3]=u;o[8]=1;return o}),LS=[...J.LSS[V],...(V>1?old(1,UN.length-2):[]),...(V?old(0,UN.length-1):[])];
+return{...J,...L,UN,LS,CX:Object.assign({},...J.CXS.slice(0,V+1)),MORE:J.MORE[V],MR:J.NS.map(g=>[g[0],g[1],g[2].map(x=>[x[0],x[1],CYS.mk(x[2]),x[3]])]),SCN:L.SCN,B:{},NEW:[],SL:[],ATOMS:[],ONE:{},LV:Object.fromEntries(words.filter(w=>w[5]).map(w=>[w[0],[w[5]]])),SAME:J.SAME.map(set),TK:L.TKS[0].t,TK2:null,FX:[],PV:[],PL:[],RG:[],RGN:{},PR:[],SLIP:[],SW:[],TN:{},KF:{},
  GSRC:['National Centre for Learning Welsh outline for the south','https://learnwelsh.cymru/media/16120/manyleb-mynediad.pdf'],VET:VETC,KW:K,CAPS:new Set(J.CAP),
  make(p,x){const sl=L.P[p].s(x),o=sl.map((s,i)=>s[2][x[i]].slice(0,2)),r=L.P[p].f(o,x),t=r.t.filter(a=>a[0]).map(a=>[...a]);t[0][0]=t[0][0][0].toUpperCase()+t[0][0].slice(1);t[t.length-1][0]+=r.q?'?':'.';return{sl,t,es:t.map(a=>a[0]).join(' '),en:(s=>s[0].toUpperCase()+s.slice(1))(r.en.filter(Boolean).join(' '))+(r.q?'?':'.'),tip:r.tip}},
- roll(p,not){let x;const d=L.P[p].d.map(()=>0);do for(let i=0;i<d.length;i++){x??=[...d];x[i]=Math.floor(Math.random()*L.P[p].s(x)[i][2].length)}while(PK.make(p,x).es==not);return x}}})(CY,LG.id=='cy2'?1:0)
+ roll(p,not){let x;const d=L.P[p].d.map(()=>0);do for(let i=0;i<d.length;i++){x??=[...d];x[i]=Math.floor(Math.random()*L.P[p].s(x)[i][2].length)}while(PK.make(p,x).es==not);return x}}})(CY,{cy2:1,cy3:2}[LG.id]||0)
 :LG.id=='ja'||LG.id=='ar'?(J=>{const ar=LG.id=='ar',k=ar?ARS.strip:x=>x,cp=s=>s.split(',').map(ar?x=>ARS.strip(ARS.pun(x)).trim():x=>x),map=o=>Object.fromEntries(Object.entries(o).map(([a,b])=>[k(a),b])),words=J.LS.flatMap(l=>l[5]);
 return{...J,B:{},NEW:[],SL:[],ATOMS:[],ONE:{},LV:Object.fromEntries(words.filter(w=>w[5]).map(w=>[w[0],[w[5]]])),SAME:[...J.SAME,...(J.SAMEM||[]).map(s=>s.split(',').map(MAR).join(','))].map(s=>new Set(cp(s))),TK2:null,FX:[],PV:[],PL:[],RG:[],RGN:{},PR:[],SLIP:[],X:map(J.X),CLUE:map(J.CLUE),
  GSRC:ar?['grammar of everyday Modern Standard Arabic','https://en.wikipedia.org/wiki/Modern_Standard_Arabic']:['Irodori A1, by the Japan Foundation','https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf'],VET:ar?VETA:VETJ,KW:new Set(words.flatMap(w=>k(ar?ARS.pun(w[0]):w[0]).split(' '))),

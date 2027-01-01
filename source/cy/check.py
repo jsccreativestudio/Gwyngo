@@ -37,12 +37,27 @@ def toks(t):
     return o
 FIX=set("fy dy ei eu ein eich y yr yn yng ym a ac â ag o i ar am at dan dros drwy heb gan gyda wrth mewn hyd nes pan mor rhy ddim di fe fi nhw hi e ni chi ti mae maen dw wyt dyn dych oes ydy yw ydw oedd roedd os neu ond pwy beth ble pryd sut pam faint pa taw mai na nac sy sydd er erbyn ers cyn ar hefyd eto wedyn nawr heddiw heno ddoe neithiwr yfory wedi newydd iawn hwn hon hynny hwnna 'ma 'na 'da yma yna fan dramor bant mas lan gormod ormod byth gartref dyw plîs helo sori falle".split())
 TRIG={'s':set("i o ar at am dros drwy heb wrth gan dan hyd neu dy pa dyma dyna dau dwy pan rhy mor ga gawn tan ail".split()),'a':set("a â gyda tri chwe na".split()),'n':{'fy'}}
-PRON=set('i ti e hi ni chi nhw fe'.split())
+PRON=set('i ti di e hi ni chi nhw fe'.split())
 MUTABLE=re.compile(r"^(p|t|c|b|d|g|m|ll|rh)");ASP=re.compile('^(p|t|c)')
 def mutable(w):return bool(MUTABLE.match(w)) and not w.startswith(('ch','ph','th','dd'))
+TURN=set("dw dyn dych dyw dwyt do'n doedd dim does do dewch dewch-chi dere da diolch diolch-yn dyma dyna druan pwy pryd pam paid peidiwch plîs cer prynhawn croeso ble beth bore gyda gweddol cofia coffi cig cawl blwyddyn gwell golcha torra rho rhowch gawn tu ti te mae maen byth trueni taswn taset tasai tasen tasech".split())
+def turn(t):
+    """Questions and “not”. Gives {which word it is: the change it should have}. In a question the verb at the front goes soft. In front of ddim or neb, c, p and t go breathy and the rest go soft."""
+    o={};n=0
+    for part in re.findall(r'[^.?!,]+[.?!,]*',t):
+        w=toks(part);q=part.rstrip().endswith('?')
+        if w and not(n and not t[:1]):
+            i=0
+            if w[0] in('beth','pwy','pryd','faint') and len(w)>1:i=1
+            neg=bool(re.match(r"^(i|ti|di|e|fe|hi|ni|chi|nhw) ddim\b",' '.join(w[i+1:i+3]))) or w[i+1:i+2]==['neb']
+            pr=w[i+1:i+2] and w[i+1] in PRON
+            if neg:o[n+i]='not'
+            elif i==1 or q and pr:o[n+i]='ask'
+        n+=len(w)
+    return o
 def check(lex,t,names=(),okk=()):
     """Goes through a sentence word by word. Gives the problems: a word nobody knows, a change that's missing, or one with nothing to cause it."""
-    T=toks(t);bad=[]
+    T=toks(t);bad=[];TN=turn(t)
     for i,w in enumerate(T):
         if not re.search('[a-zâêîôûŵŷ]',w) or w.startswith("'") and w not in("'da","'ma","'na"):continue
         p=T[i-1] if i else '';pp=T[i-2] if i>1 else '';B=lex.bases(w)
@@ -53,6 +68,13 @@ def check(lex,t,names=(),okk=()):
             continue
         if w in FIX or w in okk:continue
         ks={k for _,k in B};plain={b for b,k in B if k==''};why=None
+        if i in TN and w not in TURN:
+            verb=any(lex.is_(b,'B') for b,_ in B)
+            if verb:
+                asp=TN[i]=='not' and (bool(re.match('^(p|t|c)(?!h)',w)) or bool({'a'}&ks))
+                if plain and not({'s','a'}&ks) and mutable(w) and not(asp and not ASP.match(w)):bad.append((f'should change: {"a question" if TN[i]=="ask" else "not"}',w,f'after “{p}”'));continue
+                if not plain and ('s' in ks if TN[i]=='ask' or not asp else 'a' in ks):continue
+        if p=='na' and not plain and ({'a','s'}&ks):continue
         if p in TRIG['s'] and not(p=='i' and pp in('dw',"ro","o",'bydda','wi') ):
             if plain and mutable(w) and not({'s'}&ks) and not(p in('mor','rhy') and w.startswith(('ll','rh'))):why=f'should be soft after {p}'
         elif p=='fy':

@@ -1,5 +1,5 @@
 """The Welsh course: everyday South Wales Welsh. make.py checks every line of this and writes app/cy.js.
-S starts from zero. T is for someone who can already hold a conversation.
+S starts from zero. T is for someone who can already hold a conversation. U, in course3.py, is for someone who wants a challenge.
 Word: (welsh, english, job, how it works, options). Options: br = how a phrase breaks down; no = what the north says, or (what it says, a note); f = a feminine word; say = the say-it line, where the rules get it wrong.
 Sentence: (tiles, english[, what the north says]). Words in sentences carry their real mutations; make.py works out which word each one is, and why it changed.
 Jobs: c people, b doing, m things and times, l describing, y little words, q questions, n ready-made."""
@@ -600,3 +600,6 @@ GENDER={'problem':'f','cylchfan':'f','derbynneb':'f','peswch':'m','tafarn':'f','
 UNSURE={'shwmae':'The spelling isn\'t fixed. You\'ll see shwmae, siwmae, shw\'mae and su\'mae.','dishgled':'Said all over the south, but spelled several ways: dishgled, disgled, dished.','gweles i':'The everyday spoken form. Books and letters write gwelais i.','neis cwrdd â ti':'What people say when they meet changes from place to place. This one is understood everywhere.','mae chwant bwyd arna i':'A southern way to say it. dw i\'n llwgu, “I\'m starving”, is heard too.','druan â ti':'You\'ll also hear druan ohonot ti.','sa i\'n':'Mostly the south-west. In the valleys and the south-east, dw i ddim yn is more usual.','wi\'n':'A way of writing how it sounds. In anything formal it\'s dw i\'n or rydw i\'n.','ti\'n jocan':'Relaxed and southern. ti\'n tynnu \'nghoes i, “you\'re pulling my leg”, is another one.','cadw\'n iawn':'Heard a lot in the south. No dictionary has it as a phrase.'}
 # words Wiktionary marks as southern
 SOUTH='shwmae gyda gartref nawr dw_i\'n_moyn arllwys ffwrn hala mas taw twym winwns dere cer yw mae\'n_ddrwg_gyda_fi pen_tost sa_i\'n'.replace('_',' ')
+# ================ the third course is in its own file ================
+import course3 as C3
+U=C3.U;UU=C3.UU;MORE.append(C3.MORE);NAMES+=C3.NAMES;OK.update(C3.OK);WHY.update(C3.WHY);MEAN.update(C3.MEAN);WIKT+=C3.WIKT;GENDER.update(C3.GENDER);UNSURE.update(C3.UNSURE);SOUTH+=C3.SOUTH
