@@ -6,8 +6,8 @@ from zoneinfo import ZoneInfo
 H=os.path.dirname(os.path.abspath(__file__))+'/';S=H+'app/';O=os.path.dirname(H[:-1])+'/'
 OWN=lambda f:os.path.isfile(O+f) and f not in('README.md','CNAME') and not f.startswith('.')
 for f in filter(OWN,os.listdir(O)):os.remove(O+f)
-JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','pets.js','gringo.js','grammar.js','badges.js','ja.js','kana.js','arabic.js','ar.js','welsh.js','cy.js','welsh-voice.js','welsh-ear.js','lang.js','app.js','dict.js','dict-ja.js','dict-ar.js','dict-cy.js','cy-voice.js','cy-ear.bin']
-VOICE=['cy-a.mp3','cy-b.mp3','cy-ba.mp3','cy-bb.mp3','cy-c.mp3','cy-bc.mp3','cy-t.mp3']  # Welsh speech, about 23 MB. Only fetched by people learning Welsh, so it isn't part of what every phone downloads
+JS=['data.js','words.js','slang.js','checked.js','vet.js','patterns.js','motion.js','pets.js','gringo.js','grammar.js','badges.js','ja.js','kana.js','arabic.js','ar.js','welsh.js','cy.js','recorded.js','welsh-ear.js','lang.js','app.js','dict.js','dict-ja.js','dict-ar.js','dict-cy.js','cy-voice.js','cy-ear.bin','ar-voice.js']
+VOICE=['cy-a.mp3','cy-b.mp3','cy-ba.mp3','cy-bb.mp3','cy-c.mp3','cy-bc.mp3','cy-t.mp3','ar-l.mp3','ar-f.mp3','ar-m.mp3','ar-b.mp3']  # Welsh speech, about 23 MB, and Arabic, about 7 MB. Only fetched by people learning that language, so it isn't part of what every phone downloads
 for f in JS+VOICE:shutil.copy(S+f,O+f)
 for a in('latin','latin-ext'):shutil.copy(H+f'font/figtree-{a}.woff2',O+f'figtree-{a}.woff2')
 shutil.copy(H+'cover.jpg',O+'cover.jpg')  # the picture shown when the link is shared

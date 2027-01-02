@@ -1,12 +1,14 @@
-"""Checks the Arabic course against real dictionaries and real Moroccan sentences, and writes app/ar.js and app/dict-ar.js.
+"""Checks the Arabic course against real dictionaries and real Lebanese and Moroccan sentences, and writes app/ar.js and app/dict-ar.js.
+The lessons are Lebanese (lebanese.py). Each word has its formal version beside it, and there are eight Moroccan lessons (course.py).
 Needs node, and a folder of sources (default /home/claude/ar/src) with:
   the npm packages @langle/ar and @langle/ar-en unpacked as x_langle-ar and x_langle-ar-en   (Arabic words from English Wiktionary, CC BY-SA 4.0)
   pyaramorph-0.2 unpacked in pa/                                                            (Buckwalter's Arabic dictionary: every possible reading of a word)
   the Darija Open Dataset as doda/                                                          (48,000 Moroccan sentences with English, CC BY-NC 4.0; used only to check)
+and the Lebanese sources listed in lbsrc.py (default /home/claude/lb/src, or set LBSRC).
 Run: python3 source/ar/make.py"""
 import sys,os,re,json,glob,subprocess,collections,csv,io,contextlib,datetime
 H=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,H);SRC=(sys.argv[1] if len(sys.argv)>1 else '/home/claude/ar/src')+'/';APP=H+'../app/'
-import course as C
+import course as C,lebanese as B,marks,lbsrc as Q
 sys.path.insert(0,SRC+'pa/pyaramorph-0.2')
 with contextlib.redirect_stdout(io.StringIO()):
     import pyaramorph;BW=pyaramorph.Analyzer()
@@ -85,7 +87,49 @@ AO={'وَعَلَيْكُمُ':['wa-ʿalaykumu','wa-a-LAY-koo-moo'],'وَأَن�
 def ars(list_):
     r=subprocess.run(['node','-e','const A=require(process.argv[1]);const q=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(q.l.map(t=>{const x=A.line(t,q.AO);return[A.join(x,"s"),A.join(x,"y")]})))',APP+'arabic.js'],input=json.dumps(dict(l=list_,AO=AO)),capture_output=True,text=True);assert r.returncode==0,r.stderr
     return json.loads(r.stdout)
-WORDS=[(l[0],w) for l in C.S for w in l[3]]+[('letters',w) for k in C.KA for w in k[2]]
+ZW,ZL='\u2063','\u2064'
+# ---------- Lebanese: the letters and our spelling have to line up, and every word has to turn up in real Lebanese or Levantine
+LA={}
+for k,v in B.LB.items():
+    try:LA[k]=marks.mark(k,v[0])
+    except AssertionError as e:bad.append(('letters and spelling don\'t match',k,v[0],str(e)))
+dup=collections.Counter(LA.values());[bad.append(('two words, same letters and marks',k)) for k,v in LA.items() if dup[v]>1]
+_say=json.loads(subprocess.run(['node','-e','const A=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(require("fs").readFileSync(0,"utf8")).map(s=>A.say(s,1))))',APP+'arabic.js'],input=json.dumps(list(LA)),capture_output=True,text=True,check=True).stdout)
+LBT={k:[LA[k],B.LB[k][2] if len(B.LB[k])>2 else y,B.LB[k][1]] for k,y in zip(LA,_say)}
+USEL=collections.Counter();TOKL=re.compile(r'^([cbmlyqnk]:)?(.*?)([،,.!?؟…]*)$')
+def lbz(t,at=''): # Lebanese typed in our letters -> what the app stores
+    o=[]
+    for w in t.split():
+        p=TOKL.match(w);k=p[2]
+        if k and k not in LBT:bad.append(('Lebanese word not on the list',at,k));continue
+        if k:USEL[k]+=1
+        o.append((p[1] or '')+(ZL+LBT[k][0] if k else '')+p[3].translate(str.maketrans(',?','،؟')))
+    return ' '.join(o)
+lbzt=lambda t,at='':'|'.join(p[:2]+lbz(p[2:],at) for p in t.split('|'))
+PREL=('عال','بال','لل','ال','و','ب','ع','ل')
+def found(k): # how often, and which of the dictionaries know it
+    a=Q.sk(LA[k]);c=[a]+[a[len(p):] for p in PREL if a.startswith(p) and len(a)>len(p)+1]
+    c+=[x[:-1]+'ه' for x in c if x.endswith('ا')]
+    n,l=max((Q.LEB[x],Q.LEV[x]) for x in c);return n,max(Q.LEV[x] for x in c),any(x in Q.PR for x in c),any(x in Q.MK for x in c),any(x in Q.VB for x in c)
+def soft(x): # a word's sound with the small differences ironed out: long a leaning to e, short i and e, short u and o
+    x=x.lower().replace('-','');x=re.sub('[āē]','A',x);x=re.sub('[ūō]','U',x);x=x.replace('ī','I');x=re.sub('[ie]','i',x);x=re.sub('[uo]','u',x);x=re.sub(r'(.)\1',r'\1',x);x=re.sub('[iI]$','i',x);x=re.sub('[uU]$','u',x);x=re.sub('[aA]$','a',x);return x.lstrip('ʾ')
+IPA=[('d͡ʒ','j'),('(dʒ)','j'),('dʒ','j'),('tʃ','ch'),('ʃ','sh'),('ʒ','j'),('x','kh'),('ɣ','gh'),('ʕ','ʿ'),('ħ','ḥ'),('(q)','ʾ'),('q','ʾ'),('ɡ','ʾ'),('ʔ','ʾ'),('(k)','k'),('(dˤ)','ḍ'),('(ð)','z'),('dˤ','ḍ'),('tˤ','ṭ'),('sˤ','ṣ'),('zˤ','ẓ'),('ˤ',''),('ɾ','r'),('j','y'),('ɛ','e'),('ɪ','i'),('ʊ','u'),('ə','i'),('æ','a'),('ɑ','a'),('ɔ','o'),('aː','ā'),('eː','ē'),('iː','ī'),('oː','ō'),('uː','ū'),('ː',''),('ˑ','')]
+def ipa(p):
+    for a,b in IPA:p=p.replace(a,b)
+    return re.sub('ay(?=[^aeiouāēīōūy])','ē',re.sub('aw(?=[^aeiouāēīōūw])','ō',p))
+TRV=str.maketrans({'2':'ʾ','7':'ḥ','3':'ʿ','S':'ṣ','T':'ṭ','D':'ḍ','Z':'ẓ','á':'a','é':'e','í':'i','ó':'o','ú':'u','ã':'a','õ':'o'})
+VS=collections.defaultdict(set)
+for v in Q.VB.values():
+    for a,t,_ in v:
+        x,y=a.split(),t.split()
+        if len(x)==len(y):[VS[Q.sk(p)].add(re.sub(r'[^\w]','',q.translate(TRV))) for p,q in zip(x,y)]
+def sounds(k): # does any source say it the way we spell it?
+    a=Q.sk(LA[k]);c=[(a,k)]+[(a[len(p):],re.sub('^(ʿ|b|l)?[ai]?(l|sh|.)-','',k)) for p in PREL if a.startswith(p) and '-' in k]
+    S=[(ipa(q),l) for x,l in c for _,_,p in Q.PR.get(x,[]) for q in p.split(',')]+[(ipa(q.strip()),l) for x,l in c for _,p,_,_ in Q.MK.get(x,[]) for q in p.split(',')]+[(q,l) for x,l in c for q in VS.get(x,[])]
+    return None if not S else any(soft(q)==soft(l) or soft(re.sub('^i?l','',q))==soft(re.sub('^.h?-','',l)) for q,l in S)
+# ---------- the lessons
+FO=lambda w:(w[4] if len(w)>4 else {}).get('fo','')
+WORDS=[(l[0],(FO(w),'',w[1],w[2])) for l in B.L for w in l[3] if FO(w) and FO(w)!='=']+[('letters',w) for k in C.KA for w in k[2]]
 LAT=ars([w[0] for _,w in WORDS]);show=lambda s:re.sub(r'[؟?!.]','',s).lower()
 CK={};seen={}
 GL={'م':''}
@@ -114,41 +158,45 @@ def meaning(es,en,g):
 TOK=set()
 for (at,w),(snd,say) in zip(WORDS,LAT):
     es,la,en,g=w[:4]
-    if show(snd)!=show(la):bad.append(('our spelling',es,la,snd))
-    if g+'~'+es in seen:bad.append(('twice',es))
-    seen[g+'~'+es]=1;CK[g+'~'+es]=meaning(es,en,g)
+    if la and show(snd)!=show(la):bad.append(('our spelling',es,la,snd))
+    mean=meaning(es,en,g)          # the formal version has to mean the same as the English on the card
+    if at=='letters':seen[g+'~'+es]=1;CK[g+'~'+es]=mean
     for t in es.split():vowels(t,at)
-    o=w[5] if len(w)>5 else {}
-    if o.get('ma') and o['ma']!='=':mo(o['ma'],es)
-    for p in (o.get('br') or '').split('|'):
-        if p and not any(norm(p.split('=')[0]) in norm(es) or strip(p.split('=')[0]) in strip(es) for _ in[0]):bad.append(('breakdown',es,p))
+for l in B.L:
+    for w in l[3]:
+        z=lbz(w[0],l[0]);k=w[2]+'~'+z
+        if k in seen:bad.append(('twice',w[0]))
+        seen[k]=1;t=[x.strip('?!.,،') for x in w[0].split()];e=[found(x) for x in t if x in LA];CK[k]=['l',min((x[0] for x in e),default=0),min((x[1] for x in e),default=0),int(all(any(x[2:]) for x in e))]
+        o=w[4] if len(w)>4 else {}
+        for p in (o.get('br') or '').split('|'):
+            if p and not all(x in w[0].split() or x in [y.strip('?') for y in w[0].split()] for x in p.split('=')[0].split()):bad.append(('breakdown',w[0],p))
 KNOW={strip(PUN.sub('',w[0])) for _,w in WORDS};SEN=[]
 def sent(t,en,at):
     for p in t.split('|'):
         assert p[1]==':' and p[0] in 'cbmlyqn',p
         for w in p[2:].split():vowels(w,at)
     SEN.append((t,en))
-for l in C.S:
+for l in B.L:
     for x in l[4]:
-        sent(x[0],x[1],l[0])
-        if len(x)>2:mo(x[2],x[1])
+        lbzt(x[0],l[0]);SEN.append((x[0],x[1]))
+        for w in (x[2] if len(x)>2 else '').split():vowels(w,'formal: '+x[1])
 for l in C.MA:
     for w in l[4]:mo(w[0],l[1])
     for t,e in l[5]:mo(t,l[1])
 # ---------- the other screens
 J=open(H+'extras.js').read()
-r=subprocess.run(['node','-e','''const s=require('fs').readFileSync(process.argv[1],'utf8');const J=new Function(s+';return ARX')();const o=[];
+r=subprocess.run(['node','-e','''const s=require('fs').readFileSync(process.argv[1],'utf8');const LB=JSON.parse(process.argv[2]),miss=[],L=t=>t.replace(/[^\\s|]+/g,w=>{const m=w.match(/^([cbmlyqnk]:)?(.*?)([\u060c,.!?\u061f\u2026]*)$/);if(!m[2]||/^_+$/.test(m[2]))return w;const k=LB[m[2]];if(!k){miss.push(m[2]);return w}return(m[1]||'')+'\u2064'+k[0]+m[3].replace(',','\u060c').replace('?','\u061f')});const J=new Function('L',s+';return ARX')(L);const o=[];
 const T=(t,e,a)=>o.push([t[1]==':'&&t[0]!='M'?'t':'p',t,e,a]);
 J.G.forEach(g=>T(g[3],g[4],'colours'));J.GR.forEach(g=>g[1].forEach(s=>T(s[0],s[1],'growing')));J.TK.forEach(t=>{if(Array.isArray(t))T(t[0],t[1],'chat');else{T(t.a,t.e,'chat');t.x.forEach(x=>T(x[0],x[1],'chat wrong'))}});
 J.RL.forEach(r=>r[2].forEach(x=>T(x[1],x[0],'shortcuts')));J.RANK.forEach(r=>T(r[0],r[1],'rank'));J.SND.forEach(r=>/[ء-ي]/.test(r[0])&&T(r[0],r[1],'sounds'));
 J.GMR.forEach(g=>{g.tb.forEach(x=>T(x[1],x[0],'grammar '+g.k));g.q.forEach(q=>{T(q[0].replace('___',q[2]),q[1],'grammar '+g.k);q[3].forEach(w=>T(w,'','wrong '+g.k))})});
 J.SCN.forEach(s=>{if(s[3])T(s[3],s[4],'scene');s[5].forEach(x=>T(x[0],x[1],'scene'))});T(J.say.hi,'','say');T(J.say.yay,'','say');T(J.say.hey,'','say');T(J.say.dflt[0],'','say');
-J.MR.forEach(g=>g[2].forEach(x=>{if(x[1])T(x[1],x[0],'phrases');if(x[2]&&x[2]!='=')T('M:'+x[2],x[0],'phrases')}));
-for(let n=0;n<101;n++){o.push(['n',J.nw(n).join(' '),n,'numbers']);T('M:'+J.nm(n),n,'numbers')}
+J.SG.forEach(x=>T(x[1],x[0],'signs'));J.FD.forEach(x=>(x[1].match(/[\u0621-\u065f\u0670]+(?: [\u0621-\u065f\u0670]+)*/g)||[]).filter((_,i,a)=>!0).forEach(t=>{if(!x[1].includes('\u2064'+t))T(t,'','changes')}));J.MR.forEach(g=>g[2].forEach(x=>{if(x[1])T(x[1],x[0],'phrases');if(x[2]&&x[2]!='=')T('M:'+x[2],x[0],'phrases')}));
+for(let n=0;n<101;n++){o.push(['n',J.nw(n).join(' '),n,'numbers']);o.push(['n',J.nf(n).join(' '),n,'numbers']);T('M:'+J.nm(n),n,'numbers')}
 J.P.forEach(p=>{const sl=p.s(),go=(k,x)=>{if(k==sl.length){const ops=sl.map((s,j)=>s[2][x[j]].slice(0,2)),r=p.f(ops,x);T(r.t.filter(a=>a[0]).map(a=>a[0]).join(' '),r.en.filter(Boolean).join(' '),'builder '+p.n);return}sl[k][2].forEach((_,j)=>go(k+1,[...x,j]))};go(0,[])});
 J.SAMEM.forEach(s=>s.split(',').forEach(x=>T('M:'+x,'','same')));
-console.log(JSON.stringify({o,X:J.X,S:J.SAME}))''',H+'extras.js'],capture_output=True,text=True);assert r.returncode==0,r.stderr
-E=json.loads(r.stdout);XK={strip(PUN.sub('',k)) for k in E['X']}
+J.SAME.forEach(s=>s.split(',').forEach(x=>T(x,'','same')));console.log(JSON.stringify({o,X:J.X,S:[],miss}))''',H+'extras.js',json.dumps(LBT)],capture_output=True,text=True);assert r.returncode==0,r.stderr
+E=json.loads(r.stdout);[bad.append(('Lebanese word not on the list','extras.js',x)) for x in E['miss']];LAR={v[0]:k for k,v in LBT.items()};XK={strip(PUN.sub('',k)) for k in E['X']}
 def explained(w):
     b=strip(PUN.sub('',w));return b in KNOW or b in XK or b.startswith('ال') and (b[2:] in KNOW or b[2:] in XK) or 'ال'+b in KNOW or any(b in k.split() for k in KNOW|XK)
 OUT=collections.Counter()
@@ -158,52 +206,56 @@ for kind,t,en,at in E['o']:
     body=' '.join(p[2:] for p in t.split('|')) if kind=='t' else t
     for w in body.split():
         if re.search('[\u0621-\u064a]',w):
+            if ZL in w:
+                k=LAR.get(re.sub(r'[،,.!?؟…]','',w.replace(ZL,'')));USEL[k]+=1
+                if not k:bad.append(('Lebanese',at,w))
+                continue
             vowels(w,at)
-            if at.split(' ')[0] not in('numbers','rank','say') and not explained(w):bad.append(('word without a meaning',at,w,t))
+            if at.split(' ')[0] not in('numbers','rank','say','signs','phrases') and not explained(w):bad.append(('word without a meaning',at,w,t))
 for s in E['S']:
     for w in s.split(','):
         if strip(PUN.sub('',w)) not in KNOW:bad.append(('SAME',w))
-for s,e in SEN:
-    for p in s.split('|'):
-        b=strip(PUN.sub('',p[2:])).strip()
-        if b not in KNOW and b not in XK and not(b.startswith('ال') and b[2:] in KNOW):bad.append(('tile without a meaning',p,s))
 EV={k:moro(k) for k in C.MO}
-weak=[(k,C.MO[k][0]) for k,(n,w,b) in EV.items() if not(n>=3 or w or b)]
+weak=[(k,C.MO[k][0]) for k,(n,w,b) in EV.items() if USED[k] and not(n>=3 or w or b)]
 for k,s in weak:(note if k in C.SEEN else bad).append(('Moroccan word not found in the sources',k,s,C.SEEN.get(k,'')))
-idle=[k for k in C.MO if not USED[k]]
-if idle:note.append(('not used',*idle))
-print('lessons',len(C.S),'+',len(C.MA),'Moroccan; words',len(WORDS),'+',sum(len(l[4]) for l in C.MA),'; sentences',len(SEN),'; other lines',dict(OUT))
+idle=[k for k in LBT if not USEL[k]]
+if idle:note.append(('on the Lebanese list but not used',*idle))
+for k in LBT:
+    n,v,p,mk,vb=found(k)
+    if n+v<3 and not(p or mk or vb) and k not in B.OK:bad.append(('Lebanese word not found in the sources',k,B.LB[k][0]))
+    elif sounds(k) is False and k not in B.SOUND:bad.append(('no source says it this way',k,B.LB[k][0],sorted({ipa(x[2]) for x in Q.PR.get(Q.sk(LA[k]),[])}|{ipa(x[1]) for x in Q.MK.get(Q.sk(LA[k]),[])}|VS.get(Q.sk(LA[k]),set()))[:6]))
+for k in (*B.OK,*B.SOUND):
+    if k not in LBT:bad.append(('explained but not on the list',k))
+print('lessons',len(B.L),'Lebanese +',len(C.MA),'Moroccan; words',sum(len(l[3]) for l in B.L),'+',sum(len(l[4]) for l in C.MA),'; sentences',len(SEN),'; other lines',dict(OUT))
 print('\n'.join('BAD  '+' | '.join(map(str,b)) for b in bad) or 'nothing wrong');print('\n'.join('note '+' | '.join(map(str,b)) for b in note))
 if bad:sys.exit('nothing written')
 if '--table' in sys.argv:
-    for (at,w),(snd,say) in zip(WORDS,LAT):
-        o=w[5] if len(w)>5 else {};m=o.get('ma','');c=CK[w[2+1]+'~'+w[0]];print(' | '.join([w[0],snd,say,w[2],c[2],('same' if m=='=' else m)]))
+    for l in B.L:
+        for w in l[3]:print(' | '.join([w[0],' '.join(LBT[x.strip('?')][1] for x in w[0].split()),w[1],FO(w)]))
     sys.exit()
 
 # ---------- Moroccan text as the app stores it: an invisible mark on each word says it's Moroccan, so it gets its own sound and voice
-ZW='\u2063'
 def moz(t):
     o=[]
     for w in t.split():
         m=re.match('^([cbmlyqnk]:)?(.*?)([،,.!?؟…]*)$',w);o.append((m[1] or '')+ZW+C.MO[m[2]][0]+m[3].translate(str.maketrans(',?','،؟')))
     return ' '.join(o)
 mozt=lambda t:'|'.join(p[:2]+moz(p[2:]) for p in t.split('|'))
-b_=lambda s:strip(PUN.sub('',s)).replace(ZW,'').strip()
+b_=lambda s:strip(PUN.sub('',s)).replace(ZW,'').replace(ZL,'').strip()
 # ---------- lessons in order: each Moroccan one follows the lesson it builds on, and the optional letters are spread between them
-LS=[]
-for i,l in enumerate(C.S):
+LS=[];UN=['First words','Café and food','Numbers and money','Finding your way','Getting by','About you','Everyday','Reading the letters','For Morocco']
+for i,l in enumerate(B.L):
     W=[]
     for w in l[3]:
-        o=w[5] if len(w)>5 else {};ma=o.get('ma');W.append([w[0],w[2],w[3],w[4],o.get('br',''),o.get('lv',0),0 if not ma else 1 if ma=='=' else [moz(ma),o.get('man','')]])
-    LS.append([i,l[0],l[1],l[2],0,W,[[x[0],x[1],moz(x[2])] if len(x)>2 else [x[0],x[1]] for x in l[4]],0])
-    for j,m in enumerate(C.MA):
-        if m[0]==i:
-            WM=[]
-            for a,en,g,how in m[4]:
-                es=moz(a);assert g+'~'+es not in seen,es;seen[g+'~'+es]=1;WM.append([es,en,g,how,'',0,0]);n=[EV[x] for x in a.split()];CK[g+'~'+es]=['m',min(x[0] for x in n),int(all(x[2] for x in n)),0]
-            LS.append([200+j,m[1],m[2],m[3],0,WM,[[mozt(t),e] for t,e in m[5]],1])
+        o=w[4] if len(w)>4 else {};fo=o.get('fo');W.append([lbz(w[0]),w[1],w[2],w[3],'|'.join(lbz(p.split('=')[0])+'='+p.split('=')[1] for p in o['br'].split('|')) if o.get('br') else '',0,0 if not fo else 1 if fo=='=' else [fo,o.get('fon','')]])
+    LS.append([400+i,l[0],l[1],l[2],0,W,[[lbzt(x[0]),*x[1:]] for x in l[4]],0])
     if i<len(C.KA):
-        ls,d,ws=C.KA[i];cs=ls.split();LS.append([300+i,'Letters: '+' '.join(cs),d,len(C.UN),1,[[c,C.KN[c][0],'k',C.KN[c][1],'',0,0] for c in cs]+[[w[0],w[2],w[3],w[4],'',0,0] for w in ws],[],0])
+        ls,d,ws=C.KA[i];cs=ls.split();LS.append([300+i,'Letters: '+' '.join(cs),d,7,1,[[c,C.KN[c][0],'k',C.KN[c][1],'',0,0] for c in cs]+[[w[0],w[2],w[3],w[4],'',0,0] for w in ws],[],0])
+for j,mm in enumerate(C.MA):
+    WM=[]
+    for a,en,g,how in mm[4]:
+        es=moz(a);assert g+'~'+es not in seen,es;seen[g+'~'+es]=1;WM.append([es,en,g,how,'',0,0]);n=[EV[x] for x in a.split()];CK[g+'~'+es]=['m',min(x[0] for x in n),int(all(x[2] for x in n)),0]
+    LS.append([200+j,mm[1],mm[2],8,0,WM,[[mozt(t),e] for t,e in mm[5]],1])
 # ---------- where else each word turns up, with Morocco's version where there is one
 pos={l[0]:i for i,l in enumerate(LS)};POOL=[(pos[l[0]],x) for l in LS if not l[7] for x in l[6]];CX={}
 kb=lambda s:re.sub('^ال(?=..)','',b_(s))
@@ -220,12 +272,12 @@ for l in LS:
         a=[x for m in LS if m[7] and m[0]>=l[0]-99 for x in m[6] if any(b_(t[2:])==b_(w[0]) for t in x[0].split('|'))]
         if a:CX[w[2]+'~'+w[0]]=sorted(a,key=lambda x:x not in l[6])[:3]
 # wrong answers for the little words: each is really wrong for the English shown
-NR={'مِنْ':'إِلَى مَعَ بِدُونِ','وَ':'مِنْ إِلَى بِدُونِ','بِدُونِ':'مَعَ إِلَى مِنْ','مَعَ':'بِدُونِ مِنْ إِلَى','إِلَى':'مِنْ مَعَ بِدُونِ','فِي':'إِلَى مَعَ بِدُونِ'}
+NR={'min':'ʿa maʿ bala','w':'min ʿa bala','bala':'maʿ ʿa min','maʿ':'bala min ʿa','ʿa':'min maʿ bala','b':'min ʿa bala','ḥadd':'min bala ʿa'}
 ME={w[0]:w[1].split(', ')[0] for l in LS for w in l[5] if w[2]=='y'}
-NR={'y~'+k:dict(es=v.split(),en=[ME[x] for x in v.split()]) for k,v in NR.items()}
+NR={'y~'+lbz(k):dict(es=[lbz(x) for x in v.split()],en=[ME[lbz(x)] for x in v.split()]) for k,v in NR.items()}
 # ---------- what each Moroccan word means, for tapping on it
 MX=dict(C.GLO)
-for _,w in WORDS:
+for w in [w for l in C.S for w in l[3]]:
     o=w[5] if len(w)>5 else {};m=o.get('ma')
     if m and m!='=' and ' ' not in m:MX.setdefault(m,w[2])
 for m in C.MA:
@@ -233,23 +285,26 @@ for m in C.MA:
         if ' ' not in a:MX[a]=en
 miss=[k for k in C.MO if k not in MX and USED[k]]
 if miss:sys.exit('no meaning for: '+' '.join(miss))
-SR={};UNSURE=C.UNSURE
-for k in UNSURE:assert any(w[0]==k for _,w in WORDS),k
+SR={};UNSURE={lbz(k):v for k,v in B.UNSURE.items()}
+for k in UNSURE:assert any(w[0]==k for l in LS for w in l[5]),k
 import datetime
 DAY=datetime.date.today();D_=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':'))
 body=J[J.index('const ARX='):].rstrip()
 open(APP+'ar.js','w').write(f"""/* Arabic for Joelinho. Written by source/ar/make.py from course.py and extras.js, so change those, not this.
-   The vowels of each word were checked against two dictionaries, and each Moroccan word against real Moroccan sentences. */
+   Each Lebanese word was checked against real Lebanese, each formal one against two dictionaries, and each Moroccan one against real Moroccan sentences. */
 const AR=(()=>{{
+/* Lebanese words: in our letters -> [Arabic letters, how to say it, meaning]. L('…') turns a line typed in our letters into what the app stores. */
+const LB={D_({k:v for k,v in LBT.items()})};
+const L=t=>t.replace(/[^\\s|]+/g,w=>{{const m=w.match(/^([cbmlyqnk]:)?(.*?)([،,.!?؟…]*)$/),k=LB[m[2]];return k?(m[1]||'')+'\\u2064'+k[0]+m[3].replace(',','،').replace('?','؟'):w}});
 {body}
-return Object.assign(ARX,{{
+return Object.assign(ARX,{{LB,L,
 CKON:'{DAY.day} {DAY:%B %Y}',
-UN:{D_(C.UN+['Reading the letters'])},
-/* lessons: key, title, line under it, unit, letters or not, words [arabic, english, job, how, how a phrase breaks down, level, Morocco: 1 the same, or [its word, a note]], sentences [tiles, english, in Morocco], 1 = all Moroccan */
+UN:{D_(UN)},
+/* lessons: key, title, line under it, unit, letters or not, words [arabic, english, job, how, how a phrase breaks down, level, formal Arabic: 1 the same, or [its word, a note]], sentences [tiles, english, in formal Arabic], 1 = all Moroccan */
 LS:{D_(LS)},
 CX:{D_(CX)},
 NR:{D_(NR)},
-/* d = found in a dictionary, p = phrase, m = Moroccan: how many real sentences it's in, and whether it's in the Peace Corps textbook too */
+/* l = Lebanese: how often it turns up in Lebanese and in wider Levantine text, and whether a dictionary has it. d = formal, in a dictionary. m = Moroccan: how many real sentences it's in, and whether it's in the Peace Corps textbook too */
 CK:{D_(CK)},
 SRC:{D_(SR)},
 UNSURE:{D_(UNSURE)},
@@ -278,5 +333,13 @@ for f,l in LM.items():
     if FR.get(FL(l),9e9)<2600 and len(f)>1 and not f.startswith(('ال','وال')):FORM[FL(l)].append(f)
 def pack(l,fs): # forms that begin with the word itself are kept as endings only
     return l+':'+' '.join(sorted({'+'+f[len(l):] if f.startswith(l) and f!=l else f for f in fs if f!=l}))
-open(APP+'dict-ar.js','w').write('/* Everyday Arabic words and their forms, from English Wiktionary (CC BY-SA 4.0), through the npm packages @langle/ar and @langle/ar-en */\nwindow.DICA='+json.dumps('\n'.join('|'.join(r[1:]) for r in rows),ensure_ascii=False)+';\nwindow.DICF='+json.dumps('\n'.join(pack(l,f) for l,f in FORM.items()),ensure_ascii=False)+';\n')
+# Lebanese and Levantine: Maknuune's entries for words people really use, then other common words with no meaning beside them
+LR=[];got=set()
+for k,v in Q.MK.items():
+    if Q.LEB[k]+Q.LEV[k]<3 or len(k)<2:continue
+    for a,p,pos,g in v:
+        g=[x for x in g if x and not CRUDE.search(x)][:3]
+        if g:LR.append((-(Q.LEB[k]*4+Q.LEV[k]),a,' / '.join(x.replace('|','/')[:60] for x in g)));got.add(k)
+LR.sort();MORE=sorted(k for k in (set(Q.LEB)|set(Q.LEV)) if k not in got and len(k)>1 and Q.LEB[k]*3+Q.LEV[k]>=9 and not re.match('^(.)\\1+$',k))
+open(APP+'dict-ar.js','w').write('/* Formal Arabic words and their forms, from English Wiktionary (CC BY-SA 4.0), through the npm packages @langle/ar and @langle/ar-en. Levantine words with meanings are from Maknuune, by the CAMeL Lab at New York University Abu Dhabi (CC BY-SA 4.0). */\nwindow.DICL='+json.dumps('\n'.join('|'.join(x[1:]) for x in LR),ensure_ascii=False)+';\nwindow.DICW='+json.dumps(' '.join(MORE),ensure_ascii=False)+';\nwindow.DICA='+json.dumps('\n'.join('|'.join(r[1:]) for r in rows),ensure_ascii=False)+';\nwindow.DICF='+json.dumps('\n'.join(pack(l,f) for l,f in FORM.items()),ensure_ascii=False)+';\n')
 print('written: ar.js',os.path.getsize(APP+'ar.js'),'dict-ar.js',os.path.getsize(APP+'dict-ar.js'),'with',len(rows),'words and',sum(map(len,FORM.values())),'forms')

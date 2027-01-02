@@ -27,12 +27,12 @@ tap="([k,v])=>{const b=document.createElement('button');b.dataset[k]=v;document.
 def play(g,L,kind='les'): # right answers all the way, by tapping what a person would tap
     g.evaluate(tap,[kind,str(L)]);g.wait_for_timeout(300)
     for _ in range(90):
-        s=g.evaluate("(()=>{const R=__t.S.R;if(!R)return null;const s=R.steps[R.i];return s?{k:s.k,a:s.a,l:s.l,n:(s.L||s.a||'').length,p:s.p,d:(s.dx||[]).length,at:s.k=='err'?s.q.split(' ').findIndex(x=>x.includes('___')):0}:{k:'end'}})()")
+        s=g.evaluate("(()=>{const R=__t.S.R;if(!R)return null;const s=R.steps[R.i];return s?{k:s.k,a:s.k=='num'?String(s.n):s.a,l:s.l,n:(s.L||s.a||'').length,p:s.p,d:(s.dx||[]).length,at:s.k=='err'?s.q.split(' ').findIndex(x=>x.includes('___')):0}:{k:'end'}})()")
         if not s:return False
         k=s['k']
         if k=='end':g.click('[data-r=leave]');return True
         if k=='flip':g.click('[data-r=flip]');g.click('[data-r=good]');g.wait_for_timeout(40);continue
-        if k in('gap','en','es','hear','gm'):g.evaluate("a=>[...document.querySelectorAll('.pick')].find(b=>b.dataset.c==a).click()",s['a'])
+        if k in('gap','en','es','hear','gm','reg','num'):g.evaluate("a=>[...document.querySelectorAll('.pick')].find(b=>b.dataset.c==a).click()",s['a'])
         elif k=='match':
             for i in s['l']:
                 for m in '01':g.evaluate("([m,i])=>[...document.querySelectorAll(`[data-m='${m}']`)].find(b=>b.dataset.id==i).click()",[m,i])
@@ -58,6 +58,8 @@ try:
         ks=g.evaluate("__t.LS.map(l=>l.k)")
         for L in ks[::6]:
             if not play(g,L):say(lg,'lesson',L,'did not finish')
+        for z in('match num '+('mo' if lg in('ar','cy') else 'reg' if lg=='es' else 'let' if lg=='ja' else '')).split(): # the games on the Practise page that don't need sound
+            if lg!='cy3' and not play(g,z,'game'):say(lg,z,'did not finish')
         if lg=='cy3':
             for z in'ten~sf ten~lf ten~sp ten~pc ten~pp ten~co ten~cp ten~mix err type'.split():
                 if not play(g,z,'game'):say(lg,z,'did not finish')
@@ -76,7 +78,7 @@ try:
             for v in VIEWS+(['tenses'] if lg=='cy3' else []):
                 g.evaluate(f"location.hash='{v}'");g.wait_for_timeout(260);g.evaluate("document.querySelectorAll('#view details').forEach(d=>d.open=true)");r=g.evaluate(CK,'#view *, #bar *')
                 if r:say(lg,w,h,v,r)
-            for L in [*ks[1::9],*(['ten~sf','ten~cp','ten~mix','err','type'] if lg=='cy3' else [])]:
+            for L in [*ks[1::9],*(['ten~sf','ten~cp','ten~mix','err','type'] if lg=='cy3' else ['mo'] if lg in('ar','cy') else [])]:
                 g.evaluate(tap,['game' if isinstance(L,str) else 'les',str(L)]);g.wait_for_timeout(250)
                 for i in range(g.evaluate("__t.S.R.steps.length")):
                     for done in(0,1):
