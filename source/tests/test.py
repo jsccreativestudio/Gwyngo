@@ -14,7 +14,7 @@ ST=json.dumps({'w':{},'days':{'2027-01-01':300},'done':{},'q':{},'ev':{},'my':{}
 TYPED=[(a,b,w) for w,l in((True,"Aiff eith|Gwnaiff gwneith|Pryniff prynith|Pryna Prynaf|Af a|Prynes prynais|Ro'n roeddwn|Ro'n roedden|Ro'ch Oeddech|Do'n Doeddwn|Byddwn baswn|Taswn petaswn|Taswn petawn|Tasai tase|Ân an"),(False,"Aiff aith|Pryna Prynu|Es af|brynes prynes|Ro'ch ro'n")) for x in l.split('|') for a,b in[x.split(' ')]]
 # the harder questions are made at random too: no wrong piece may also be in the sentence, no wrong option may be the right one, and no wrong piece may keep the sentence's capital
 HARD="()=>{const bad=[],low=t=>t.toLowerCase().replace(/[.,!?]/g,'').trim(),click=(k,v)=>{const b=document.createElement('button');b.dataset[k]=v;document.body.append(b);b.click();b.remove()};const look=n=>{for(const s of __t.S.R.steps){if(s.dx){const a=s.s.split('|').map(x=>low(x.slice(2)));s.dx.forEach(d=>{if(a.includes(low(d.slice(2))))bad.push(s.s+' + '+d)});if(!s.dx.length)bad.push('no extra piece: '+s.s)}if(s.k=='gm'&&(new Set(s.o).size!=s.o.length||s.o.filter(o=>__t.same(s.a,o)).length!=1))bad.push(s.o.join('/')+' for '+s.a);if(s.k=='err'&&__t.same(s.a,s.w))bad.push(s.q+' '+s.w)}};for(let i=0;i<4;i++){__t.LS.filter(l=>l.hx).forEach(l=>{click('les',l.k);look()});for(const t of['sf','lf','sp','pc','pp','co','cp','mix','mix','mix']){click('game','ten~'+t);look()}}document.querySelector('#quit').click();window.__hard=[...new Set(bad)]}"
-VIEWS='home learn words practise gringo build real numbers grammar chat sentences rules shield progress badges settings add'.split();bad=0
+VIEWS='home learn words practise gringo build real numbers grammar chat sentences rules shield progress time badges settings add'.split();bad=0
 def say(*a):
     global bad;bad+=1;print('PROBLEM',*a)
 # anything off the side of the screen, cut off, or spilling out of its button
@@ -67,6 +67,8 @@ try:
                 if g.evaluate('([a,b])=>__t.same(a,b)',[x,y])!=w:say('typing',x,'as',y,'should be','right' if w else 'wrong')
             g.evaluate(HARD);r=g.evaluate('window.__hard')
             if r:say(lg,'harder questions',r[:5])
+        r=g.evaluate("(()=>{const L=x=>__t.level(x),o=[];let p=1;for(let x=0;x<2e5;x+=37){const l=L(x),old=Math.floor((1+Math.sqrt(1+x/12.5))/2);if(l.l<p||l.l<Math.min(old,100)||l.fill<0||l.fill>1||!l.r[1]||l.into>l.span)o.push([x,l]);p=l.l}if(L(178999).l!=99||L(179000).l!=100||L(9e5).l!=100)o.push('the top');return o.slice(0,3)})()")
+        if r:say(lg,'levels',r)
         print(lg,len(ks),'lessons,',g.evaluate("__t.W().length"),'words: questions and lessons done');c.close()
         for w,h in SIZES:
             c,g=page(b,lg,w,h);g.evaluate("()=>{const d=__t.D(),n=Date.now();__t.LS.slice(0,30).forEach(l=>{d.done[l.k]=3;l.w.forEach((i,j)=>d.w[i]=[1+j%3,Math.floor(n/864e5)+(j%4?3:0),n,2])})}")
@@ -78,6 +80,16 @@ try:
             for v in VIEWS+(['tenses'] if lg=='cy3' else []):
                 g.evaluate(f"location.hash='{v}'");g.wait_for_timeout(260);g.evaluate("document.querySelectorAll('#view details').forEach(d=>d.open=true)");r=g.evaluate(CK,'#view *, #bar *')
                 if r:say(lg,w,h,v,r)
+            # your time: a year of practice, in every view and for every measure
+            g.evaluate("()=>{const d=__t.D(),t=Math.floor(Date.now()/864e5);for(let i=0;i<420;i++)if(i%5){const k=__t.kd(t-i);d.days[k]=90+i%7*130;d.q[k]={zs:300+i%11*700,w:i%9,r:i%6,...(i>415?{e:900}:{})}}}");g.evaluate("location.hash='home'");g.wait_for_timeout(150);g.evaluate("location.hash='time'");g.wait_for_timeout(250)
+            for z in'wmqhy':
+                for m in'txwr':
+                    g.evaluate("([z,m])=>{const c=(k,v)=>document.querySelector(`[data-${k}=\"${v}\"]`).click();c('tmr',z);c('tmm',m);document.querySelectorAll('#view details').forEach(d=>d.open=true)}",[z,m]);g.wait_for_timeout(30);r=g.evaluate(CK,'#view *');n=g.evaluate("document.querySelectorAll('#tch span').length")
+                    if r or n!={'w':7,'m':30,'q':13,'h':26,'y':12}[z]:say(lg,w,h,'time',z,m,n,r)
+                g.evaluate("document.querySelector('[data-tmo=\"1\"]').click()");b0=g.locator('#tch').bounding_box();g.evaluate("document.querySelector('#main').scrollTop=0");y0=g.evaluate("document.querySelector('#tch').getBoundingClientRect().top+30")
+                if y0<h-90:
+                    g.mouse.click(b0['x']+b0['width']*.55,y0);r=g.evaluate("[document.querySelectorAll('#tch .at').length,document.querySelector('#tmn').textContent]");r2=g.evaluate(CK,'#view *')
+                    if r[0]!=1 or r2:say(lg,w,h,'time, one bar',z,r,r2)
             for L in [*ks[1::9],*(['ten~sf','ten~cp','ten~mix','err','type'] if lg=='cy3' else ['mo'] if lg in('ar','cy') else [])]:
                 g.evaluate(tap,['game' if isinstance(L,str) else 'les',str(L)]);g.wait_for_timeout(250)
                 for i in range(g.evaluate("__t.S.R.steps.length")):

@@ -1,0 +1,536 @@
+# The second half of the Spanish course. U = unit, L = lesson: title | line under it.
+# A word: Spanish | English | its job | how to use it.   > a sentence to build, + one more place to meet a word.   Tiles start with their job letter.
+U Your day
+L Days of the week | Monday to Sunday
+el lunes | Monday | m | No capital letter. El lunes also means “on Monday”.
+el martes | Tuesday | m | For every Tuesday, say los martes.
+el miércoles | Wednesday | m | The accent shows you the loud part.
+el jueves | Thursday | m | The j is a rough h, from the back of the throat.
+el viernes | Friday | m | Hasta el viernes means “see you on Friday”.
+el sábado | Saturday | m | For every Saturday, say los sábados.
+el domingo | Sunday | m | Many shops in Spain close on Sundays.
+> m:El lunes|b:trabajo. = I work on Monday.
+> y:Hasta|m:el viernes. = See you on Friday.
+> m:El sábado|b:estoy|m:en casa. = I'm at home on Saturday.
++ m:Los martes|y:y|m:los jueves|b:estudio|m:español. = I study Spanish on Tuesdays and Thursdays.
++ m:Hoy|b:es|m:miércoles. = Today is Wednesday.
++ m:El domingo|b:no|b:trabajo. = I don't work on Sunday.
++ n:Hola,|q:¿trabajas|m:el jueves? = Hi, do you work on Thursday?
+L Tell the time | One o'clock, half past, quarter to
+Es la una | It's one o'clock | n | One is the only hour that takes es la. | Es=it is|la una=one
+Son las dos | It's two o'clock | n | Swap dos for any other hour: son las tres, son las diez. | Son=they are|las dos=two
+y media | half past | m | Goes after the hour: las dos y media. | y=and|media=half
+y cuarto | quarter past | m | Goes after the hour: las dos y cuarto. | y=and|cuarto=quarter
+menos cuarto | quarter to | m | Count back from the next hour: las tres menos cuarto is 2:45. | menos=minus|cuarto=quarter
+en punto | on the dot, exactly | m | For when the time is exact. | en=on|punto=point
+> n:Son las dos|m:y media. = It's half past two.
+> n:Son las tres|m:menos cuarto. = It's quarter to three.
+> n:Es la una|m:en punto. = It's exactly one o'clock.
++ n:Son las cinco|m:y cuarto. = It's quarter past five.
++ n:Es la una|m:y media. = It's half past one.
+L Start the day | From getting up to going out
+me levanto | I get up | b | Me points the action back at you. Te levantas is “you get up”. | me=myself|levanto=I raise
+me ducho | I have a shower | b | Te duchas is “you have a shower”. | me=myself|ducho=I shower
+desayuno | I have breakfast | b | With el in front, it's the breakfast itself.
+salgo | I leave, I go out | b | To leave a place, add de: salgo de casa.
+llego | I arrive, I get there | b | Double l sounds like an English y.
+temprano | early | l | In Spain you'll also hear pronto for this.
+> b:Me levanto|m:a las siete. = I get up at seven.
+> b:Me ducho|y:y|b:desayuno. = I have a shower and have breakfast.
+> b:Salgo|y:de|m:casa|m:a las ocho|m:y media. = I leave the house at half past eight.
++ b:Llego|l:temprano. = I arrive early.
++ m:El sábado|b:no|b:me levanto|l:temprano. = I don't get up early on Saturday.
+L At work | Your hours, your boss and your colleagues
+la oficina | the office | m | At the office is en la oficina.
+el jefe | the boss | c | la jefa for a woman.
+el compañero | the colleague, the classmate | c | la compañera for a woman.
+la reunión | the meeting | m | Most words ending in -ión are la words.
+empiezo | I start | b | The basic verb is empezar.
+termino | I finish | b | The basic verb is terminar.
+ocupado | busy | l | ocupada for a woman. It goes with estoy.
+> b:Empiezo|m:a las nueve. = I start at nine.
+> b:Termino|m:a las cinco|y:y|b:salgo. = I finish at five and leave.
+> b:Estoy|l:muy|l:ocupado. = I'm very busy.
++ m:La reunión|b:es|m:a las once. = The meeting is at eleven.
++ c:El jefe|b:está|y:en|m:la oficina. = The boss is in the office.
++ c:Él|b:es|c:un compañero|y:de|m:la oficina. = He's a colleague from the office.
+L The evening | Home, dinner and bed
+vuelvo | I go back, I come back | b | Vuelvo a casa is “I go back home”.
+ceno | I have dinner | b | People in Spain have dinner late, often at nine or ten.
+la tele | the TV | m | Short for la televisión, and what most people say.
+descanso | I rest | b | The basic verb is descansar.
+me acuesto | I go to bed | b | The basic verb is acostarse. | me=myself|acuesto=I lay down
+duermo | I sleep | b | The basic verb is dormir.
+> b:Vuelvo|y:a|m:casa|m:a las seis. = I go back home at six.
+> b:Ceno|y:y|b:veo|m:la tele. = I have dinner and watch TV.
+> b:Me acuesto|m:a las once|m:y media. = I go to bed at half past eleven.
++ b:Duermo|l:bien. = I sleep well.
++ m:El domingo|b:descanso|m:en casa. = I rest at home on Sunday.
++ b:Ceno|m:a las nueve. = I have dinner at nine.
+L How often | Always, nearly, only
+siempre | always | l | It can go before or after the verb.
+casi | nearly, almost | l | Casi siempre is “nearly always”.
+normalmente | normally, usually | l | Words ending in -mente are like English words ending in -ly.
+todos los días | every day | l | Means the same as cada día. | todos=all|los días=the days
+solo | only, just | l | It also means “alone”: estoy solo. A woman says sola.
+la semana | the week | m | This week is esta semana.
+> l:Siempre|b:llego|l:temprano. = I always arrive early.
+> l:Normalmente|b:ceno|m:en casa. = I normally have dinner at home.
+> b:Estudio|m:español|l:todos los días. = I study Spanish every day.
++ l:Casi|l:siempre|b:desayuno|m:en casa. = I nearly always have breakfast at home.
++ l:Solo|b:quiero|m:un café. = I only want a coffee.
++ b:Trabajo|l:toda|m:la semana. = I work all week.
+U Around town
+L At home | Rooms, and what's in them
+la casa | the house, the home | m | En casa, with no la, is “at home”.
+la cocina | the kitchen | m | It also means cooking: la cocina española.
+la habitación | the bedroom, the room | m | Used for your bedroom and for a hotel room.
+la cama | the bed | m | In bed is en la cama.
+la mesa | the table | m | In a restaurant: una mesa para dos.
+la puerta | the door | m | 
+> c:Mi madre|b:está|y:en|m:la cocina. = My mother is in the kitchen.
+> m:La cama|b:es|l:muy|l:grande. = The bed is very big.
+> m:El café|b:está|y:en|m:la mesa. = The coffee is on the table.
++ m:La casa|b:tiene|l:tres|m:habitaciones. = The house has three bedrooms.
++ q:¿Dónde|b:está|m:la puerta? = Where is the door?
++ m:La habitación|b:es|l:grande. = The bedroom is big.
+L In town | Shops, the station and your hotel
+hay | there is, there are | b | It never changes: hay un bar, hay dos bares.
+la tienda | the shop | m | 
+el supermercado | the supermarket | m | 
+el banco | the bank, the bench | m | The one with money, and the one you sit on.
+la farmacia | the pharmacy | m | In Spain, look for a green cross.
+la estación | the station | m | Trains or metro. It also means “season”.
+el hotel | the hotel | m | The h is silent.
+> q:¿Dónde|b:está|m:la farmacia? = Where is the pharmacy?
+> m:La estación|b:está|l:lejos. = The station is far away.
+> b:Hay|m:un supermercado|l:cerca. = There's a supermarket nearby.
++ m:El hotel|b:está|l:cerca|y:de|m:la estación. = The hotel is near the station.
++ q:¿Hay|m:un banco|m:aquí? = Is there a bank here?
++ m:La tienda|b:está|m:aquí. = The shop is here.
+L Exactly where | Next to, opposite, behind
+al lado de | next to | m | De and el join up: al lado del banco. | al=at the|lado=side|de=of
+enfrente de | opposite | m | Across from something, facing it. | enfrente=opposite|de=of
+detrás de | behind | m | The opposite is delante de. | detrás=behind|de=of
+delante de | in front of | m | For “facing”, across a street, use enfrente de. | delante=in front|de=of
+entre | between | m | 
+la esquina | the corner | m | The corner of a street. Inside a room it's el rincón.
+> m:El banco|b:está|m:al lado de|m:la farmacia. = The bank is next to the pharmacy.
+> m:El hotel|b:está|m:enfrente de|m:la estación. = The hotel is opposite the station.
+> b:Hay|m:un bar|y:en|m:la esquina. = There's a bar on the corner.
++ m:La tienda|b:está|m:entre|m:el banco|y:y|m:el hotel. = The shop is between the bank and the hotel.
++ c:Él|b:está|m:detrás de|m:la puerta. = He is behind the door.
++ m:La mesa|b:está|m:delante de|m:la puerta. = The table is in front of the door.
+L Getting around | Metro, bus, train and car
+voy | I go, I'm going | b | Add a for where to: voy a Madrid. A and el join up: voy al hotel.
+el metro | the underground | m | By underground is en metro.
+el autobús | the bus | m | By bus is en autobús. Two or more: los autobuses.
+el tren | the train | m | 
+el coche | the car | m | In much of Latin America it's carro or auto.
+el billete | the ticket | m | For travel. For a concert or a film, it's la entrada.
+> b:Voy|y:en|m:metro. = I go by underground.
+> m:El tren|b:llega|m:a las diez. = The train arrives at ten.
+> b:Quiero|m:un billete,|n:por favor. = I want a ticket, please.
++ q:¿Dónde|b:está|m:el autobús? = Where is the bus?
++ m:El coche|b:es|l:nuevo. = The car is new.
++ b:Voy|m:al|m:hotel|y:en|m:autobús. = I'm going to the hotel by bus.
+L Buy some clothes | Sizes, trying on and “I'll take it”
+la camiseta | the T-shirt | m | A football shirt is una camiseta too.
+el pantalón | the trousers | m | One pair. Los pantalones means the same.
+los zapatos | the shoes | m | One shoe is un zapato.
+la talla | the size | m | For clothes. For shoes, say el número.
+¿Me lo puedo probar? | Can I try it on? | q | For a la word: ¿me la puedo probar? | me=myself|lo=it|puedo=can I|probar=try
+Me lo llevo | I'll take it | n | What you say when you've decided. For a la word: me la llevo. | me=with me|lo=it|llevo=I take
+> b:Quiero|m:una camiseta|l:grande. = I want a big T-shirt.
+> m:El pantalón|b:es|l:muy|l:caro. = The trousers are very expensive.
+> n:Vale,|n:me lo llevo. = OK, I'll take it.
++ b:Me gustan|m:los zapatos. = I like the shoes.
++ b:Me gusta.|q:¿Me lo puedo probar? = I like it. Can I try it on?
++ q:¿Qué|m:talla|b:es? = What size is it?
+L Colours | For clothes, cars and football shirts
+rojo | red | l | roja for a la word.
+azul | blue | l | Same for el and la words. For two or more: azules.
+verde | green | l | Same for el and la words.
+negro | black | l | negra for a la word.
+blanco | white | l | blanca for a la word. White wine is vino blanco.
+amarillo | yellow | l | amarilla for a la word.
+> m:El coche|b:es|l:rojo. = The car is red.
+> b:Me gusta|m:la camiseta|l:azul. = I like the blue T-shirt.
+> b:Quiero|m:el pantalón|l:negro. = I want the black trousers.
++ m:La puerta|b:es|l:verde. = The door is green.
++ m:El hotel|b:es|l:blanco. = The hotel is white.
++ m:El autobús|b:es|l:amarillo. = The bus is yellow.
+U Food and drink
+L Breakfast | Coffee, toast and juice
+la leche | the milk | m | A coffee with milk is un café con leche.
+el azúcar | the sugar | m | You may hear la azúcar too. Both are right.
+la tostada | the toast | m | One slice is una tostada.
+el zumo | the juice | m | In Latin America: jugo.
+el pan | the bread | m | 
+el huevo | the egg | m | The h is silent.
+> m:Un café|y:con|m:leche,|n:por favor. = A coffee with milk, please.
+> b:Quiero|m:una tostada|y:y|m:un zumo. = I want some toast and a juice.
+> m:Un café|y:sin|m:azúcar. = A coffee without sugar.
++ b:Desayuno|m:un huevo|y:con|m:pan. = I have an egg with bread for breakfast.
++ m:El pan|b:está|l:muy|l:bueno. = The bread is very good.
+L Tapas | What to order at the bar
+la tortilla | the omelette | m | In Spain it's made with egg and potato. In Mexico it's a flat corn bread.
+el jamón | the ham | m | 
+el queso | the cheese | m | 
+las patatas | the potatoes | m | Patatas fritas are chips or crisps. In Latin America: papas.
+las aceitunas | the olives | m | 
+la ración | the portion, the plate to share | m | Bigger than a tapa, and made for sharing.
+> m:Una ración|y:de|m:jamón,|n:por favor. = A plate of ham, please.
+> b:Me encanta|m:la tortilla. = I love the omelette.
+> b:Quiero|m:patatas|y:y|m:una cerveza. = I want potatoes and a beer.
++ b:Me gusta|m:el queso,|y:pero|b:prefiero|m:el jamón. = I like the cheese, but I prefer the ham.
++ q:¿Hay|m:aceitunas? = Are there any olives?
+L At the market | Fruit, tomatoes and half a kilo
+la fruta | the fruit | m | 
+la manzana | the apple | m | It's also a block of buildings in a city.
+la naranja | the orange | m | Orange juice is zumo de naranja.
+el tomate | the tomato | m | 
+medio kilo de | half a kilo of | m | A whole one is un kilo de. | medio=half|kilo=kilo|de=of
+fresco | fresh, cool | l | fresca for a la word.
+> m:Medio kilo de|m:tomates,|n:por favor. = Half a kilo of tomatoes, please.
+> b:Quiero|m:una manzana|y:y|m:una naranja. = I want an apple and an orange.
+> b:Me gusta|m:la fruta. = I like fruit.
++ m:El tomate|b:es|l:muy|l:fresco. = The tomato is very fresh.
+L Main courses | Chicken, fish, rice and something sweet
+el pollo | the chicken | m | Double l sounds like an English y.
+el pescado | the fish | m | Fish to eat. A live one is un pez.
+la carne | the meat | m | 
+el arroz | the rice | m | 
+la ensalada | the salad | m | 
+el postre | the dessert | m | 
+> y:Para mí,|m:el pollo|y:con|m:arroz. = For me, the chicken with rice.
+> b:No quiero|m:carne,|n:gracias. = I don't want meat, thank you.
+> y:Primero|m:una ensalada|y:y|y:luego|m:el pescado. = First a salad and then the fish.
++ q:¿Qué|b:hay|y:de|m:postre? = What is there for dessert?
++ m:El pescado|b:es|l:fresco. = The fish is fresh.
+L How does it taste? | Tasty, spicy, hot or cold
+rico | tasty, rich | l | With está it's about the taste. Es rico means he has money.
+picante | spicy | l | 
+salado | salty | l | salada for a la word.
+dulce | sweet | l | Same for el and la words.
+frío | cold | l | fría for a la word.
+caliente | hot | l | For food and things. If you're hot, say tengo calor. Estoy caliente sounds rude.
+> m:El arroz|b:está|l:muy|l:rico. = The rice is very tasty.
+> m:El café|b:está|l:frío. = The coffee is cold.
+> q:¿Es|l:picante? = Is it spicy?
++ m:El jamón|b:es|l:salado. = The ham is salty.
++ m:El postre|b:es|l:muy|l:dulce. = The dessert is very sweet.
++ b:Quiero|m:la leche|l:caliente. = I want the milk hot.
+L Pay the bill | Card, cash and who's paying
+pagar | to pay | b | To ask for the bill: la cuenta, por favor.
+la tarjeta | the card | m | By card is con tarjeta.
+en efectivo | in cash | l | | en=in|efectivo=cash
+juntos | together | l | juntas if you're all women.
+Invito yo | It's on me | n | Word for word “I invite”. It means you're paying. | invito=invite|yo=I
+la propina | the tip | m | In Spain, people often leave a little or nothing.
+> q:¿Puedo|b:pagar|y:con|m:tarjeta? = Can I pay by card?
+> b:Quiero|b:pagar|l:en efectivo. = I want to pay in cash.
+> n:No te preocupes,|n:invito yo. = Don't worry, it's on me.
++ m:La propina|b:es|y:para|c:él. = The tip is for him.
++ b:Vamos|l:juntos. = We're going together.
+U People and life
+L More family | Children, grandparents and partners
+el hijo | the son | c | Hijos can mean sons, or sons and daughters.
+la hija | the daughter | c | 
+los abuelos | the grandparents | c | El abuelo is the grandfather, la abuela the grandmother.
+el primo | the cousin | c | la prima for a woman.
+la novia | the girlfriend | c | el novio is the boyfriend. At a wedding, they're the bride and groom.
+la pareja | the partner, the couple | c | Always la pareja, for a man or a woman.
+> c:Ella|b:es|c:la novia|y:de|c:Pedro. = She is Pedro's girlfriend.
+> c:Mi hermana|b:tiene|c:un hijo|y:y|c:una hija. = My sister has a son and a daughter.
+> c:Él|b:es|c:el primo|y:de|c:Ana. = He is Ana's cousin.
++ c:Los abuelos|b:están|y:en|m:la cocina. = The grandparents are in the kitchen.
++ c:Ellos|b:son|c:pareja. = They're a couple.
+L What are they like? | Friendly, funny, shy or tall
+simpático | nice, friendly | l | simpática for a woman. It doesn't mean “sympathetic”.
+divertido | fun, funny | l | divertida for a woman or a la word.
+tímido | shy | l | tímida for a woman.
+alto | tall, high | l | alta for a woman. The opposite is bajo.
+joven | young | l | Same for men and women. For two or more: jóvenes.
+inteligente | clever, intelligent | l | Same for men and women.
+> c:Mi hermano|b:es|l:muy|l:simpático. = My brother is very nice.
+> c:Ella|b:es|l:muy|l:inteligente. = She is very clever.
+> b:Soy|l:un poco|l:tímido. = I'm a little shy.
++ c:Él|b:es|l:alto|y:y|l:divertido. = He is tall and funny.
++ c:El jefe|b:es|l:muy|l:joven. = The boss is very young.
+L When something hurts | Head, back and the doctor
+la cabeza | the head | m | 
+la espalda | the back | m | The part of your body.
+Me duele | It hurts | b | Then the body part with el or la: me duele la cabeza.
+el médico | the doctor | c | la médica for a woman.
+la fiebre | the fever | m | Tengo fiebre, with no la, is “I have a temperature”.
+la pastilla | the pill, the tablet | m | 
+> b:Me duele|m:la cabeza. = My head hurts.
+> b:Tengo|m:fiebre. = I have a temperature.
+> b:Necesito|c:un médico. = I need a doctor.
++ b:Me duele|m:la espalda. = My back hurts.
++ m:Una pastilla|y:para|m:la cabeza,|n:por favor. = A pill for my head, please.
+L Free time | Sport, music and books
+el fútbol | football | m | 
+la música | music | m | 
+el gimnasio | the gym | m | 
+el libro | the book | m | 
+jugar | to play | b | For sports, add a: jugar al fútbol. For an instrument, it's tocar.
+cocinar | to cook | b | 
+> b:Me gusta|b:jugar|m:al|m:fútbol. = I like playing football.
+> b:Me encanta|b:cocinar. = I love cooking.
+> b:Voy|m:al|m:gimnasio|l:todos los días. = I go to the gym every day.
++ b:Escucho|m:música|y:en|m:casa. = I listen to music at home.
++ m:El libro|b:es|l:muy|l:divertido. = The book is very funny.
+L The weather | Hot, cold, sun and rain
+hace calor | it's hot | b | Hace means “it makes”. Spanish uses it for weather. | hace=it makes|calor=heat
+hace frío | it's cold | b | For yourself, say tengo frío. | hace=it makes|frío=cold
+hace sol | it's sunny | b | | hace=it makes|sol=sun
+hace viento | it's windy | b | | hace=it makes|viento=wind
+llueve | it rains, it's raining | b | The rain is la lluvia.
+nublado | cloudy | l | It goes with está: está nublado.
+> b:Hace sol,|y:pero|b:hace viento. = It's sunny, but it's windy.
+> b:Llueve|l:mucho|m:aquí. = It rains a lot here.
+> m:Hoy|b:está|l:nublado. = It's cloudy today.
++ m:Hoy|b:hace calor. = It's hot today.
++ b:Hace frío|y:en|m:la calle. = It's cold outside.
+L Hungry, thirsty, in a hurry | Things Spanish “has”
+tengo | I have | b | The basic verb is tener.
+tengo hambre | I'm hungry | b | Word for word: “I have hunger”. | tengo=I have|hambre=hunger
+tengo sed | I'm thirsty | b | | tengo=I have|sed=thirst
+tengo sueño | I'm sleepy | b | Sueño is also a dream. | tengo=I have|sueño=sleep
+tengo prisa | I'm in a hurry | b | | tengo=I have|prisa=hurry
+tengo calor | I'm hot | b | For how you feel. For the weather, it's hace calor. | tengo=I have|calor=heat
+> b:Tengo hambre.|n:¿Y tú? = I'm hungry. And you?
+> n:Lo siento,|b:tengo prisa. = Sorry, I'm in a hurry.
+> b:Me acuesto|y:porque|b:tengo sueño. = I'm going to bed because I'm sleepy.
++ b:Tengo|m:un coche|l:rojo. = I have a red car.
++ b:Tengo sed.|q:¿Hay|m:agua? = I'm thirsty. Is there any water?
++ b:Tengo calor|m:aquí. = I'm hot here.
+U Making plans
+L I'm going to… | Talk about what's next
+voy a… | I'm going to… | b | Then the basic verb: voy a comer.
+vas a… | you're going to… | b | As a question: ¿vas a salir?
+vamos a… | we're going to…, let's… | b | It does both jobs.
+comer | to eat, to have lunch | b | -er is another “to do something” ending.
+pronto | soon | l | See you soon is hasta pronto.
+la semana que viene | next week | m | Word for word: “the week that's coming”. | la semana=the week|que=that|viene=is coming
+> b:Voy a|b:comer|m:en casa. = I'm going to eat at home.
+> q:¿Qué|b:vas a|b:comer? = What are you going to eat?
+> b:Vamos a|b:ver|m:una peli. = We're going to watch a film.
++ b:Voy a|b:pagar|l:en efectivo. = I'm going to pay in cash.
++ b:Vamos a|b:comer|l:pronto. = We're going to eat soon.
++ m:La semana que viene|b:voy|y:a|m:España. = I'm going to Spain next week.
+L Make a plan | Shall we meet? What time?
+¿Quedamos? | Shall we meet up? | q | Used all the time in Spain for plans with friends.
+¿A qué hora? | At what time? | q | The answer starts with a las. | a=at|qué=what|hora=hour
+¿Te apetece…? | Do you fancy…? | q | For a thing or a plan. | te=to you|apetece=appeals
+me viene bien | that works for me | b | Say the day or time first. If it doesn't: me viene mal. | me=for me|viene=it comes|bien=well
+mañana por la tarde | tomorrow afternoon | m | Tomorrow morning is mañana por la mañana. | mañana=tomorrow|por la tarde=in the afternoon
+Nos vemos | See you | n | Add a day or a time: nos vemos el lunes. | nos=each other|vemos=we see
+> q:¿Quedamos|m:el viernes? = Shall we meet up on Friday?
+> q:¿Te apetece|m:un café? = Do you fancy a coffee?
+> n:Nos vemos|m:mañana por la tarde. = See you tomorrow afternoon.
++ n:Vale,|q:¿a qué hora? = OK, at what time?
++ m:El sábado|b:me viene bien. = Saturday works for me.
+L Places to go | Cinema, beach, party
+el cine | the cinema | m | To the cinema is al cine.
+la playa | the beach | m | 
+la fiesta | the party | m | It's also a public holiday.
+el concierto | the concert | m | 
+el museo | the museum | m | 
+el parque | the park | m | 
+> b:Voy|m:al|m:cine|y:con|c:mi hermana. = I'm going to the cinema with my sister.
+> b:Vamos|y:a|m:la playa|m:el domingo. = We're going to the beach on Sunday.
+> m:El concierto|b:es|m:a las nueve. = The concert is at nine.
++ m:La fiesta|b:es|m:el sábado. = The party is on Saturday.
++ b:Voy a|b:ver|m:el museo. = I'm going to see the museum.
++ b:Estoy|y:en|m:el parque. = I'm in the park.
+L Going away | Flights, bags and bookings
+el viaje | the trip | m | ¡Buen viaje! is “have a good trip!”
+el aeropuerto | the airport | m | 
+el vuelo | the flight | m | 
+la maleta | the suitcase | m | 
+reservar | to book | b | 
+el pasaporte | the passport | m | 
+> m:El vuelo|b:es|m:a las siete|m:y media. = The flight is at half past seven.
+> b:Voy|m:al|m:aeropuerto|y:en|m:tren. = I'm going to the airport by train.
+> b:Quiero|b:reservar|m:un hotel. = I want to book a hotel.
++ b:Necesito|m:el pasaporte. = I need the passport.
++ m:La maleta|b:es|l:muy|l:grande. = The suitcase is very big.
++ m:El viaje|b:es|m:el lunes. = The trip is on Monday.
+L At the hotel | Keys, towels and a broken shower
+la reserva | the booking | m | 
+la llave | the key | m | 
+la ducha | the shower | m | 
+la toalla | the towel | m | 
+el ascensor | the lift | m | 
+funciona | it works | b | For machines and things. If a person works, it's trabaja.
+> b:Tengo|m:una reserva. = I have a booking.
+> m:La ducha|b:no|b:funciona. = The shower doesn't work.
+> b:Necesito|m:una toalla,|n:por favor. = I need a towel, please.
++ q:¿Dónde|b:está|m:el ascensor? = Where is the lift?
++ m:La llave|b:está|y:en|m:la mesa. = The key is on the table.
+L Things to do | Have to, should, need to
+tengo que… | I have to… | b | Then the basic verb: tengo que salir. | tengo=I have|que=that
+hay que… | you have to…, we have to… | b | For things that need doing, without saying who. | hay=there is|que=that
+debería… | I should… | b | Same form for he and she.
+comprar | to buy | b | 
+limpiar | to clean | b | 
+llamar | to call | b | When you call a person, add a: llamar a Ana.
+> b:Tengo que|b:comprar|m:pan. = I have to buy bread.
+> b:Hay que|b:reservar. = You have to book.
+> b:Debería|b:llamar|y:a|c:mi madre. = I should call my mother.
++ b:Tengo que|b:limpiar|m:la cocina. = I have to clean the kitchen.
+U What you did
+L Today I've… | I've eaten, I've seen, I've been
+hoy | today | m | 
+he comido | I've eaten | b | He is “I have” for things you've done. The h is silent. | he=I have|comido=eaten
+he visto | I've seen | b | The basic verb is ver. | he=I have|visto=seen
+he estado | I've been | b | For places you've been to. | he=I have|estado=been
+ya | already, now | y | Ya he comido is “I've already eaten”.
+todavía no | not yet | y | | todavía=yet|no=not
+> m:Hoy|b:he comido|m:pescado. = I've eaten fish today.
+> y:Ya|b:he visto|m:la peli. = I've already seen the film.
+> b:No,|y:todavía no. = No, not yet.
++ m:Hoy|b:he estado|y:en|m:la oficina. = I've been at the office today.
++ b:He estado|m:en España. = I've been to Spain.
+L Yesterday | I went, I ate, I bought
+ayer | yesterday | m | 
+fui | I went | b | It's also “I was”: fui el primero.
+comí | I ate | b | From comer.
+vi | I saw | b | From ver. No accent.
+hice | I did, I made | b | From hacer. In Spain you “make” a photo: hice una foto.
+compré | I bought | b | From comprar. The accent makes the end loud.
+> m:Ayer|b:fui|m:al|m:cine. = I went to the cinema yesterday.
+> b:Comí|m:pollo|y:con|m:arroz. = I ate chicken with rice.
+> m:Ayer|b:compré|m:una camiseta. = I bought a T-shirt yesterday.
++ b:Vi|m:una peli|y:con|c:mi hermano. = I saw a film with my brother.
++ b:Hice|m:una foto. = I took a photo.
+L Last week | Last night, last week, last year
+anoche | last night | m | 
+la semana pasada | last week | m | | la semana=the week|pasada=past
+el año pasado | last year | m | | el año=the year|pasado=past
+salí | I went out, I left | b | From salir.
+hablé | I spoke | b | From hablar. Hablo is “I speak”.
+trabajé | I worked | b | From trabajar. Trabajo is “I work”.
+> m:Anoche|b:salí|y:con|c:Ana. = I went out with Ana last night.
+> m:La semana pasada|b:trabajé|l:mucho. = I worked a lot last week.
+> m:El año pasado|b:fui|y:a|m:España. = I went to Spain last year.
++ m:Ayer|b:hablé|y:con|c:mi padre. = I spoke to my father yesterday.
+L What it was like | It was, there was, I had
+fue | it was, he went | b | For how something went: fue genial.
+era | it was, I was | b | For what things were like, or used to be.
+había | there was, there were | b | The past of hay. It never changes.
+tenía | I had | b | For what you had then, or used to have.
+de pequeño | as a child | y | de pequeña for a woman. | de=as|pequeño=little
+el gato | the cat | m | la gata for a female.
+> m:El concierto|b:fue|l:genial. = The concert was great.
+> m:El hotel|b:era|l:pequeño. = The hotel was small.
+> y:De pequeño|b:tenía|m:un gato. = I had a cat as a child.
++ b:Había|m:un parque|l:cerca. = There was a park nearby.
++ m:El gato|b:era|l:negro. = The cat was black.
+L Tell a story | At first, suddenly, in the end
+la historia | the story, the history | m | 
+al principio | at first | y | | al=at the|principio=beginning
+de repente | suddenly | y | | de=of|repente=sudden
+por fin | at last, finally | y | When you've waited for it. | por=by|fin=end
+por suerte | luckily | y | | por=by|suerte=luck
+por desgracia | unfortunately | y | | por=by|desgracia=misfortune
+> y:Al principio|b:estaba|l:nervioso. = At first I was nervous.
+> y:De repente|b:vi|y:a|c:mi madre. = Suddenly I saw my mother.
+> y:Al final|b:fue|l:genial. = In the end it was great.
++ y:Por suerte,|b:tenía|m:el pasaporte. = Luckily, I had the passport.
++ y:Por desgracia,|m:el hotel|b:era|l:muy|l:caro. = Unfortunately, the hotel was very expensive.
++ y:¡Por fin|b:llega|m:el tren! = At last, the train is arriving!
++ b:Es|m:una historia|l:increíble. = It's an incredible story.
+L How was it? | I liked it, I had a good time
+me gustó | I liked it | b | The past of me gusta. For two or more things: me gustaron. | me=me|gustó=it pleased
+lo pasé bien | I had a good time | b | For a bad time: lo pasé mal. | lo=it|pasé=I spent|bien=well
+aprendí | I learned | b | From aprender.
+conocí a… | I met… | b | For the first time you meet someone. | conocí=I got to know|a=to
+no me acuerdo | I don't remember | b | I remember is me acuerdo. | no=not|me=myself|acuerdo=I remember
+increíble | incredible | l | Same for el and la words.
+> b:Me gustó|m:la peli. = I liked the film.
+> b:Lo pasé bien|y:en|m:la fiesta. = I had a good time at the party.
+> n:Lo siento,|b:no me acuerdo. = Sorry, I don't remember.
++ m:Ayer|b:conocí a|c:Ana. = I met Ana yesterday.
++ b:Aprendí|l:mucho. = I learned a lot.
++ b:Fue|l:increíble. = It was incredible.
+U Say more
+L Compare things | Bigger than, as tall as, the best thing
+que | that, than | y | No accent. It joins ideas, and it compares: más grande que.
+tan | so, as | l | Tan alto como yo is “as tall as me”.
+mayor | older, bigger | l | For people, it's about age.
+menor | younger, smaller | l | For people, it's about age.
+mucho más | much more | l | | mucho=much|más=more
+lo mejor | the best thing | m | | lo=the|mejor=best
+> m:Madrid|b:es|l:más|l:grande|y:que|m:Barcelona. = Madrid is bigger than Barcelona.
+> c:Mi hermana|b:es|l:mayor|y:que|c:yo. = My sister is older than me.
+> y:Lo mejor|b:es|m:la playa. = The best thing is the beach.
++ c:Mi hermano|b:es|l:menor|y:que|c:yo. = My brother is younger than me.
++ m:El hotel|b:es|l:mucho más|l:caro. = The hotel is much more expensive.
++ b:No|b:es|l:tan|l:caro. = It's not so expensive.
+L It, him and her | Stop repeating the thing
+lo tengo | I have it, I've got it | b | For an el word. For a la word: la tengo. | lo=it|tengo=I have
+la conozco | I know her | b | I know him is lo conozco. Conozco is for people and places. | la=her|conozco=I know
+te llamo | I'll call you | b | Spanish often uses the present for promises like this. | te=you|llamo=I call
+no lo encuentro | I can't find it | b | | no=not|lo=it|encuentro=I find
+te lo explico | I'll explain it to you | b | The person comes first, then the thing. | te=to you|lo=it|explico=I explain
+dímelo | tell me | b | Three words in one: say, to me, it.
+> n:Sí,|b:lo tengo|m:aquí. = Yes, I have it here.
+> n:Sí,|b:la conozco|l:bien. = Yes, I know her well.
+> b:Te llamo|m:mañana. = I'll call you tomorrow.
++ n:Lo siento,|b:no lo encuentro. = Sorry, I can't find it.
++ y:Luego|b:te lo explico. = I'll explain it to you later.
++ n:Por favor,|b:dímelo. = Please, tell me.
+L Ask more politely | Could you, would you mind
+perdona | sorry, excuse me | n | To someone your age. More polite: perdone.
+¿Podrías…? | Could you…? | q | Softer than ¿puedes…? | podrías=could you
+¿Me pones…? | Can I have…? | q | What you say at a bar in Spain. | me=to me|pones=do you put
+¿Me traes…? | Can you bring me…? | q | To a waiter your age. More polite: ¿me trae…? | me=to me|traes=do you bring
+¿Te importa si…? | Do you mind if…? | q | If it's fine, people say no. | te=to you|importa=does it matter|si=if
+podría | I could, he could | b | Softer than puedo.
+> n:Perdona,|q:¿podrías|b:ayudarme? = Excuse me, could you help me?
+> q:¿Me pones|m:un café|y:con|m:leche? = Can I have a coffee with milk?
+> q:¿Me traes|m:la cuenta,|n:por favor? = Can you bring me the bill, please?
++ q:¿Te importa si|b:salgo|y:ahora? = Do you mind if I leave now?
++ b:Podría|b:ayudar|m:mañana. = I could help tomorrow.
+L Give your opinion | It seems to me, it makes sense
+me parece que | it seems to me that, I think | b | Softer than creo que. | me=to me|parece=it seems|que=that
+en mi opinión | in my opinion | y | | en=in|mi=my|opinión=opinion
+tiene sentido | it makes sense | b | | tiene=it has|sentido=sense
+interesante | interesting | l | Same for el and la words.
+importante | important | l | Same for el and la words.
+aburrido | boring, bored | l | Es aburrido is “it's boring”. Estoy aburrido is “I'm bored”.
+> b:Me parece que|b:es|l:caro. = I think it's expensive.
+> m:El museo|b:es|l:muy|l:interesante. = The museum is very interesting.
+> n:Claro,|b:tiene sentido. = Of course, it makes sense.
++ y:En mi opinión,|m:el libro|b:es|l:aburrido. = In my opinion, the book is boring.
++ m:La reunión|b:es|l:importante. = The meeting is important.
+L Someone, no one, everyone | And something
+alguien | someone, anyone | c | 
+nadie | no one | c | After a verb, you need no as well: no hay nadie.
+algo | something, anything | m | 
+la gente | people | c | One word, one group: la gente es, not son.
+todo el mundo | everyone | c | Word for word: “all the world”. | todo=all|el mundo=the world
+cada uno | each one | c | | cada=each|uno=one
+> q:¿Hay|c:alguien|m:en casa? = Is anyone home?
+> b:No|b:hay|c:nadie|m:aquí. = There's no one here.
+> c:Todo el mundo|b:habla|m:inglés. = Everyone speaks English.
++ q:¿Quieres|m:algo? = Do you want anything?
++ c:La gente|b:está|l:contenta. = People are happy.
++ c:Cada uno|b:paga|m:lo suyo. = Everyone pays for their own.
+L Link bigger ideas | While, however, so far
+mientras | while | y | 
+sin embargo | however | y | More formal than pero. 
+en cambio | on the other hand, instead | y | For comparing two people or things. | en=in|cambio=change
+desde | since, from | y | For a start point, in time or place.
+hasta ahora | so far, until now | y | As a goodbye, it means “see you in a bit”. | hasta=until|ahora=now
+por culpa de | because of | y | Only for something bad. For something good: gracias a. | por=by|culpa=fault|de=of
+> b:Escucho|m:música|y:mientras|b:trabajo. = I listen to music while I work.
+> y:Hasta ahora|l:todo|b:va|l:bien. = So far everything is going well.
+> m:El hotel|b:es|l:caro.|y:Sin embargo,|b:me gusta. = The hotel is expensive. However, I like it.
++ b:Estudio|m:español|y:desde|m:el lunes. = I've been studying Spanish since Monday.
++ b:No|b:salgo|y:por culpa de|m:la lluvia. = I'm not going out because of the rain.
++ c:Mi hermano|b:es|l:tímido.|c:Yo,|y:en cambio,|b:no. = My brother is shy. I, on the other hand, am not.

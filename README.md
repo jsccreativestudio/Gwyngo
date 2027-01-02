@@ -10,6 +10,14 @@ To change the app:
 
 Never change existing entry ids, lesson keys or badge ids, because saved progress is stored against them. Progress stays on the phone and is never in this repository.
 
+## Spanish
+
+The first half of the course is in `source/app/data.js`, `words.js`, `slang.js` and `grammar.js`. The second half, lessons 300 and up, is written in `source/es/course.txt` (lessons and words) and `source/es/extras.js` (grammar, conversations, hints and level titles).
+
+1. `sh source/es/get-sources.sh` fetches the dictionary and the real sentences it's checked against.
+2. `python3 source/es/make.py` checks every word, el or la, meaning, tile and sentence, works out the say-it guides, and writes `more.js`. It writes nothing if a check fails.
+3. `node source/es/second.js folder` looks everything up in a second dictionary, and prints what the sentence builder can make.
+
 ## Languages
 
 Every screen is shared. What changes between languages is in `source/app/lang.js`, and each language has its own word files. Japanese is written in `source/ja/course.py` and `source/ja/extras.js`; `source/ja/make.py` checks it against dictionaries and writes `ja.js`, `kana.js` and `dict-ja.js`.
